@@ -1,45 +1,78 @@
 ---
 name: Publish Python Package
 
-on:
+# Publishes with trusted publishing to PyPI on releases created in the GitHub
+# UI once their status is "published". For draft status, nothing happens.
+#
+# More on trusted publishing: https://docs.pypi.org/trusted-publishers/
+# Documentation is deployed separately on every push to main (deploy-docs.yaml).
+
+on:  # yamllint disable-line rule:truthy
   release:
-    types: [created]
+    types: [published]
+
+permissions: {}
 
 jobs:
-  build-n-publish:
-    name: Build and publish Python 🐍 distributions 📦 to PyPI + build documentation
+  build:
+    name: Build Python 🐍 distributions 📦 for publishing
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        pyversion: ["3.13"]
+
+    steps:
+      # https://github.com/actions/checkout
+      - name: Check out repository
+        uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0  # full history so that the version is derived from the release tag
+          persist-credentials: false
+
+      # https://github.com/astral-sh/setup-uv
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.4.0
+        with:
+          python-version: ${{ matrix.pyversion }}
+          enable-cache: true
+
+      # https://github.com/actions/setup-python
+      - name: Set up Python
+        uses: actions/setup-python@v7.1.0
+        with:
+          python-version: ${{ matrix.pyversion }}
+
+      - name: Build source and wheel archives
+        run: uv build
+
+      # https://github.com/actions/upload-artifact
+      - name: Store built distribution
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: distribution-files
+          path: dist/
+
+  pypi-publish:
+    name: Publish Python 🐍 package 📦 to PyPI
+    needs: build
     runs-on: ubuntu-latest
     environment:
+      # Must match the environment configured for the trusted publisher on PyPI
       name: publish
       url: https://pypi.org/p/opencloning-linkml
     permissions:
-      id-token: write
-      contents: write
-
+      id-token: write  # this permission is mandatory for trusted publishing
     steps:
-      - uses: actions/checkout@v3
-
-      - name: Set up Python
-        uses: actions/setup-python@v4
+      # https://github.com/actions/download-artifact
+      - name: Download built distribution
+        uses: actions/download-artifact@v8.0.2
         with:
-          python-version: 3.11
+          name: distribution-files
+          path: dist
 
-      - name: Install Poetry
-        run: |
-          pip install poetry
-          poetry self add "poetry-dynamic-versioning[plugin]"
-
-      - name: Build documentation.
-        run: |
-          poetry install
-          mkdir -p docs
-          touch docs/.nojekyll
-          poetry run make gendoc
-          ([ ! -f docs/about.md ] && cp src/docs/about.md docs/) || true
-          poetry run mkdocs gh-deploy --force
-
-      - name: Build source and wheel archives
-        run: poetry build
-
-      - name: Publish distribution 📦 to PyPI
-        uses: pypa/gh-action-pypi-publish@release/v1
+      # https://github.com/pypa/gh-action-pypi-publish
+      - name: Publish package 📦 to PyPI
+        uses: pypa/gh-action-pypi-publish@v1.14.3
+        with:
+          verbose: true
