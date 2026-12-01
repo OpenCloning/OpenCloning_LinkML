@@ -21,18 +21,6 @@
          <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/AnnotationReport/</loc>
-         <lastmod>2026-12-01</lastmod>
-    </url>
-    <url>
-         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/AnnotationSource/</loc>
-         <lastmod>2026-12-01</lastmod>
-    </url>
-    <url>
-         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/AnnotationTool/</loc>
-         <lastmod>2026-12-01</lastmod>
-    </url>
-    <url>
          <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/AssemblyFragment/</loc>
          <lastmod>2026-12-01</lastmod>
     </url>
@@ -113,19 +101,11 @@
          <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/Description/</loc>
-         <lastmod>2026-12-01</lastmod>
-    </url>
-    <url>
          <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/Double/</loc>
          <lastmod>2026-12-01</lastmod>
     </url>
     <url>
          <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/EuroscarfSource/</loc>
-         <lastmod>2026-12-01</lastmod>
-    </url>
-    <url>
-         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/Feature/</loc>
          <lastmod>2026-12-01</lastmod>
     </url>
     <url>
@@ -229,10 +209,6 @@
          <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/PlannotateAnnotationReport/</loc>
-         <lastmod>2026-12-01</lastmod>
-    </url>
-    <url>
          <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/PolymeraseExtensionSource/</loc>
          <lastmod>2026-12-01</lastmod>
     </url>
@@ -333,10 +309,6 @@
          <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/Type/</loc>
-         <lastmod>2026-12-01</lastmod>
-    </url>
-    <url>
          <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/UploadedFileSource/</loc>
          <lastmod>2026-12-01</lastmod>
     </url>
@@ -369,18 +341,6 @@
          <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/annotation_report/</loc>
-         <lastmod>2026-12-01</lastmod>
-    </url>
-    <url>
-         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/annotation_tool/</loc>
-         <lastmod>2026-12-01</lastmod>
-    </url>
-    <url>
-         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/annotation_tool_version/</loc>
-         <lastmod>2026-12-01</lastmod>
-    </url>
-    <url>
          <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/assembly_accession/</loc>
          <lastmod>2026-12-01</lastmod>
     </url>
@@ -409,19 +369,11 @@
          <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/database/</loc>
-         <lastmod>2026-12-01</lastmod>
-    </url>
-    <url>
          <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/database_id/</loc>
          <lastmod>2026-12-01</lastmod>
     </url>
     <url>
          <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/description/</loc>
-         <lastmod>2026-12-01</lastmod>
-    </url>
-    <url>
-         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/end_location/</loc>
          <lastmod>2026-12-01</lastmod>
     </url>
     <url>
@@ -441,15 +393,7 @@
          <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/fragment/</loc>
-         <lastmod>2026-12-01</lastmod>
-    </url>
-    <url>
          <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/frontend_version/</loc>
-         <lastmod>2026-12-01</lastmod>
-    </url>
-    <url>
-         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/full_length_of_feature_in_db/</loc>
          <lastmod>2026-12-01</lastmod>
     </url>
     <url>
@@ -489,10 +433,6 @@
          <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/length_of_found_feature/</loc>
-         <lastmod>2026-12-01</lastmod>
-    </url>
-    <url>
          <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/locus_tag/</loc>
          <lastmod>2026-12-01</lastmod>
     </url>
@@ -518,14 +458,6 @@
     </url>
     <url>
          <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/overhang_watson_3prime/</loc>
-         <lastmod>2026-12-01</lastmod>
-    </url>
-    <url>
-         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/percent_identity/</loc>
-         <lastmod>2026-12-01</lastmod>
-    </url>
-    <url>
-         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/percent_match_length/</loc>
          <lastmod>2026-12-01</lastmod>
     </url>
     <url>
@@ -618,18 +550,6 @@
     </url>
     <url>
          <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/sources/</loc>
-         <lastmod>2026-12-01</lastmod>
-    </url>
-    <url>
-         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/sseqid/</loc>
-         <lastmod>2026-12-01</lastmod>
-    </url>
-    <url>
-         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/start_location/</loc>
-         <lastmod>2026-12-01</lastmod>
-    </url>
-    <url>
-         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/strand/</loc>
          <lastmod>2026-12-01</lastmod>
     </url>
     <url>
