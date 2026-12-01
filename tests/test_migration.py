@@ -251,22 +251,22 @@ class TestMigration(unittest.TestCase):
         with self.assertRaises(ValidationError):
             CloningStrategy.model_validate(data)
 
-    @unittest.skip("Migration dropping AnnotationSource not implemented yet (waiting for the migration rework)")
-    def test_1_0_0_drop_annotation_source(self):
+    def test_0_4_9_to_1_1_0_AnnotationSource(self):
         # File: sequence 1 (UploadedFileSource 1) -> AnnotationSource 2 -> sequence 2 -> ReverseComplementSource 5
         # After migration: the annotated sequence becomes the output of UploadedFileSource 1 (so it takes id 1),
         # the unannotated sequence 1 and AnnotationSource 2 are dropped, and ReverseComplementSource 5 takes
         # sequence 1 as input.
-        from opencloning_linkml.datamodel import CloningStrategy
+        from opencloning_linkml.migrations.model_archive.v1_1_0 import CloningStrategy as new_CloningStrategy
 
         with open(os.path.join(test_folder, "migration/v1.0.0/plannotate.json"), "r") as f:
             data = json.load(f)
         annotated_file_content = next(s["file_content"] for s in data["sequences"] if s["id"] == 2)
         reverse_complement_file_content = next(s["file_content"] for s in data["sequences"] if s["id"] == 5)
 
-        migrated_data = migrate(data)
+        migrated_data = migrate(data, "1.1.0")
         # Passes the validation
-        CloningStrategy.model_validate(migrated_data)
+        new_CloningStrategy.model_validate(migrated_data)
+        self.assertEqual(migrated_data["schema_version"], "1.1.0")
 
         sources = {s["id"]: s for s in migrated_data["sources"]}
         sequences = {s["id"]: s for s in migrated_data["sequences"]}
@@ -286,6 +286,55 @@ class TestMigration(unittest.TestCase):
         self.assertEqual(sources[5]["type"], "ReverseComplementSource")
         self.assertEqual(sources[5]["input"], [{"type": "SourceInput", "sequence": 1}])
         self.assertEqual(sequences[5]["file_content"], reverse_complement_file_content)
+
+        # Data from 0.4.9 (no 0.4.9 -> 1.0.0 step) also goes through this migration
+        data["schema_version"] = "0.4.9"
+        self.assertEqual(migrate(data, "1.1.0"), migrated_data)
+
+    def test_0_4_9_to_1_1_0_chained_AnnotationSource(self):
+        # Sequence 1 annotated twice (2, then 3). Sequence 2 is used by source 4, sequence 3 has a file
+        # and the last annotation has an output_name. Everything should point to sequence 1, which has
+        # the content of sequence 3.
+        from opencloning_linkml.migrations.model_archive.v1_1_0 import CloningStrategy as new_CloningStrategy
+
+        with open(os.path.join(test_folder, "migration/v1.0.0/plannotate.json"), "r") as f:
+            example = json.load(f)
+        uploaded_source = next(s for s in example["sources"] if s["type"] == "UploadedFileSource")
+        annotation_source = next(s for s in example["sources"] if s["type"] == "AnnotationSource")
+        reverse_complement_source = next(s for s in example["sources"] if s["type"] == "ReverseComplementSource")
+        sequence = example["sequences"][0]
+
+        data = {
+            "schema_version": "1.0.0",
+            "sequences": [{**sequence, "id": i, "file_content": f"content {i}"} for i in range(1, 5)],
+            "sources": [
+                uploaded_source,
+                {**annotation_source, "id": 2, "input": [{"type": "SourceInput", "sequence": 1}]},
+                {
+                    **annotation_source,
+                    "id": 3,
+                    "input": [{"type": "SourceInput", "sequence": 2}],
+                    "output_name": "annotated",
+                },
+                {**reverse_complement_source, "id": 4, "input": [{"type": "SourceInput", "sequence": 2}]},
+            ],
+            "primers": [],
+            "files": [
+                {"type": "AssociatedFile", "sequence_id": 3, "file_name": "seq.ab1", "file_type": "Sequencing file"}
+            ],
+        }
+
+        migrated_data = migrate(data, "1.1.0")
+        new_CloningStrategy.model_validate(migrated_data)
+        sources = {s["id"]: s for s in migrated_data["sources"]}
+        sequences = {s["id"]: s for s in migrated_data["sequences"]}
+        self.assertEqual(sorted(sources), [1, 4])
+        self.assertEqual(sorted(sequences), [1, 4])
+        self.assertEqual(sequences[1]["file_content"], "content 3")
+        self.assertEqual(sequences[4]["file_content"], "content 4")
+        self.assertEqual(sources[1]["output_name"], "annotated")
+        self.assertEqual(sources[4]["input"], [{"type": "SourceInput", "sequence": 1}])
+        self.assertEqual(migrated_data["files"][0]["sequence_id"], 1)
 
     def test_migration_script(self):
 
