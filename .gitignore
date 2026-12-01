@@ -1,4 +1,6 @@
-/docs/
+# generated part of documentation
+/docs/elements/*.md
+/docs/schema/
 /project/docs/
 /tmp/
 # linkml-run-examples output
