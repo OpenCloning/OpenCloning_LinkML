@@ -25,9 +25,9 @@ classifiers = [
 
 [tool.poetry.dependencies]
 python = "^3.10"
-pydantic = "^2.7.1"
+pydantic = "^2.14.4"
 
-linkml = "^1.9.2"
+linkml = "^1.12.1"
 
 [tool.poetry-dynamic-versioning]
 enable = true
@@ -35,17 +35,17 @@ style = "pep440"
 vcs = "git"
 
 [tool.poetry.group.dev.dependencies]
-linkml = "^1.7.8"
-linkml-runtime = "^1.7.5"
-mkdocs-material = "^8.2.8"
-mkdocs-mermaid2-plugin = "^0.6.0"
-schemasheets = "^0.1.14"
-autopep8 = "^2.1.0"
-flake8-bugbear = "^24.4.21"
-black = "24.2.0"
-pre-commit = "^3.7.0"
+linkml = "^1.12.1"
+linkml-runtime = "^1.12.1"
+mkdocs-material = "^9.7.7"
+mkdocs-mermaid2-plugin = "^1.2.3"
+schemasheets = "^0.4.0"
+autopep8 = "^2.3.2"
+flake8-bugbear = "^26.10.27"
+black = "26.10.1"
+pre-commit = "^4.6.2"
 
-pygithub = "^2.5.0"
+pygithub = "^2.10.0"
 [tool.poetry.extras]
 docs = ["linkml", "mkdocs-material"]
 
