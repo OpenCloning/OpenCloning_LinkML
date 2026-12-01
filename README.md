@@ -69,4 +69,6 @@ To add a migration from version `X.Y.Z` to a new version `A.B.C`, follow these s
 ## Credits
 
 This project was made with
-[linkml-project-cookiecutter](https://github.com/linkml/linkml-project-cookiecutter).
+[linkml-project-cookiecutter](https://github.com/linkml/linkml-project-cookiecutter)
+and is kept up to date with its successor,
+[linkml-project-copier](https://github.com/linkml/linkml-project-copier).
