@@ -1,13 +1,8 @@
-# metamodel_version: 1.7.0
+# metamodel_version: 1.12.0
 enum AddgeneSequenceType
   {
     depositor__HYPHEN_MINUS__full
     addgene__HYPHEN_MINUS__full
-  }
-
-enum AnnotationTool
-  {
-    plannotate
   }
 
 enum AssociatedFileType
@@ -43,31 +38,14 @@ enum SequenceFileFormat
 
 type AddgeneIdSource
   {
-    id: Integer!
+    id: Int!
     type: String
     outputName: String
-    databaseId: Integer
+    databaseId: Int
     input: [SourceInput]
     repositoryId: String!
     sequenceFileUrl: String
     addgeneSequenceType: AddgeneSequenceType
-  }
-
-type AnnotationReport
-  {
-    type: String
-  }
-
-type AnnotationSource
-  {
-    id: Integer!
-    type: String
-    outputName: String
-    databaseId: Integer
-    input: [SourceInput]
-    annotationTool: AnnotationTool!
-    annotationToolVersion: String
-    annotationReport: [AnnotationReport]
   }
 
 type AssemblyFragment
@@ -81,10 +59,10 @@ type AssemblyFragment
 
 type AssemblySource
   {
-    id: Integer!
+    id: Int!
     type: String
     outputName: String
-    databaseId: Integer
+    databaseId: Int
     input: [SourceInput]
     circular: Boolean
   }
@@ -99,10 +77,10 @@ type AssociatedFile
 
 type BenchlingUrlSource
   {
-    id: Integer!
+    id: Int!
     type: String
     outputName: String
-    databaseId: Integer
+    databaseId: Int
     input: [SourceInput]
     repositoryId: String!
   }
@@ -137,10 +115,10 @@ type CollectionOptionInfo
 
 type CollectionSource
   {
-    id: Integer!
+    id: Int!
     type: String
     outputName: String
-    databaseId: Integer
+    databaseId: Int
     input: [SourceInput]
     categoryId: String
     title: String!
@@ -151,49 +129,49 @@ type CollectionSource
 
 type CreLoxRecombinationSource
   {
-    id: Integer!
+    id: Int!
     type: String
     outputName: String
-    databaseId: Integer
+    databaseId: Int
     input: [SourceInput]
     circular: Boolean
   }
 
 type CRISPRSource
   {
-    id: Integer!
+    id: Int!
     type: String
     outputName: String
-    databaseId: Integer
+    databaseId: Int
     input: [SourceInput]
     circular: Boolean
   }
 
 type DatabaseSource
   {
-    id: Integer!
+    id: Int!
     type: String
     outputName: String
     input: [SourceInput]
-    databaseId: Integer!
+    databaseId: Int!
   }
 
 type EuroscarfSource
   {
-    id: Integer!
+    id: Int!
     type: String
     outputName: String
-    databaseId: Integer
+    databaseId: Int
     input: [SourceInput]
     repositoryId: String!
   }
 
 type GatewaySource
   {
-    id: Integer!
+    id: Int!
     type: String
     outputName: String
-    databaseId: Integer
+    databaseId: Int
     input: [SourceInput]
     circular: Boolean
     reactionType: GatewayReactionType!
@@ -202,45 +180,45 @@ type GatewaySource
 
 type GenomeCoordinatesSource
   {
-    id: Integer!
+    id: Int!
     type: String
     outputName: String
-    databaseId: Integer
+    databaseId: Int
     input: [SourceInput]
     coordinates: SimpleSequenceLocation
     repositoryId: String!
     assemblyAccession: String
     locusTag: String
-    geneId: Integer
+    geneId: Int
     location: String!
   }
 
 type GibsonAssemblySource
   {
-    id: Integer!
+    id: Int!
     type: String
     outputName: String
-    databaseId: Integer
+    databaseId: Int
     input: [SourceInput]
     circular: Boolean
   }
 
 type HomologousRecombinationSource
   {
-    id: Integer!
+    id: Int!
     type: String
     outputName: String
-    databaseId: Integer
+    databaseId: Int
     input: [SourceInput]
     circular: Boolean
   }
 
 type IGEMSource
   {
-    id: Integer!
+    id: Int!
     type: String
     outputName: String
-    databaseId: Integer
+    databaseId: Int
     input: [SourceInput]
     sequenceFileUrl: String!
     repositoryId: String!
@@ -248,64 +226,64 @@ type IGEMSource
 
 type InFusionSource
   {
-    id: Integer!
+    id: Int!
     type: String
     outputName: String
-    databaseId: Integer
+    databaseId: Int
     input: [SourceInput]
     circular: Boolean
   }
 
 type InVivoAssemblySource
   {
-    id: Integer!
+    id: Int!
     type: String
     outputName: String
-    databaseId: Integer
+    databaseId: Int
     input: [SourceInput]
     circular: Boolean
   }
 
 type LigationSource
   {
-    id: Integer!
+    id: Int!
     type: String
     outputName: String
-    databaseId: Integer
+    databaseId: Int
     input: [SourceInput]
     circular: Boolean
   }
 
 type ManuallyTypedSequence
   {
-    id: Integer!
+    id: Int!
     type: String
-    overhangCrick3prime: Integer
-    overhangWatson3prime: Integer
+    overhangCrick3prime: Int
+    overhangWatson3prime: Int
     sequence: String!
     circular: Boolean
   }
 
 type ManuallyTypedSource
   {
-    id: Integer!
+    id: Int!
     type: String
     outputName: String
-    databaseId: Integer
+    databaseId: Int
     input: [SourceInput]
   }
 
 type NamedThing
   {
-    id: Integer!
+    id: Int!
   }
 
 type NCBISequenceSource
   {
-    id: Integer!
+    id: Int!
     type: String
     outputName: String
-    databaseId: Integer
+    databaseId: Int
     input: [SourceInput]
     coordinates: SimpleSequenceLocation
     repositoryId: String!
@@ -313,20 +291,20 @@ type NCBISequenceSource
 
 type OligoHybridizationSource
   {
-    id: Integer!
+    id: Int!
     type: String
     outputName: String
-    databaseId: Integer
+    databaseId: Int
     input: [SourceInput]
-    overhangCrick3prime: Integer
+    overhangCrick3prime: Int
   }
 
 type OpenDNACollectionsSource
   {
-    id: Integer!
+    id: Int!
     type: String
     outputName: String
-    databaseId: Integer
+    databaseId: Int
     input: [SourceInput]
     sequenceFileUrl: String
     repositoryId: String!
@@ -334,59 +312,40 @@ type OpenDNACollectionsSource
 
 type OverlapExtensionPCRLigationSource
   {
-    id: Integer!
+    id: Int!
     type: String
     outputName: String
-    databaseId: Integer
+    databaseId: Int
     input: [SourceInput]
     circular: Boolean
   }
 
 type PCRSource
   {
-    id: Integer!
+    id: Int!
     type: String
     outputName: String
-    databaseId: Integer
+    databaseId: Int
     input: [SourceInput]
     circular: Boolean
     addPrimerFeatures: Boolean
   }
 
-type PlannotateAnnotationReport
-  {
-    type: String
-    sseqid: String
-    startLocation: Integer
-    endLocation: Integer
-    strand: Integer
-    percentIdentity: Float
-    fullLengthOfFeatureInDb: Integer
-    lengthOfFoundFeature: Integer
-    percentMatchLength: Float
-    fragment: Boolean
-    database: String
-    feature: String
-    type: String
-    description: String
-    sequence: String
-  }
-
 type PolymeraseExtensionSource
   {
-    id: Integer!
+    id: Int!
     type: String
     outputName: String
-    databaseId: Integer
+    databaseId: Int
     input: [SourceInput]
   }
 
 type Primer
   {
-    id: Integer!
+    id: Int!
     type: String
     name: String
-    databaseId: Integer
+    databaseId: Int
     sequence: String
   }
 
@@ -401,10 +360,10 @@ type Recombinase
 
 type RecombinaseSource
   {
-    id: Integer!
+    id: Int!
     type: String
     outputName: String
-    databaseId: Integer
+    databaseId: Int
     input: [SourceInput]
     circular: Boolean
     recombinases: [Recombinase]!
@@ -412,20 +371,20 @@ type RecombinaseSource
 
 type RepositoryIdSource
   {
-    id: Integer!
+    id: Int!
     type: String
     outputName: String
-    databaseId: Integer
+    databaseId: Int
     input: [SourceInput]
     repositoryId: String!
   }
 
 type RestrictionAndLigationSource
   {
-    id: Integer!
+    id: Int!
     type: String
     outputName: String
-    databaseId: Integer
+    databaseId: Int
     input: [SourceInput]
     circular: Boolean
     restrictionEnzymes: [String]!
@@ -433,10 +392,10 @@ type RestrictionAndLigationSource
 
 type RestrictionEnzymeDigestionSource
   {
-    id: Integer!
+    id: Int!
     type: String
     outputName: String
-    databaseId: Integer
+    databaseId: Int
     input: [SourceInput]
     leftEdge: RestrictionSequenceCut
     rightEdge: RestrictionSequenceCut
@@ -444,38 +403,38 @@ type RestrictionEnzymeDigestionSource
 
 type RestrictionSequenceCut
   {
-    cutWatson: Integer!
-    overhang: Integer!
+    cutWatson: Int!
+    overhang: Int!
     restrictionEnzyme: String!
   }
 
 type ReverseComplementSource
   {
-    id: Integer!
+    id: Int!
     type: String
     outputName: String
-    databaseId: Integer
+    databaseId: Int
     input: [SourceInput]
   }
 
 interface Sequence
   {
-    id: Integer!
+    id: Int!
     type: String
   }
 
 type SequenceCut
   {
-    cutWatson: Integer!
-    overhang: Integer!
+    cutWatson: Int!
+    overhang: Int!
   }
 
 type SequenceCutSource
   {
-    id: Integer!
+    id: Int!
     type: String
     outputName: String
-    databaseId: Integer
+    databaseId: Int
     input: [SourceInput]
     leftEdge: SequenceCut
     rightEdge: SequenceCut
@@ -492,10 +451,10 @@ type SequencingFile
 
 type SEVASource
   {
-    id: Integer!
+    id: Int!
     type: String
     outputName: String
-    databaseId: Integer
+    databaseId: Int
     input: [SourceInput]
     sequenceFileUrl: String
     repositoryId: String!
@@ -503,20 +462,20 @@ type SEVASource
 
 type SnapGenePlasmidSource
   {
-    id: Integer!
+    id: Int!
     type: String
     outputName: String
-    databaseId: Integer
+    databaseId: Int
     input: [SourceInput]
     repositoryId: String!
   }
 
 interface Source
   {
-    id: Integer!
+    id: Int!
     type: String
     outputName: String
-    databaseId: Integer
+    databaseId: Int
     input: [SourceInput]
   }
 
@@ -528,7 +487,7 @@ type SourceInput
 
 type TemplateSequence
   {
-    id: Integer!
+    id: Int!
     type: String
     circular: Boolean
     primerDesign: String
@@ -536,34 +495,34 @@ type TemplateSequence
 
 type TextFileSequence
   {
-    id: Integer!
+    id: Int!
     type: String
     sequenceFileFormat: SequenceFileFormat!
-    overhangCrick3prime: Integer
-    overhangWatson3prime: Integer
+    overhangCrick3prime: Int
+    overhangWatson3prime: Int
     fileContent: String
   }
 
 type UploadedFileSource
   {
-    id: Integer!
+    id: Int!
     type: String
     outputName: String
-    databaseId: Integer
+    databaseId: Int
     input: [SourceInput]
     sequenceFileFormat: SequenceFileFormat!
     fileName: String
-    indexInFile: Integer
+    indexInFile: Int
     circularize: Boolean
     coordinates: SequenceRange
   }
 
 type WekWikGeneIdSource
   {
-    id: Integer!
+    id: Int!
     type: String
     outputName: String
-    databaseId: Integer
+    databaseId: Int
     input: [SourceInput]
     sequenceFileUrl: String
     repositoryId: String!

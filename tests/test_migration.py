@@ -240,6 +240,53 @@ class TestMigration(unittest.TestCase):
             migrate(data, "0.4.6")
         self.assertIn("newer than the target version", str(context.exception))
 
+    def test_annotation_source_removed_from_model(self):
+        from pydantic import ValidationError
+
+        from opencloning_linkml.datamodel import CloningStrategy
+
+        with open(os.path.join(test_folder, "migration/v1.0.0/plannotate.json"), "r") as f:
+            data = json.load(f)
+        self.assertIn("AnnotationSource", [s["type"] for s in data["sources"]])
+        with self.assertRaises(ValidationError):
+            CloningStrategy.model_validate(data)
+
+    @unittest.skip("Migration dropping AnnotationSource not implemented yet (waiting for the migration rework)")
+    def test_1_0_0_drop_annotation_source(self):
+        # File: sequence 1 (UploadedFileSource 1) -> AnnotationSource 2 -> sequence 2 -> ReverseComplementSource 5
+        # After migration: the annotated sequence becomes the output of UploadedFileSource 1 (so it takes id 1),
+        # the unannotated sequence 1 and AnnotationSource 2 are dropped, and ReverseComplementSource 5 takes
+        # sequence 1 as input.
+        from opencloning_linkml.datamodel import CloningStrategy
+
+        with open(os.path.join(test_folder, "migration/v1.0.0/plannotate.json"), "r") as f:
+            data = json.load(f)
+        annotated_file_content = next(s["file_content"] for s in data["sequences"] if s["id"] == 2)
+        reverse_complement_file_content = next(s["file_content"] for s in data["sequences"] if s["id"] == 5)
+
+        migrated_data = migrate(data)
+        # Passes the validation
+        CloningStrategy.model_validate(migrated_data)
+
+        sources = {s["id"]: s for s in migrated_data["sources"]}
+        sequences = {s["id"]: s for s in migrated_data["sequences"]}
+        self.assertEqual(sorted(sources), [1, 5])
+        self.assertEqual(sorted(sequences), [1, 5])
+        self.assertNotIn("AnnotationSource", [s["type"] for s in migrated_data["sources"]])
+
+        # The original source is kept as it was
+        self.assertEqual(sources[1]["type"], "UploadedFileSource")
+        self.assertEqual(sources[1]["input"], [])
+        self.assertEqual(sources[1]["file_name"], "pFA6a-kanMX6.fasta")
+
+        # Its output is now the annotated sequence
+        self.assertEqual(sequences[1]["file_content"], annotated_file_content)
+
+        # Sources that used the annotated sequence now point to the original id
+        self.assertEqual(sources[5]["type"], "ReverseComplementSource")
+        self.assertEqual(sources[5]["input"], [{"type": "SourceInput", "sequence": 1}])
+        self.assertEqual(sequences[5]["file_content"], reverse_complement_file_content)
+
     def test_migration_script(self):
 
         with tempfile.TemporaryDirectory() as tmp_dir:

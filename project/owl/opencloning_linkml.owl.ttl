@@ -1,2187 +1,1786 @@
-@prefix NCIT: <http://purl.obolibrary.org/obo/NCIT_> .
-@prefix OBI: <http://purl.obolibrary.org/obo/OBI_> .
-@prefix bioschemas: <https://bioschemas.org/> .
-@prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix linkml: <https://w3id.org/linkml/> .
 @prefix opencloning_linkml: <https://opencloning.github.io/OpenCloning_LinkML/> .
-@prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix schema1: <http://schema.org/> .
+@prefix NCIT: <http://purl.obolibrary.org/obo/NCIT_> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix OBI: <http://purl.obolibrary.org/obo/OBI_> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-
-opencloning_linkml:CloningStrategy a owl:Class,
-        linkml:ClassDefinition ;
-    rdfs:label "CloningStrategy" ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:allValuesFrom opencloning_linkml:Primer ;
-            owl:onProperty opencloning_linkml:primers ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:description ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:primers ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:frontend_version ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:schema_version ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom opencloning_linkml:Sequence ;
-            owl:onProperty opencloning_linkml:sequences ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:files ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty opencloning_linkml:description ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:backend_version ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:frontend_version ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:description ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom opencloning_linkml:version_number ;
-            owl:onProperty opencloning_linkml:schema_version ],
-        [ a owl:Restriction ;
-            owl:minCardinality 1 ;
-            owl:onProperty opencloning_linkml:sources ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:backend_version ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom opencloning_linkml:version_number ;
-            owl:onProperty opencloning_linkml:frontend_version ],
-        [ a owl:Restriction ;
-            owl:minCardinality 1 ;
-            owl:onProperty opencloning_linkml:sequences ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:schema_version ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom opencloning_linkml:version_number ;
-            owl:onProperty opencloning_linkml:backend_version ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom opencloning_linkml:Source ;
-            owl:onProperty opencloning_linkml:sources ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom opencloning_linkml:AssociatedFile ;
-            owl:onProperty opencloning_linkml:files ] ;
-    skos:definition "Represents a cloning strategy" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-NCIT:C171177 a owl:Class,
-        opencloning_linkml:AssociatedFileType ;
-    rdfs:label "Sequencing file" ;
-    rdfs:subClassOf opencloning_linkml:AssociatedFileType .
-
-<https://opencloning.github.io/OpenCloning_LinkML/AnnotationTool#plannotate> a owl:Class,
-        opencloning_linkml:AnnotationTool ;
-    rdfs:label "plannotate" ;
-    rdfs:subClassOf opencloning_linkml:AnnotationTool .
-
-opencloning_linkml:CollectionOption a owl:Class,
-        linkml:ClassDefinition ;
-    rdfs:label "CollectionOption" ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:info ],
-        [ a owl:Restriction ;
-            owl:minCardinality 1 ;
-            owl:onProperty opencloning_linkml:source ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:name ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:info ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty opencloning_linkml:name ],
-        [ a owl:Restriction ;
-            owl:minCardinality 1 ;
-            owl:onProperty opencloning_linkml:name ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom opencloning_linkml:CollectionOptionInfo ;
-            owl:onProperty opencloning_linkml:info ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom opencloning_linkml:Source ;
-            owl:onProperty opencloning_linkml:source ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:source ] ;
-    skos:definition "Represents an option in a collection" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:CollectionOptionInfo a owl:Class,
-        linkml:ClassDefinition ;
-    rdfs:label "CollectionOptionInfo" ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:resistance ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:name ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:well ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:type ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:resistance ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom opencloning_linkml:CollectionOptionType ;
-            owl:onProperty opencloning_linkml:type ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:description ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty opencloning_linkml:resistance ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:name ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:well ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty opencloning_linkml:well ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:description ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty opencloning_linkml:description ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty opencloning_linkml:name ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:type ] ;
-    skos:definition "Additional information about a collection option" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:Recombinase a owl:Class,
-        linkml:ClassDefinition ;
-    rdfs:label "Recombinase" ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:site2 ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:site1_name ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty opencloning_linkml:name ],
-        [ a owl:Restriction ;
-            owl:minCardinality 1 ;
-            owl:onProperty opencloning_linkml:site2 ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty opencloning_linkml:site2_name ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom [ a rdfs:Datatype ;
-                    owl:intersectionOf ( linkml:String [ a rdfs:Datatype ;
-                                owl:onDatatype xsd:string ;
-                                owl:withRestrictions ( [ xsd:pattern "^[A-Z]+[a-z]+[A-Z]+$" ] ) ] ) ] ;
-            owl:onProperty opencloning_linkml:site2 ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:site2_name ],
-        [ a owl:Restriction ;
-            owl:minCardinality 1 ;
-            owl:onProperty opencloning_linkml:site1 ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom [ a rdfs:Datatype ;
-                    owl:intersectionOf ( linkml:String [ a rdfs:Datatype ;
-                                owl:onDatatype xsd:string ;
-                                owl:withRestrictions ( [ xsd:pattern "^[A-Z]+[a-z]+[A-Z]+$" ] ) ] ) ] ;
-            owl:onProperty opencloning_linkml:site1 ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:name ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty opencloning_linkml:site1_name ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:site1 ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:site2_name ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:name ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:site1_name ] ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:simple_sequence_location a owl:Class,
-        linkml:TypeDefinition ;
-    rdfs:subClassOf linkml:String .
-
-opencloning_linkml:AddgeneIdSource a owl:Class,
-        linkml:ClassDefinition ;
-    rdfs:label "AddgeneIdSource" ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:sequence_file_url ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:addgene_sequence_type ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom [ a rdfs:Datatype ;
-                    owl:intersectionOf ( linkml:String [ a rdfs:Datatype ;
-                                owl:onDatatype xsd:string ;
-                                owl:withRestrictions ( [ xsd:pattern "^https?:\\/\\/(www\\.)?[-a-zA-Z0-9@:%._\\+~#=]{1,256}\\.[a-zA-Z0-9()]{1,6}\\b([-a-zA-Z0-9()@:%_\\+.~#?&//=]*)$" ] ) ] ) ] ;
-            owl:onProperty opencloning_linkml:sequence_file_url ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom opencloning_linkml:AddgeneSequenceType ;
-            owl:onProperty opencloning_linkml:addgene_sequence_type ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:sequence_file_url ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:addgene_sequence_type ],
-        opencloning_linkml:RepositoryIdSource ;
-    skos:definition "Represents the source of a sequence that is identified by an Addgene id" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-<https://opencloning.github.io/OpenCloning_LinkML/AddgeneSequenceType#addgene-full> a owl:Class,
-        opencloning_linkml:AddgeneSequenceType ;
-    rdfs:label "addgene-full" ;
-    rdfs:subClassOf opencloning_linkml:AddgeneSequenceType .
-
-<https://opencloning.github.io/OpenCloning_LinkML/AddgeneSequenceType#depositor-full> a owl:Class,
-        opencloning_linkml:AddgeneSequenceType ;
-    rdfs:label "depositor-full" ;
-    rdfs:subClassOf opencloning_linkml:AddgeneSequenceType .
-
-opencloning_linkml:AnnotationSource a owl:Class,
-        linkml:ClassDefinition ;
-    rdfs:label "AnnotationSource" ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:annotation_tool_version ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:annotation_report ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom opencloning_linkml:AnnotationTool ;
-            owl:onProperty opencloning_linkml:annotation_tool ],
-        [ a owl:Restriction ;
-            owl:minCardinality 1 ;
-            owl:onProperty opencloning_linkml:annotation_tool ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom opencloning_linkml:AnnotationReport ;
-            owl:onProperty opencloning_linkml:annotation_report ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty opencloning_linkml:annotation_tool_version ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:annotation_tool_version ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:annotation_tool ],
-        opencloning_linkml:Source ;
-    skos:definition "Represents a computational step in which sequence features are annotated in a sequence" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:AssemblyFragment a owl:Class,
-        linkml:ClassDefinition ;
-    rdfs:label "AssemblyFragment" ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:minCardinality 1 ;
-            owl:onProperty opencloning_linkml:reverse_complemented ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom opencloning_linkml:sequence_range ;
-            owl:onProperty opencloning_linkml:right_location ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:Boolean ;
-            owl:onProperty opencloning_linkml:reverse_complemented ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom opencloning_linkml:sequence_range ;
-            owl:onProperty opencloning_linkml:left_location ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:reverse_complemented ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:right_location ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:left_location ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:left_location ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:right_location ],
-        opencloning_linkml:SourceInput ;
-    skos:definition "Represents a fragment in an assembly" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:BenchlingUrlSource a owl:Class,
-        linkml:ClassDefinition ;
-    rdfs:label "BenchlingUrlSource" ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:allValuesFrom [ a rdfs:Datatype ;
-                    owl:onDatatype xsd:string ;
-                    owl:withRestrictions ( [ xsd:pattern "^https:\\/\\/benchling\\.com\\/.+\\.gb$" ] ) ] ;
-            owl:onProperty opencloning_linkml:repository_id ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:repository_id ],
-        [ a owl:Restriction ;
-            owl:minCardinality 1 ;
-            owl:onProperty opencloning_linkml:repository_id ],
-        opencloning_linkml:RepositoryIdSource ;
-    skos:definition "Represents the source of a sequence that is identified by a Benchling URL" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:CRISPRSource a owl:Class,
-        linkml:ClassDefinition ;
-    rdfs:label "CRISPRSource" ;
-    rdfs:subClassOf opencloning_linkml:HomologousRecombinationSource ;
-    skos:definition "Represents the source of a sequence that is generated by CRISPR" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-<https://opencloning.github.io/OpenCloning_LinkML/Collection#AddgenePlasmid> a owl:Class,
-        opencloning_linkml:Collection ;
-    rdfs:label "AddgenePlasmid" ;
-    rdfs:subClassOf opencloning_linkml:Collection .
-
-<https://opencloning.github.io/OpenCloning_LinkML/Collection#OligoPair> a owl:Class,
-        opencloning_linkml:Collection ;
-    rdfs:label "OligoPair" ;
-    rdfs:subClassOf opencloning_linkml:Collection .
-
-<https://opencloning.github.io/OpenCloning_LinkML/CollectionOptionType#AddgenePlasmid> a owl:Class,
-        opencloning_linkml:CollectionOptionType ;
-    rdfs:label "AddgenePlasmid" ;
-    rdfs:subClassOf opencloning_linkml:CollectionOptionType .
-
-<https://opencloning.github.io/OpenCloning_LinkML/CollectionOptionType#OligoPair> a owl:Class,
-        opencloning_linkml:CollectionOptionType ;
-    rdfs:label "OligoPair" ;
-    rdfs:subClassOf opencloning_linkml:CollectionOptionType .
-
-opencloning_linkml:CollectionSource a owl:Class,
-        linkml:ClassDefinition ;
-    rdfs:label "CollectionSource" ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty opencloning_linkml:description ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:description ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:options ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty opencloning_linkml:category_id ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:image ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:description ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty opencloning_linkml:title ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:title ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:category_id ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty opencloning_linkml:image ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:category_id ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom opencloning_linkml:CollectionOption ;
-            owl:onProperty opencloning_linkml:options ],
-        [ a owl:Restriction ;
-            owl:minCardinality 1 ;
-            owl:onProperty opencloning_linkml:title ],
-        opencloning_linkml:Source ;
-    skos:definition "Represents a collection of possible sources in a template" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:CreLoxRecombinationSource a owl:Class,
-        linkml:ClassDefinition ;
-    rdfs:label "CreLoxRecombinationSource" ;
-    rdfs:subClassOf opencloning_linkml:AssemblySource ;
-    skos:definition "Represents the source of a sequence that is generated by Cre - Lox recombination" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:DatabaseSource a owl:Class,
-        linkml:ClassDefinition ;
-    rdfs:label "DatabaseSource" ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:database_id ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:Integer ;
-            owl:onProperty opencloning_linkml:database_id ],
-        [ a owl:Restriction ;
-            owl:minCardinality 1 ;
-            owl:onProperty opencloning_linkml:database_id ],
-        opencloning_linkml:Source ;
-    skos:definition "Represents the source of a sequence that is identified by a database id" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:EuroscarfSource a owl:Class,
-        linkml:ClassDefinition ;
-    rdfs:label "EuroscarfSource" ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:allValuesFrom [ a rdfs:Datatype ;
-                    owl:onDatatype xsd:string ;
-                    owl:withRestrictions ( [ xsd:pattern "^P\\d+$" ] ) ] ;
-            owl:onProperty opencloning_linkml:repository_id ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:repository_id ],
-        [ a owl:Restriction ;
-            owl:minCardinality 1 ;
-            owl:onProperty opencloning_linkml:repository_id ],
-        opencloning_linkml:RepositoryIdSource ;
-    skos:definition "Represents the source of a sequence from the Euroscarf plasmid library" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-<https://opencloning.github.io/OpenCloning_LinkML/GatewayReactionType#BP> a owl:Class,
-        opencloning_linkml:GatewayReactionType ;
-    rdfs:label "BP" ;
-    rdfs:subClassOf opencloning_linkml:GatewayReactionType .
-
-<https://opencloning.github.io/OpenCloning_LinkML/GatewayReactionType#LR> a owl:Class,
-        opencloning_linkml:GatewayReactionType ;
-    rdfs:label "LR" ;
-    rdfs:subClassOf opencloning_linkml:GatewayReactionType .
-
-opencloning_linkml:GatewaySource a owl:Class,
-        linkml:ClassDefinition ;
-    rdfs:label "GatewaySource" ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:greedy ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:greedy ],
-        [ a owl:Restriction ;
-            owl:minCardinality 1 ;
-            owl:onProperty opencloning_linkml:reaction_type ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom opencloning_linkml:GatewayReactionType ;
-            owl:onProperty opencloning_linkml:reaction_type ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:reaction_type ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:Boolean ;
-            owl:onProperty opencloning_linkml:greedy ],
-        opencloning_linkml:AssemblySource ;
-    skos:definition "Represents the source of a sequence that is generated by Gateway cloning" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:GenomeCoordinatesSource a owl:Class,
-        linkml:ClassDefinition ;
-    rdfs:label "GenomeCoordinatesSource" ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:locus_tag ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty opencloning_linkml:locus_tag ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:assembly_accession ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty opencloning_linkml:assembly_accession ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:assembly_accession ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:gene_id ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:Integer ;
-            owl:onProperty opencloning_linkml:gene_id ],
-        [ a owl:Restriction ;
-            owl:minCardinality 1 ;
-            owl:onProperty opencloning_linkml:location ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:locus_tag ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:gene_id ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:location ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty opencloning_linkml:location ],
-        opencloning_linkml:NCBISequenceSource ;
-    skos:definition "Represents the source of a sequence that is identified by genome coordinates, requested from NCBI" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:GibsonAssemblySource a owl:Class,
-        linkml:ClassDefinition ;
-    rdfs:label "GibsonAssemblySource" ;
-    rdfs:subClassOf opencloning_linkml:AssemblySource ;
-    skos:definition "Represents the source of a sequence that is generated by Gibson assembly" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:IGEMSource a owl:Class,
-        linkml:ClassDefinition ;
-    rdfs:label "IGEMSource" ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty opencloning_linkml:repository_id ],
-        [ a owl:Restriction ;
-            owl:minCardinality 1 ;
-            owl:onProperty opencloning_linkml:repository_id ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:repository_id ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:sequence_file_url ],
-        [ a owl:Restriction ;
-            owl:minCardinality 1 ;
-            owl:onProperty opencloning_linkml:sequence_file_url ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom [ a rdfs:Datatype ;
-                    owl:intersectionOf ( linkml:String [ a rdfs:Datatype ;
-                                owl:onDatatype xsd:string ;
-                                owl:withRestrictions ( [ xsd:pattern "^.*.gb$" ] ) ] ) ] ;
-            owl:onProperty opencloning_linkml:sequence_file_url ],
-        opencloning_linkml:RepositoryIdSource ;
-    skos:definition "Represents the source of a sequence from an iGEM collection" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:InFusionSource a owl:Class,
-        linkml:ClassDefinition ;
-    rdfs:label "InFusionSource" ;
-    rdfs:subClassOf opencloning_linkml:AssemblySource ;
-    skos:definition "Represents the source of a sequence that is generated by In-Fusion cloning by Takara Bio" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:InVivoAssemblySource a owl:Class,
-        linkml:ClassDefinition ;
-    rdfs:label "InVivoAssemblySource" ;
-    rdfs:subClassOf opencloning_linkml:AssemblySource ;
-    skos:definition "Represents the source of a sequence that is generated by in vivo assembly. Algorithmically equivalent to Gibson assembly." ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:LigationSource a owl:Class,
-        linkml:ClassDefinition ;
-    rdfs:label "LigationSource" ;
-    rdfs:subClassOf opencloning_linkml:AssemblySource ;
-    skos:definition "Represents the source of a sequence that is generated by ligation with sticky or blunt ends." ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:ManuallyTypedSequence a owl:Class,
-        linkml:ClassDefinition ;
-    rdfs:label "ManuallyTypedSequence" ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:overhang_watson_3prime ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:overhang_watson_3prime ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:overhang_crick_3prime ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom [ a rdfs:Datatype ;
-                    owl:intersectionOf ( linkml:String [ a rdfs:Datatype ;
-                                owl:onDatatype xsd:string ;
-                                owl:withRestrictions ( [ xsd:pattern "^[acgtACGT]+$" ] ) ] ) ] ;
-            owl:onProperty opencloning_linkml:sequence ],
-        [ a owl:Restriction ;
-            owl:minCardinality 1 ;
-            owl:onProperty opencloning_linkml:sequence ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:overhang_crick_3prime ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:Integer ;
-            owl:onProperty opencloning_linkml:overhang_crick_3prime ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:Integer ;
-            owl:onProperty opencloning_linkml:overhang_watson_3prime ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:sequence ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:circular ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:circular ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:Boolean ;
-            owl:onProperty opencloning_linkml:circular ],
-        opencloning_linkml:Sequence ;
-    skos:definition "Represents a sequence that is manually typed by the user" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:ManuallyTypedSource a owl:Class,
-        linkml:ClassDefinition ;
-    rdfs:label "ManuallyTypedSource" ;
-    rdfs:subClassOf opencloning_linkml:Source ;
-    skos:definition "Represents the source of a sequence that is manually typed by the user" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:NamedThing a owl:Class,
-        linkml:ClassDefinition ;
-    rdfs:label "NamedThing" ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:id ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:Integer ;
-            owl:onProperty opencloning_linkml:id ],
-        [ a owl:Restriction ;
-            owl:minCardinality 1 ;
-            owl:onProperty opencloning_linkml:id ] ;
-    skos:exactMatch schema1:Thing ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:OligoHybridizationSource a owl:Class,
-        linkml:ClassDefinition ;
-    rdfs:label "OligoHybridizationSource" ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:overhang_crick_3prime ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:Integer ;
-            owl:onProperty opencloning_linkml:overhang_crick_3prime ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:overhang_crick_3prime ],
-        opencloning_linkml:Source ;
-    skos:definition "Represents the source of a sequence that is generated by oligo hybridization" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:OpenDNACollectionsSource a owl:Class,
-        linkml:ClassDefinition ;
-    rdfs:label "OpenDNACollectionsSource" ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:sequence_file_url ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:sequence_file_url ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom [ a rdfs:Datatype ;
-                    owl:onDatatype xsd:string ;
-                    owl:withRestrictions ( [ xsd:pattern "^[^\\/]+\\/[^\\/]+$" ] ) ] ;
-            owl:onProperty opencloning_linkml:repository_id ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom [ a rdfs:Datatype ;
-                    owl:intersectionOf ( linkml:String [ a rdfs:Datatype ;
-                                owl:onDatatype xsd:string ;
-                                owl:withRestrictions ( [ xsd:pattern "^https?:\\/\\/(www\\.)?[-a-zA-Z0-9@:%._\\+~#=]{1,256}\\.[a-zA-Z0-9()]{1,6}\\b([-a-zA-Z0-9()@:%_\\+.~#?&//=]*)$" ] ) ] ) ] ;
-            owl:onProperty opencloning_linkml:sequence_file_url ],
-        [ a owl:Restriction ;
-            owl:minCardinality 1 ;
-            owl:onProperty opencloning_linkml:repository_id ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:repository_id ],
-        opencloning_linkml:RepositoryIdSource ;
-    skos:definition "Represents the source of a sequence from the Open DNA collections" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:OverlapExtensionPCRLigationSource a owl:Class,
-        linkml:ClassDefinition ;
-    rdfs:label "OverlapExtensionPCRLigationSource" ;
-    rdfs:subClassOf opencloning_linkml:AssemblySource ;
-    skos:definition "Represents the source of a sequence that is generated by ligation of PCR products as part of overlap extension PCR. Algorithmically equivalent to Gibson assembly." ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:PCRSource a owl:Class,
-        linkml:ClassDefinition ;
-    rdfs:label "PCRSource" ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:add_primer_features ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:add_primer_features ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:Boolean ;
-            owl:onProperty opencloning_linkml:add_primer_features ],
-        opencloning_linkml:AssemblySource ;
-    skos:definition "Represents the source of a sequence that is generated by PCR" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:PlannotateAnnotationReport a owl:Class,
-        linkml:ClassDefinition ;
-    rdfs:label "PlannotateAnnotationReport" ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty opencloning_linkml:Type ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty opencloning_linkml:sseqid ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty opencloning_linkml:sequence ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:start_location ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:sequence ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:Float ;
-            owl:onProperty opencloning_linkml:percent_identity ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:percent_identity ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:Description ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:end_location ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:Float ;
-            owl:onProperty opencloning_linkml:percent_match_length ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty opencloning_linkml:Feature ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:Integer ;
-            owl:onProperty opencloning_linkml:strand ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:Integer ;
-            owl:onProperty opencloning_linkml:start_location ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:length_of_found_feature ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:strand ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:percent_match_length ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:Boolean ;
-            owl:onProperty opencloning_linkml:fragment ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:Integer ;
-            owl:onProperty opencloning_linkml:length_of_found_feature ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:sseqid ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:strand ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:Feature ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:fragment ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:Feature ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:full_length_of_feature_in_db ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:sseqid ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:percent_identity ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:Type ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:database ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty opencloning_linkml:database ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:fragment ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:sequence ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty opencloning_linkml:Description ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:Description ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:start_location ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:full_length_of_feature_in_db ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:end_location ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:length_of_found_feature ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:percent_match_length ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:database ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:Type ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:Integer ;
-            owl:onProperty opencloning_linkml:end_location ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:Integer ;
-            owl:onProperty opencloning_linkml:full_length_of_feature_in_db ],
-        opencloning_linkml:AnnotationReport ;
-    skos:definition "Represents a report of an annotation step using Plannotate" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:PolymeraseExtensionSource a owl:Class,
-        linkml:ClassDefinition ;
-    rdfs:label "PolymeraseExtensionSource" ;
-    rdfs:subClassOf opencloning_linkml:Source ;
-    skos:definition "Represents the source of a sequence that is generated by polymerase extension" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:RecombinaseSource a owl:Class,
-        linkml:ClassDefinition ;
-    rdfs:label "RecombinaseSource" ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:allValuesFrom opencloning_linkml:Recombinase ;
-            owl:onProperty opencloning_linkml:recombinases ],
-        [ a owl:Restriction ;
-            owl:minCardinality 1 ;
-            owl:onProperty opencloning_linkml:recombinases ],
-        opencloning_linkml:AssemblySource ;
-    skos:definition "Represents the source of a sequence that is generated by recombination using one or more recombinases" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:RestrictionAndLigationSource a owl:Class,
-        linkml:ClassDefinition ;
-    rdfs:label "RestrictionAndLigationSource" ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty opencloning_linkml:restriction_enzymes ],
-        [ a owl:Restriction ;
-            owl:minCardinality 1 ;
-            owl:onProperty opencloning_linkml:restriction_enzymes ],
-        opencloning_linkml:AssemblySource ;
-    skos:definition "Represents the source of a sequence that is generated by restriction and ligation" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:RestrictionEnzymeDigestionSource a owl:Class,
-        linkml:ClassDefinition ;
-    rdfs:label "RestrictionEnzymeDigestionSource" ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:allValuesFrom opencloning_linkml:RestrictionSequenceCut ;
-            owl:onProperty opencloning_linkml:left_edge ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:left_edge ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:right_edge ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:left_edge ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:right_edge ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom opencloning_linkml:RestrictionSequenceCut ;
-            owl:onProperty opencloning_linkml:right_edge ],
-        opencloning_linkml:SequenceCutSource ;
-    skos:definition "Represents the source of a sequence that is a subfragment of another sequence, generated by sequence cutting using restriction enzymes." ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:RestrictionSequenceCut a owl:Class,
-        linkml:ClassDefinition ;
-    rdfs:label "RestrictionSequenceCut" ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:minCardinality 1 ;
-            owl:onProperty opencloning_linkml:restriction_enzyme ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty opencloning_linkml:restriction_enzyme ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:restriction_enzyme ],
-        opencloning_linkml:SequenceCut ;
-    skos:definition "Represents a cut in a DNA sequence that is made by a restriction enzyme" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:ReverseComplementSource a owl:Class,
-        linkml:ClassDefinition ;
-    rdfs:label "ReverseComplementSource" ;
-    rdfs:subClassOf opencloning_linkml:Source ;
-    skos:definition "Represents the in-silico transformation of a sequence into its reverse complement" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:SEVASource a owl:Class,
-        linkml:ClassDefinition ;
-    rdfs:label "SEVASource" ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:minCardinality 1 ;
-            owl:onProperty opencloning_linkml:repository_id ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:sequence_file_url ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:repository_id ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom [ a rdfs:Datatype ;
-                    owl:intersectionOf ( linkml:String [ a rdfs:Datatype ;
-                                owl:onDatatype xsd:string ;
-                                owl:withRestrictions ( [ xsd:pattern "^https?:\\/\\/(www\\.)?[-a-zA-Z0-9@:%._\\+~#=]{1,256}\\.[a-zA-Z0-9()]{1,6}\\b([-a-zA-Z0-9()@:%_\\+.~#?&//=]*)$" ] ) ] ) ] ;
-            owl:onProperty opencloning_linkml:sequence_file_url ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:sequence_file_url ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom [ a rdfs:Datatype ;
-                    owl:onDatatype xsd:string ;
-                    owl:withRestrictions ( [ xsd:pattern "^pSEVA\\d+.*$" ] ) ] ;
-            owl:onProperty opencloning_linkml:repository_id ],
-        opencloning_linkml:RepositoryIdSource ;
-    skos:definition "Represents the source of a sequence that is identified by a SEVA id" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-<https://opencloning.github.io/OpenCloning_LinkML/SequenceFileFormat#embl> a owl:Class,
-        opencloning_linkml:SequenceFileFormat ;
-    rdfs:label "embl" ;
-    rdfs:subClassOf opencloning_linkml:SequenceFileFormat .
-
-<https://opencloning.github.io/OpenCloning_LinkML/SequenceFileFormat#fasta> a owl:Class,
-        opencloning_linkml:SequenceFileFormat ;
-    rdfs:label "fasta" ;
-    rdfs:subClassOf opencloning_linkml:SequenceFileFormat .
-
-<https://opencloning.github.io/OpenCloning_LinkML/SequenceFileFormat#genbank> a owl:Class,
-        opencloning_linkml:SequenceFileFormat ;
-    rdfs:label "genbank" ;
-    rdfs:subClassOf opencloning_linkml:SequenceFileFormat .
-
-<https://opencloning.github.io/OpenCloning_LinkML/SequenceFileFormat#snapgene> a owl:Class,
-        opencloning_linkml:SequenceFileFormat ;
-    rdfs:label "snapgene" ;
-    rdfs:subClassOf opencloning_linkml:SequenceFileFormat .
-
-opencloning_linkml:SequencingFile a owl:Class,
-        linkml:ClassDefinition ;
-    rdfs:label "SequencingFile" ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty opencloning_linkml:alignment ],
-        [ a owl:Restriction ;
-            owl:minCardinality 1 ;
-            owl:onProperty opencloning_linkml:alignment ],
-        opencloning_linkml:AssociatedFile ;
-    skos:definition "Represents a sequencing file and its alignment to a sequence" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:SnapGenePlasmidSource a owl:Class,
-        linkml:ClassDefinition ;
-    rdfs:label "SnapGenePlasmidSource" ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:minCardinality 1 ;
-            owl:onProperty opencloning_linkml:repository_id ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom [ a rdfs:Datatype ;
-                    owl:onDatatype xsd:string ;
-                    owl:withRestrictions ( [ xsd:pattern "^[^\\/]+\\/[^\\/]+$" ] ) ] ;
-            owl:onProperty opencloning_linkml:repository_id ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:repository_id ],
-        opencloning_linkml:RepositoryIdSource ;
-    skos:definition "Represents the source of a sequence from the SnapGene plasmid library identified by a SnapGene subpath of https://www.snapgene.com/plasmids/" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:TemplateSequence a owl:Class,
-        linkml:ClassDefinition ;
-    rdfs:label "TemplateSequence" ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty opencloning_linkml:primer_design ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:Boolean ;
-            owl:onProperty opencloning_linkml:circular ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:primer_design ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:primer_design ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:circular ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:circular ],
-        opencloning_linkml:Sequence ;
-    skos:definition "Represents a sequence that is part of a template, where the actual sequence content will be determined by the user's actions" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:TextFileSequence a owl:Class,
-        linkml:ClassDefinition ;
-    rdfs:label "TextFileSequence" ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:allValuesFrom linkml:Integer ;
-            owl:onProperty opencloning_linkml:overhang_watson_3prime ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty opencloning_linkml:file_content ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom opencloning_linkml:SequenceFileFormat ;
-            owl:onProperty opencloning_linkml:sequence_file_format ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:file_content ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:Integer ;
-            owl:onProperty opencloning_linkml:overhang_crick_3prime ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:overhang_crick_3prime ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:sequence_file_format ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:file_content ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:overhang_watson_3prime ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:overhang_watson_3prime ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:overhang_crick_3prime ],
-        [ a owl:Restriction ;
-            owl:minCardinality 1 ;
-            owl:onProperty opencloning_linkml:sequence_file_format ],
-        opencloning_linkml:Sequence ;
-    skos:definition "A sequence (may have features) defined by the content of a text file" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:UploadedFileSource a owl:Class,
-        linkml:ClassDefinition ;
-    rdfs:label "UploadedFileSource" ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:allValuesFrom linkml:Boolean ;
-            owl:onProperty opencloning_linkml:circularize ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:circularize ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:sequence_file_format ],
-        [ a owl:Restriction ;
-            owl:minCardinality 1 ;
-            owl:onProperty opencloning_linkml:sequence_file_format ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:circularize ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom opencloning_linkml:sequence_range ;
-            owl:onProperty opencloning_linkml:coordinates ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:index_in_file ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty opencloning_linkml:file_name ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:coordinates ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:file_name ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:Integer ;
-            owl:onProperty opencloning_linkml:index_in_file ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:file_name ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:coordinates ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:index_in_file ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom opencloning_linkml:SequenceFileFormat ;
-            owl:onProperty opencloning_linkml:sequence_file_format ],
-        opencloning_linkml:Source ;
-    skos:definition "Represents the source of a sequence that is uploaded as a file" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:WekWikGeneIdSource a owl:Class,
-        linkml:ClassDefinition ;
-    rdfs:label "WekWikGeneIdSource" ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:allValuesFrom [ a rdfs:Datatype ;
-                    owl:onDatatype xsd:string ;
-                    owl:withRestrictions ( [ xsd:pattern "^\\d+$" ] ) ] ;
-            owl:onProperty opencloning_linkml:repository_id ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:sequence_file_url ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom [ a rdfs:Datatype ;
-                    owl:intersectionOf ( linkml:String [ a rdfs:Datatype ;
-                                owl:onDatatype xsd:string ;
-                                owl:withRestrictions ( [ xsd:pattern "^https?:\\/\\/(www\\.)?[-a-zA-Z0-9@:%._\\+~#=]{1,256}\\.[a-zA-Z0-9()]{1,6}\\b([-a-zA-Z0-9()@:%_\\+.~#?&//=]*)$" ] ) ] ) ] ;
-            owl:onProperty opencloning_linkml:sequence_file_url ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:sequence_file_url ],
-        [ a owl:Restriction ;
-            owl:minCardinality 1 ;
-            owl:onProperty opencloning_linkml:repository_id ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:repository_id ],
-        opencloning_linkml:RepositoryIdSource ;
-    skos:definition "Represents the source of a sequence that is identified by a WeKwikGene id" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:alignment a owl:ObjectProperty,
-        linkml:SlotDefinition ;
-    rdfs:label "alignment" ;
-    skos:definition "The alignment of the sequencing read to the sequence. List of strings representing aligned sequences." ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:annotation_report a owl:ObjectProperty,
-        linkml:SlotDefinition ;
-    rdfs:label "annotation_report" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:files a owl:ObjectProperty,
-        linkml:SlotDefinition ;
-    rdfs:label "files" ;
-    skos:definition "Files associated with this cloning strategy" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:image a owl:ObjectProperty,
-        linkml:SlotDefinition ;
-    rdfs:label "image" ;
-    skos:definition "URL and size of the image representing this category. For images with size specification, this is a list with two elements: [url, size]." ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:input a owl:ObjectProperty,
-        linkml:SlotDefinition ;
-    rdfs:label "input" ;
-    skos:definition "The inputs to this source. If the source represents external import of a sequence, it's empty." ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:options a owl:ObjectProperty,
-        linkml:SlotDefinition ;
-    rdfs:label "options" ;
-    skos:definition "The options available in this category." ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:primers a owl:ObjectProperty,
-        linkml:SlotDefinition ;
-    rdfs:label "primers" ;
-    skos:definition "The primers that are used in the cloning strategy" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:recombinases a owl:ObjectProperty,
-        linkml:SlotDefinition ;
-    rdfs:label "recombinases" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:restriction_enzymes a owl:ObjectProperty,
-        linkml:SlotDefinition ;
-    rdfs:label "restriction_enzymes" ;
-    rdfs:range linkml:String ;
-    skos:exactMatch OBI:0000732 ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:sequences a owl:ObjectProperty,
-        linkml:SlotDefinition ;
-    rdfs:label "sequences" ;
-    skos:definition "The sequences that are used in the cloning strategy" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:sources a owl:ObjectProperty,
-        linkml:SlotDefinition ;
-    rdfs:label "sources" ;
-    skos:definition "The sources of the sequences that are used in the cloning strategy" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:AnnotationTool a owl:Class,
-        linkml:EnumDefinition ;
-    linkml:permissible_values <https://opencloning.github.io/OpenCloning_LinkML/AnnotationTool#plannotate> .
-
-opencloning_linkml:AssociatedFileType a owl:Class,
-        linkml:EnumDefinition ;
-    linkml:permissible_values NCIT:C171177 .
-
-opencloning_linkml:Description a owl:ObjectProperty,
-        linkml:SlotDefinition ;
-    rdfs:label "Description" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:Feature a owl:ObjectProperty,
-        linkml:SlotDefinition ;
-    rdfs:label "Feature" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:HomologousRecombinationSource a owl:Class,
-        linkml:ClassDefinition ;
-    rdfs:label "HomologousRecombinationSource" ;
-    rdfs:subClassOf opencloning_linkml:AssemblySource ;
-    skos:definition "Represents the source of a sequence that is generated by homologous recombination" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:NCBISequenceSource a owl:Class,
-        linkml:ClassDefinition ;
-    rdfs:label "NCBISequenceSource" ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty opencloning_linkml:repository_id ],
-        [ a owl:Restriction ;
-            owl:minCardinality 1 ;
-            owl:onProperty opencloning_linkml:repository_id ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:repository_id ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:coordinates ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom opencloning_linkml:simple_sequence_location ;
-            owl:onProperty opencloning_linkml:coordinates ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:coordinates ],
-        opencloning_linkml:RepositoryIdSource ;
-    skos:definition "Represents the source of a sequence that is identified by an NCBI sequence accession" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:Primer a owl:Class,
-        linkml:ClassDefinition ;
-    rdfs:label "Primer" ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:name ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:database_id ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:sequence ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom [ a rdfs:Datatype ;
-                    owl:intersectionOf ( linkml:String [ a rdfs:Datatype ;
-                                owl:onDatatype xsd:string ;
-                                owl:withRestrictions ( [ xsd:pattern "^[acgtACGT]+$" ] ) ] ) ] ;
-            owl:onProperty opencloning_linkml:sequence ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:Integer ;
-            owl:onProperty opencloning_linkml:database_id ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty opencloning_linkml:name ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:sequence ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:database_id ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:name ],
-        opencloning_linkml:Sequence ;
-    skos:definition "An oligonucleotide or primer" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:SequenceCut a owl:Class,
-        linkml:ClassDefinition ;
-    rdfs:label "SequenceCut" ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:minCardinality 1 ;
-            owl:onProperty opencloning_linkml:overhang ],
-        [ a owl:Restriction ;
-            owl:minCardinality 1 ;
-            owl:onProperty opencloning_linkml:cut_watson ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:overhang ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:Integer ;
-            owl:onProperty opencloning_linkml:cut_watson ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:Integer ;
-            owl:onProperty opencloning_linkml:overhang ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:cut_watson ] ;
-    skos:definition "Represents a cut in a DNA sequence" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:SequenceCutSource a owl:Class,
-        linkml:ClassDefinition ;
-    rdfs:label "SequenceCutSource" ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:left_edge ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:right_edge ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom opencloning_linkml:SequenceCut ;
-            owl:onProperty opencloning_linkml:left_edge ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom opencloning_linkml:SequenceCut ;
-            owl:onProperty opencloning_linkml:right_edge ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:left_edge ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:right_edge ],
-        opencloning_linkml:Source ;
-    skos:definition "Represents the source of a sequence that is a subfragment of another sequence, generated by sequence cutting." ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:Type a owl:ObjectProperty,
-        linkml:SlotDefinition ;
-    rdfs:label "Type" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:add_primer_features a owl:ObjectProperty,
-        linkml:SlotDefinition ;
-    rdfs:label "add_primer_features" ;
-    skos:definition "Whether to add primer features to the PCR product" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:addgene_sequence_type a owl:ObjectProperty,
-        linkml:SlotDefinition ;
-    rdfs:label "addgene_sequence_type" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:annotation_tool a owl:ObjectProperty,
-        linkml:SlotDefinition ;
-    rdfs:label "annotation_tool" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:annotation_tool_version a owl:ObjectProperty,
-        linkml:SlotDefinition ;
-    rdfs:label "annotation_tool_version" ;
-    skos:definition "The version of the annotation tool" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:assembly_accession a owl:ObjectProperty,
-        linkml:SlotDefinition ;
-    rdfs:label "assembly_accession" ;
-    skos:definition "The accession of the assembly" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:backend_version a owl:ObjectProperty,
-        linkml:SlotDefinition ;
-    rdfs:label "backend_version" ;
-    skos:definition "The version of the backend that was used to generate this cloning strategy" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:category_id a owl:ObjectProperty,
-        linkml:SlotDefinition ;
-    rdfs:label "category_id" ;
-    skos:definition "The identifier of the category of the part in the template" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:circularize a owl:ObjectProperty,
-        linkml:SlotDefinition ;
-    rdfs:label "circularize" ;
-    skos:definition "Whether the sequence should be circularized (FASTA only)" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:cut_watson a owl:ObjectProperty,
-        linkml:SlotDefinition ;
-    rdfs:label "cut_watson" ;
-    skos:definition "The position of the cut in the watson strand. The cut is made before the base at this position (zero-based), so that cut position 1 cuts after the first base." ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:database a owl:ObjectProperty,
-        linkml:SlotDefinition ;
-    rdfs:label "database" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:end_location a owl:ObjectProperty,
-        linkml:SlotDefinition ;
-    rdfs:label "end_location" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:file_content a owl:ObjectProperty,
-        linkml:SlotDefinition ;
-    rdfs:label "file_content" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:file_type a owl:ObjectProperty,
-        linkml:SlotDefinition ;
-    rdfs:label "file_type" ;
-    skos:definition "The type of file" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:fragment a owl:ObjectProperty,
-        linkml:SlotDefinition ;
-    rdfs:label "fragment" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:frontend_version a owl:ObjectProperty,
-        linkml:SlotDefinition ;
-    rdfs:label "frontend_version" ;
-    skos:definition "The version of the frontend that was used to generate this cloning strategy" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:full_length_of_feature_in_db a owl:ObjectProperty,
-        linkml:SlotDefinition ;
-    rdfs:label "full_length_of_feature_in_db" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:gene_id a owl:ObjectProperty,
-        linkml:SlotDefinition ;
-    rdfs:label "gene_id" ;
-    skos:definition "The gene id of the sequence" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:greedy a owl:ObjectProperty,
-        linkml:SlotDefinition ;
-    rdfs:label "greedy" ;
-    skos:definition "Whether to use a greedy consensus sequence for att sites (see https://github.com/manulera/GateWayMine)" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:index_in_file a owl:ObjectProperty,
-        linkml:SlotDefinition ;
-    rdfs:label "index_in_file" ;
-    skos:definition "The index of the sequence in the file" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:info a owl:ObjectProperty,
-        linkml:SlotDefinition ;
-    rdfs:label "info" ;
-    skos:definition "Additional information about this option" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:left_location a owl:ObjectProperty,
-        linkml:SlotDefinition ;
-    rdfs:label "left_location" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:length_of_found_feature a owl:ObjectProperty,
-        linkml:SlotDefinition ;
-    rdfs:label "length_of_found_feature" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:locus_tag a owl:ObjectProperty,
-        linkml:SlotDefinition ;
-    rdfs:label "locus_tag" ;
-    skos:definition "The locus tag of the sequence" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:output_name a owl:ObjectProperty,
-        linkml:SlotDefinition ;
-    rdfs:label "output_name" ;
-    rdfs:range linkml:String ;
-    skos:definition "Used to specify the name of the output sequence" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:overhang a owl:ObjectProperty,
-        linkml:SlotDefinition ;
-    rdfs:label "overhang" ;
-    skos:definition "The length of the overhang that is left after the cut. It can be negative, same meaning as in pydna's `dseq::ovhg` and biopython's `Bio.Restriction.RestrictionType.ovhg`." ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:percent_identity a owl:ObjectProperty,
-        linkml:SlotDefinition ;
-    rdfs:label "percent_identity" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:percent_match_length a owl:ObjectProperty,
-        linkml:SlotDefinition ;
-    rdfs:label "percent_match_length" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:primer_design a owl:ObjectProperty,
-        linkml:SlotDefinition ;
-    rdfs:label "primer_design" ;
-    skos:definition "Can be used to indicate the intended primer design for this sequence in the template" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:reaction_type a owl:ObjectProperty,
-        linkml:SlotDefinition ;
-    rdfs:label "reaction_type" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:resistance a owl:ObjectProperty,
-        linkml:SlotDefinition ;
-    rdfs:label "resistance" ;
-    skos:definition "The antibiotic resistance of the plasmid" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:restriction_enzyme a owl:ObjectProperty,
-        linkml:SlotDefinition ;
-    rdfs:label "restriction_enzyme" ;
-    rdfs:range linkml:String ;
-    skos:exactMatch OBI:0000732 ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:reverse_complemented a owl:ObjectProperty,
-        linkml:SlotDefinition ;
-    rdfs:label "reverse_complemented" ;
-    skos:definition "Whether the sequence is reverse complemented in the assembly" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:right_location a owl:ObjectProperty,
-        linkml:SlotDefinition ;
-    rdfs:label "right_location" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:schema_version a owl:ObjectProperty,
-        linkml:SlotDefinition ;
-    rdfs:label "schema_version" ;
-    skos:definition "The version of the schema that was used to generate this cloning strategy" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:sequence_id a owl:ObjectProperty,
-        linkml:SlotDefinition ;
-    rdfs:label "sequence_id" ;
-    skos:definition "The sequence this file is associated with" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:sequence_range a owl:Class,
-        linkml:TypeDefinition ;
-    rdfs:subClassOf linkml:String .
-
-opencloning_linkml:site1 a owl:ObjectProperty,
-        linkml:SlotDefinition ;
-    rdfs:label "site1" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:site1_name a owl:ObjectProperty,
-        linkml:SlotDefinition ;
-    rdfs:label "site1_name" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:site2 a owl:ObjectProperty,
-        linkml:SlotDefinition ;
-    rdfs:label "site2" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:site2_name a owl:ObjectProperty,
-        linkml:SlotDefinition ;
-    rdfs:label "site2_name" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:source a owl:ObjectProperty,
-        linkml:SlotDefinition ;
-    rdfs:label "source" ;
-    skos:definition "The source of the sequence for this option" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:sseqid a owl:ObjectProperty,
-        linkml:SlotDefinition ;
-    rdfs:label "sseqid" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:start_location a owl:ObjectProperty,
-        linkml:SlotDefinition ;
-    rdfs:label "start_location" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:strand a owl:ObjectProperty,
-        linkml:SlotDefinition ;
-    rdfs:label "strand" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:title a owl:ObjectProperty,
-        linkml:SlotDefinition ;
-    rdfs:label "title" ;
-    skos:definition "The title of the category" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:version_number a owl:Class,
-        linkml:TypeDefinition ;
-    rdfs:subClassOf linkml:String .
-
-opencloning_linkml:well a owl:ObjectProperty,
-        linkml:SlotDefinition ;
-    rdfs:label "well" ;
-    skos:definition "The well position in the kit plate" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:AnnotationReport a owl:Class,
-        linkml:ClassDefinition ;
-    rdfs:label "AnnotationReport" ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:type ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:type ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty opencloning_linkml:type ] ;
-    skos:definition "Represents a report of an annotation step" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:AssociatedFile a owl:Class,
-        linkml:ClassDefinition ;
-    rdfs:label "AssociatedFile" ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:file_type ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:file_name ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:sequence_id ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty opencloning_linkml:type ],
-        [ a owl:Restriction ;
-            owl:minCardinality 1 ;
-            owl:onProperty opencloning_linkml:file_type ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty opencloning_linkml:file_name ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom opencloning_linkml:Sequence ;
-            owl:onProperty opencloning_linkml:sequence_id ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:type ],
-        [ a owl:Restriction ;
-            owl:minCardinality 1 ;
-            owl:onProperty opencloning_linkml:file_name ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom opencloning_linkml:AssociatedFileType ;
-            owl:onProperty opencloning_linkml:file_type ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:type ],
-        [ a owl:Restriction ;
-            owl:minCardinality 1 ;
-            owl:onProperty opencloning_linkml:sequence_id ] ;
-    skos:definition "Represents a file associated with a sequence" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:Collection a owl:Class,
-        linkml:EnumDefinition ;
-    owl:unionOf ( <https://opencloning.github.io/OpenCloning_LinkML/Collection#AddgenePlasmid> <https://opencloning.github.io/OpenCloning_LinkML/Collection#OligoPair> ) ;
-    linkml:permissible_values <https://opencloning.github.io/OpenCloning_LinkML/Collection#AddgenePlasmid>,
-        <https://opencloning.github.io/OpenCloning_LinkML/Collection#OligoPair> .
-
-opencloning_linkml:SourceInput a owl:Class,
-        linkml:ClassDefinition ;
-    rdfs:label "SourceInput" ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:allValuesFrom opencloning_linkml:Sequence ;
-            owl:onProperty opencloning_linkml:sequence ],
-        [ a owl:Restriction ;
-            owl:minCardinality 1 ;
-            owl:onProperty opencloning_linkml:sequence ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:type ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:sequence ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty opencloning_linkml:type ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:type ] ;
-    skos:definition "Represents an input to a source" ;
-    skos:exactMatch schema1:Role ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:AddgeneSequenceType a owl:Class,
-        linkml:EnumDefinition ;
-    owl:unionOf ( <https://opencloning.github.io/OpenCloning_LinkML/AddgeneSequenceType#depositor-full> <https://opencloning.github.io/OpenCloning_LinkML/AddgeneSequenceType#addgene-full> ) ;
-    linkml:permissible_values <https://opencloning.github.io/OpenCloning_LinkML/AddgeneSequenceType#addgene-full>,
-        <https://opencloning.github.io/OpenCloning_LinkML/AddgeneSequenceType#depositor-full> .
-
-opencloning_linkml:CollectionOptionType a owl:Class,
-        linkml:EnumDefinition ;
-    owl:unionOf ( <https://opencloning.github.io/OpenCloning_LinkML/CollectionOptionType#OligoPair> <https://opencloning.github.io/OpenCloning_LinkML/CollectionOptionType#AddgenePlasmid> ) ;
-    linkml:permissible_values <https://opencloning.github.io/OpenCloning_LinkML/CollectionOptionType#AddgenePlasmid>,
-        <https://opencloning.github.io/OpenCloning_LinkML/CollectionOptionType#OligoPair> .
-
-opencloning_linkml:GatewayReactionType a owl:Class,
-        linkml:EnumDefinition ;
-    owl:unionOf ( <https://opencloning.github.io/OpenCloning_LinkML/GatewayReactionType#LR> <https://opencloning.github.io/OpenCloning_LinkML/GatewayReactionType#BP> ) ;
-    linkml:permissible_values <https://opencloning.github.io/OpenCloning_LinkML/GatewayReactionType#BP>,
-        <https://opencloning.github.io/OpenCloning_LinkML/GatewayReactionType#LR> .
-
-opencloning_linkml:coordinates a owl:ObjectProperty,
-        linkml:SlotDefinition .
-
-opencloning_linkml:file_name a owl:ObjectProperty,
-        linkml:SlotDefinition .
-
-opencloning_linkml:id a owl:ObjectProperty,
-        linkml:SlotDefinition ;
-    rdfs:label "id" ;
-    rdfs:range linkml:Integer ;
-    skos:definition "A unique identifier for a thing" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:left_edge a owl:ObjectProperty,
-        linkml:SlotDefinition .
-
-opencloning_linkml:overhang_watson_3prime a owl:ObjectProperty,
-        linkml:SlotDefinition ;
-    rdfs:label "overhang_watson_3prime" ;
-    rdfs:range linkml:Integer ;
-    skos:definition "The equivalent of `overhang_crick_3prime` but for the watson strand" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:right_edge a owl:ObjectProperty,
-        linkml:SlotDefinition .
-
-opencloning_linkml:sequence_file_format a owl:ObjectProperty,
-        linkml:SlotDefinition ;
-    rdfs:label "sequence_file_format" ;
-    rdfs:range opencloning_linkml:SequenceFileFormat ;
-    skos:definition "The format of a sequence file" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:Sequence a owl:Class,
-        linkml:ClassDefinition ;
-    rdfs:label "Sequence" ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:minCardinality 1 ;
-            owl:onProperty opencloning_linkml:id ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:Integer ;
-            owl:onProperty opencloning_linkml:id ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:type ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:type ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty opencloning_linkml:type ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:id ],
-        opencloning_linkml:NamedThing ;
-    skos:definition "Represents a sequence" ;
-    skos:exactMatch bioschemas:DNA ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:circular a owl:ObjectProperty,
-        linkml:SlotDefinition .
-
-opencloning_linkml:database_id a owl:ObjectProperty,
-        linkml:SlotDefinition ;
-    rdfs:label "database_id" ;
-    rdfs:range linkml:Integer ;
-    skos:definition "The id of an entity in a database" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:description a owl:ObjectProperty,
-        linkml:SlotDefinition .
-
-opencloning_linkml:overhang_crick_3prime a owl:ObjectProperty,
-        linkml:SlotDefinition ;
-    rdfs:label "overhang_crick_3prime" ;
-    rdfs:range linkml:Integer ;
-    skos:definition "Taken from pydna's `dseq::ovhg`An integer describing the length of the crick strand overhang in the 5' of the molecule, or 3' of the crick strand" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:RepositoryIdSource a owl:Class,
-        linkml:ClassDefinition ;
-    rdfs:label "RepositoryIdSource" ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:repository_id ],
-        [ a owl:Restriction ;
-            owl:minCardinality 1 ;
-            owl:onProperty opencloning_linkml:repository_id ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty opencloning_linkml:repository_id ],
-        opencloning_linkml:Source ;
-    skos:definition "Represents the source of a sequence that is identified by a repository id" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:SequenceFileFormat a owl:Class,
-        linkml:EnumDefinition ;
-    owl:unionOf ( <https://opencloning.github.io/OpenCloning_LinkML/SequenceFileFormat#fasta> <https://opencloning.github.io/OpenCloning_LinkML/SequenceFileFormat#genbank> <https://opencloning.github.io/OpenCloning_LinkML/SequenceFileFormat#snapgene> <https://opencloning.github.io/OpenCloning_LinkML/SequenceFileFormat#embl> ) ;
-    linkml:permissible_values <https://opencloning.github.io/OpenCloning_LinkML/SequenceFileFormat#embl>,
-        <https://opencloning.github.io/OpenCloning_LinkML/SequenceFileFormat#fasta>,
-        <https://opencloning.github.io/OpenCloning_LinkML/SequenceFileFormat#genbank>,
-        <https://opencloning.github.io/OpenCloning_LinkML/SequenceFileFormat#snapgene> .
-
-opencloning_linkml:name a owl:ObjectProperty,
-        linkml:SlotDefinition ;
-    rdfs:label "name" ;
-    rdfs:range linkml:String ;
-    skos:definition "A human-readable name for a thing" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:sequence a owl:ObjectProperty,
-        linkml:SlotDefinition .
-
-opencloning_linkml:AssemblySource a owl:Class,
-        linkml:ClassDefinition ;
-    rdfs:label "AssemblySource" ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:allValuesFrom linkml:Boolean ;
-            owl:onProperty opencloning_linkml:circular ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:circular ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:circular ],
-        opencloning_linkml:Source ;
-    skos:definition "Represents the source of a sequence that is an assembly of other sequences" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:Source a owl:Class,
-        linkml:ClassDefinition ;
-    rdfs:label "Source" ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty opencloning_linkml:output_name ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom opencloning_linkml:SourceInput ;
-            owl:onProperty opencloning_linkml:input ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:type ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:database_id ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:type ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:String ;
-            owl:onProperty opencloning_linkml:type ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:output_name ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:output_name ],
-        [ a owl:Restriction ;
-            owl:maxCardinality 1 ;
-            owl:onProperty opencloning_linkml:database_id ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom linkml:Integer ;
-            owl:onProperty opencloning_linkml:database_id ],
-        [ a owl:Restriction ;
-            owl:minCardinality 0 ;
-            owl:onProperty opencloning_linkml:input ],
-        opencloning_linkml:NamedThing ;
-    skos:definition "Represents the source of a sequence" ;
-    skos:exactMatch schema1:CreateAction ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:sequence_file_url a owl:ObjectProperty,
-        linkml:SlotDefinition ;
-    rdfs:label "sequence_file_url" ;
-    rdfs:range [ a rdfs:Datatype ;
-            owl:intersectionOf ( linkml:String [ a rdfs:Datatype ;
-                        owl:onDatatype xsd:string ;
-                        owl:withRestrictions ( [ xsd:pattern "^https?:\\/\\/(www\\.)?[-a-zA-Z0-9@:%._\\+~#=]{1,256}\\.[a-zA-Z0-9()]{1,6}\\b([-a-zA-Z0-9()@:%_\\+.~#?&//=]*)$" ] ) ] ) ] ;
-    skos:definition "The URL of a sequence file" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:repository_id a owl:ObjectProperty,
-        linkml:SlotDefinition ;
-    rdfs:label "repository_id" ;
-    rdfs:range linkml:String ;
-    skos:definition "The id of the sequence in the repository" ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-opencloning_linkml:type a owl:ObjectProperty,
-        linkml:SlotDefinition ;
-    rdfs:label "type" ;
-    rdfs:range linkml:String ;
-    skos:definition "Designates the class",
-        "The type of the option, this is redundant with the type of the source, and could be removed." ;
-    skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
-
-<https://opencloning.github.io/OpenCloning_LinkML> a owl:Ontology ;
-    rdfs:label "OpenCloning_LinkML" ;
-    dcterms:license "MIT" ;
-    dcterms:title "OpenCloning_LinkML" ;
-    rdfs:seeAlso <https://pypi.org/project/opencloning-linkml/> ;
-    skos:definition "A LinkML data model for OpenCloning" .
-
-[] a owl:Restriction ;
-    rdfs:subClassOf opencloning_linkml:AnnotationSource ;
-    owl:onProperty opencloning_linkml:type ;
-    owl:someValuesFrom opencloning_linkml:AnnotationSource .
-
-[] a owl:Restriction ;
-    rdfs:subClassOf opencloning_linkml:Sequence ;
-    owl:onProperty opencloning_linkml:type ;
-    owl:someValuesFrom opencloning_linkml:Sequence .
-
-[] a owl:Restriction ;
-    rdfs:subClassOf opencloning_linkml:TemplateSequence ;
-    owl:onProperty opencloning_linkml:type ;
-    owl:someValuesFrom opencloning_linkml:TemplateSequence .
-
-[] a owl:Restriction ;
-    rdfs:subClassOf opencloning_linkml:SourceInput ;
-    owl:onProperty opencloning_linkml:type ;
-    owl:someValuesFrom opencloning_linkml:SourceInput .
-
-[] a owl:Restriction ;
-    rdfs:subClassOf opencloning_linkml:NCBISequenceSource ;
-    owl:onProperty opencloning_linkml:type ;
-    owl:someValuesFrom opencloning_linkml:NCBISequenceSource .
-
-[] a owl:Restriction ;
-    rdfs:subClassOf opencloning_linkml:AnnotationReport ;
-    owl:onProperty opencloning_linkml:type ;
-    owl:someValuesFrom opencloning_linkml:AnnotationReport .
-
-[] a owl:Restriction ;
-    rdfs:subClassOf opencloning_linkml:ReverseComplementSource ;
-    owl:onProperty opencloning_linkml:type ;
-    owl:someValuesFrom opencloning_linkml:ReverseComplementSource .
-
-[] a owl:Restriction ;
-    rdfs:subClassOf opencloning_linkml:SequenceCutSource ;
-    owl:onProperty opencloning_linkml:type ;
-    owl:someValuesFrom opencloning_linkml:SequenceCutSource .
-
-[] a owl:Restriction ;
-    rdfs:subClassOf opencloning_linkml:DatabaseSource ;
-    owl:onProperty opencloning_linkml:type ;
-    owl:someValuesFrom opencloning_linkml:DatabaseSource .
-
-[] a owl:Restriction ;
-    rdfs:subClassOf opencloning_linkml:OligoHybridizationSource ;
-    owl:onProperty opencloning_linkml:type ;
-    owl:someValuesFrom opencloning_linkml:OligoHybridizationSource .
-
-[] a owl:Restriction ;
-    rdfs:subClassOf opencloning_linkml:OverlapExtensionPCRLigationSource ;
-    owl:onProperty opencloning_linkml:type ;
-    owl:someValuesFrom opencloning_linkml:OverlapExtensionPCRLigationSource .
-
-[] a owl:Restriction ;
-    rdfs:subClassOf opencloning_linkml:RepositoryIdSource ;
-    owl:onProperty opencloning_linkml:type ;
-    owl:someValuesFrom opencloning_linkml:RepositoryIdSource .
-
-[] a owl:Restriction ;
-    rdfs:subClassOf opencloning_linkml:BenchlingUrlSource ;
-    owl:onProperty opencloning_linkml:type ;
-    owl:someValuesFrom opencloning_linkml:BenchlingUrlSource .
-
-[] a owl:Restriction ;
-    rdfs:subClassOf opencloning_linkml:CRISPRSource ;
-    owl:onProperty opencloning_linkml:type ;
-    owl:someValuesFrom opencloning_linkml:CRISPRSource .
-
-[] a owl:Restriction ;
-    rdfs:subClassOf opencloning_linkml:PolymeraseExtensionSource ;
-    owl:onProperty opencloning_linkml:type ;
-    owl:someValuesFrom opencloning_linkml:PolymeraseExtensionSource .
-
-[] a owl:Restriction ;
-    rdfs:subClassOf opencloning_linkml:LigationSource ;
-    owl:onProperty opencloning_linkml:type ;
-    owl:someValuesFrom opencloning_linkml:LigationSource .
-
-[] a owl:Restriction ;
-    rdfs:subClassOf opencloning_linkml:CreLoxRecombinationSource ;
-    owl:onProperty opencloning_linkml:type ;
-    owl:someValuesFrom opencloning_linkml:CreLoxRecombinationSource .
-
-[] a owl:Restriction ;
-    rdfs:subClassOf opencloning_linkml:ManuallyTypedSequence ;
-    owl:onProperty opencloning_linkml:type ;
-    owl:someValuesFrom opencloning_linkml:ManuallyTypedSequence .
-
-[] a owl:Restriction ;
-    rdfs:subClassOf opencloning_linkml:AddgeneIdSource ;
-    owl:onProperty opencloning_linkml:type ;
-    owl:someValuesFrom opencloning_linkml:AddgeneIdSource .
-
-[] a owl:Restriction ;
-    rdfs:subClassOf opencloning_linkml:TextFileSequence ;
-    owl:onProperty opencloning_linkml:type ;
-    owl:someValuesFrom opencloning_linkml:TextFileSequence .
-
-[] a owl:Restriction ;
-    rdfs:subClassOf opencloning_linkml:PlannotateAnnotationReport ;
-    owl:onProperty opencloning_linkml:type ;
-    owl:someValuesFrom opencloning_linkml:PlannotateAnnotationReport .
-
-[] a owl:Restriction ;
-    rdfs:subClassOf opencloning_linkml:CollectionSource ;
-    owl:onProperty opencloning_linkml:type ;
-    owl:someValuesFrom opencloning_linkml:CollectionSource .
-
-[] a owl:Restriction ;
-    rdfs:subClassOf opencloning_linkml:OpenDNACollectionsSource ;
-    owl:onProperty opencloning_linkml:type ;
-    owl:someValuesFrom opencloning_linkml:OpenDNACollectionsSource .
-
-[] a owl:Restriction ;
-    rdfs:subClassOf opencloning_linkml:RestrictionAndLigationSource ;
-    owl:onProperty opencloning_linkml:type ;
-    owl:someValuesFrom opencloning_linkml:RestrictionAndLigationSource .
-
-[] a owl:Restriction ;
-    rdfs:subClassOf opencloning_linkml:PCRSource ;
-    owl:onProperty opencloning_linkml:type ;
-    owl:someValuesFrom opencloning_linkml:PCRSource .
-
-[] a owl:Restriction ;
-    rdfs:subClassOf opencloning_linkml:UploadedFileSource ;
-    owl:onProperty opencloning_linkml:type ;
-    owl:someValuesFrom opencloning_linkml:UploadedFileSource .
-
-[] a owl:Restriction ;
-    rdfs:subClassOf opencloning_linkml:WekWikGeneIdSource ;
-    owl:onProperty opencloning_linkml:type ;
-    owl:someValuesFrom opencloning_linkml:WekWikGeneIdSource .
-
-[] a owl:Restriction ;
-    rdfs:subClassOf opencloning_linkml:AssemblyFragment ;
-    owl:onProperty opencloning_linkml:type ;
-    owl:someValuesFrom opencloning_linkml:AssemblyFragment .
-
-[] a owl:Restriction ;
-    rdfs:subClassOf opencloning_linkml:GenomeCoordinatesSource ;
-    owl:onProperty opencloning_linkml:type ;
-    owl:someValuesFrom opencloning_linkml:GenomeCoordinatesSource .
-
-[] a owl:Restriction ;
-    rdfs:subClassOf opencloning_linkml:IGEMSource ;
-    owl:onProperty opencloning_linkml:type ;
-    owl:someValuesFrom opencloning_linkml:IGEMSource .
-
-[] a owl:Restriction ;
-    rdfs:subClassOf opencloning_linkml:GibsonAssemblySource ;
-    owl:onProperty opencloning_linkml:type ;
-    owl:someValuesFrom opencloning_linkml:GibsonAssemblySource .
-
-[] a owl:Restriction ;
-    rdfs:subClassOf opencloning_linkml:HomologousRecombinationSource ;
-    owl:onProperty opencloning_linkml:type ;
-    owl:someValuesFrom opencloning_linkml:HomologousRecombinationSource .
-
-[] a owl:Restriction ;
-    rdfs:subClassOf opencloning_linkml:InVivoAssemblySource ;
-    owl:onProperty opencloning_linkml:type ;
-    owl:someValuesFrom opencloning_linkml:InVivoAssemblySource .
-
-[] a owl:Restriction ;
-    rdfs:subClassOf opencloning_linkml:Source ;
-    owl:onProperty opencloning_linkml:type ;
-    owl:someValuesFrom opencloning_linkml:Source .
-
-[] a owl:Restriction ;
-    rdfs:subClassOf opencloning_linkml:InFusionSource ;
-    owl:onProperty opencloning_linkml:type ;
-    owl:someValuesFrom opencloning_linkml:InFusionSource .
-
-[] a owl:Restriction ;
-    rdfs:subClassOf opencloning_linkml:ManuallyTypedSource ;
-    owl:onProperty opencloning_linkml:type ;
-    owl:someValuesFrom opencloning_linkml:ManuallyTypedSource .
-
-[] a owl:Restriction ;
-    rdfs:subClassOf opencloning_linkml:AssociatedFile ;
-    owl:onProperty opencloning_linkml:type ;
-    owl:someValuesFrom opencloning_linkml:AssociatedFile .
-
-[] a owl:Restriction ;
-    rdfs:subClassOf opencloning_linkml:RestrictionEnzymeDigestionSource ;
-    owl:onProperty opencloning_linkml:type ;
-    owl:someValuesFrom opencloning_linkml:RestrictionEnzymeDigestionSource .
-
-[] a owl:Restriction ;
-    rdfs:subClassOf opencloning_linkml:Primer ;
-    owl:onProperty opencloning_linkml:type ;
-    owl:someValuesFrom opencloning_linkml:Primer .
-
-[] a owl:Restriction ;
-    rdfs:subClassOf opencloning_linkml:SnapGenePlasmidSource ;
-    owl:onProperty opencloning_linkml:type ;
-    owl:someValuesFrom opencloning_linkml:SnapGenePlasmidSource .
-
-[] a owl:Restriction ;
-    rdfs:subClassOf opencloning_linkml:AssemblySource ;
-    owl:onProperty opencloning_linkml:type ;
-    owl:someValuesFrom opencloning_linkml:AssemblySource .
-
-[] a owl:Restriction ;
-    rdfs:subClassOf opencloning_linkml:EuroscarfSource ;
-    owl:onProperty opencloning_linkml:type ;
-    owl:someValuesFrom opencloning_linkml:EuroscarfSource .
-
-[] a owl:Restriction ;
-    rdfs:subClassOf opencloning_linkml:RecombinaseSource ;
-    owl:onProperty opencloning_linkml:type ;
-    owl:someValuesFrom opencloning_linkml:RecombinaseSource .
-
-[] a owl:Restriction ;
-    rdfs:subClassOf opencloning_linkml:SEVASource ;
-    owl:onProperty opencloning_linkml:type ;
-    owl:someValuesFrom opencloning_linkml:SEVASource .
-
-[] a owl:Restriction ;
-    rdfs:subClassOf opencloning_linkml:SequencingFile ;
-    owl:onProperty opencloning_linkml:type ;
-    owl:someValuesFrom opencloning_linkml:SequencingFile .
-
-[] a owl:Restriction ;
-    rdfs:subClassOf opencloning_linkml:GatewaySource ;
-    owl:onProperty opencloning_linkml:type ;
-    owl:someValuesFrom opencloning_linkml:GatewaySource .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix linkml: <https://w3id.org/linkml/> .
+@prefix bioschemas: <https://bioschemas.org/> .
+@prefix schema1: <http://schema.org/> .
+NCIT:C171177 a owl:Class , opencloning_linkml:AssociatedFileType ;
+	rdfs:label "Sequencing file" ;
+	rdfs:subClassOf opencloning_linkml:AssociatedFileType ;
+	skos:definition "A file containing sequencing data" .
+opencloning_linkml:AddgeneIdSource a owl:Class , linkml:ClassDefinition ;
+	rdfs:label "AddgeneIdSource" ;
+	rdfs:subClassOf opencloning_linkml:RepositoryIdSource , _:c14n111 , _:c14n177 , _:c14n233 , _:c14n250 , _:c14n27 , _:c14n92 ;
+	skos:definition "Represents the source of a sequence that is identified by an Addgene id" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:AddgeneSequenceType\#addgene-full a owl:Class , opencloning_linkml:AddgeneSequenceType ;
+	rdfs:label "addgene-full" ;
+	rdfs:subClassOf opencloning_linkml:AddgeneSequenceType ;
+	skos:definition "Full sequence of the plasmid performed by Addgene" .
+opencloning_linkml:AddgeneSequenceType\#depositor-full a owl:Class , opencloning_linkml:AddgeneSequenceType ;
+	rdfs:label "depositor-full" ;
+	rdfs:subClassOf opencloning_linkml:AddgeneSequenceType ;
+	skos:definition "Full sequence of the plasmid submitted by the depositor" .
+opencloning_linkml:AddgeneSequenceType a owl:Class , linkml:EnumDefinition ;
+	rdfs:label "AddgeneSequenceType" ;
+	owl:unionOf _:c14n66 ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> ;
+	linkml:permissible_values opencloning_linkml:AddgeneSequenceType\#addgene-full , opencloning_linkml:AddgeneSequenceType\#depositor-full .
+opencloning_linkml:AssemblyFragment a owl:Class , linkml:ClassDefinition ;
+	rdfs:label "AssemblyFragment" ;
+	rdfs:subClassOf opencloning_linkml:SourceInput , _:c14n154 , _:c14n155 , _:c14n173 , _:c14n2 , _:c14n219 , _:c14n274 , _:c14n314 , _:c14n326 , _:c14n78 ;
+	skos:definition "Represents a fragment in an assembly" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:AssemblySource a owl:Class , linkml:ClassDefinition ;
+	rdfs:label "AssemblySource" ;
+	rdfs:subClassOf opencloning_linkml:Source , _:c14n166 , _:c14n269 , _:c14n80 ;
+	skos:definition "Represents the source of a sequence that is an assembly of other sequences" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:AssociatedFile a owl:Class , linkml:ClassDefinition ;
+	rdfs:label "AssociatedFile" ;
+	rdfs:subClassOf _:c14n114 , _:c14n119 , _:c14n168 , _:c14n210 , _:c14n28 , _:c14n30 , _:c14n303 , _:c14n323 , _:c14n44 , _:c14n63 , _:c14n69 , _:c14n97 ;
+	skos:definition "Represents a file associated with a sequence" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:AssociatedFileType a owl:Class , linkml:EnumDefinition ;
+	rdfs:label "AssociatedFileType" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> ;
+	linkml:permissible_values NCIT:C171177 .
+opencloning_linkml:BenchlingUrlSource a owl:Class , linkml:ClassDefinition ;
+	rdfs:label "BenchlingUrlSource" ;
+	rdfs:subClassOf opencloning_linkml:RepositoryIdSource , _:c14n128 , _:c14n232 , _:c14n331 ;
+	skos:definition "Represents the source of a sequence that is identified by a Benchling URL" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:CRISPRSource a owl:Class , linkml:ClassDefinition ;
+	rdfs:label "CRISPRSource" ;
+	rdfs:subClassOf opencloning_linkml:HomologousRecombinationSource ;
+	skos:definition "Represents the source of a sequence that is generated by CRISPR" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:CloningStrategy a owl:Class , linkml:ClassDefinition ;
+	rdfs:label "CloningStrategy" ;
+	rdfs:subClassOf _:c14n103 , _:c14n11 , _:c14n137 , _:c14n162 , _:c14n17 , _:c14n19 , _:c14n193 , _:c14n206 , _:c14n225 , _:c14n226 , _:c14n242 , _:c14n245 , _:c14n248 , _:c14n271 , _:c14n288 , _:c14n296 , _:c14n316 , _:c14n329 , _:c14n353 , _:c14n87 ;
+	skos:definition "Represents a cloning strategy" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:Collection\#AddgenePlasmid a owl:Class , opencloning_linkml:Collection ;
+	rdfs:label "AddgenePlasmid" ;
+	rdfs:subClassOf opencloning_linkml:Collection ;
+	skos:definition "A plasmid from Addgene" .
+opencloning_linkml:Collection\#OligoPair a owl:Class , opencloning_linkml:Collection ;
+	rdfs:label "OligoPair" ;
+	rdfs:subClassOf opencloning_linkml:Collection ;
+	skos:definition "A pair of oligonucleotides for hybridization" .
+opencloning_linkml:Collection a owl:Class , linkml:EnumDefinition ;
+	rdfs:label "Collection" ;
+	owl:unionOf _:c14n20 ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> ;
+	linkml:permissible_values opencloning_linkml:Collection\#AddgenePlasmid , opencloning_linkml:Collection\#OligoPair .
+opencloning_linkml:CollectionOption a owl:Class , linkml:ClassDefinition ;
+	rdfs:label "CollectionOption" ;
+	rdfs:subClassOf _:c14n106 , _:c14n182 , _:c14n202 , _:c14n262 , _:c14n31 , _:c14n347 , _:c14n43 , _:c14n53 , _:c14n70 ;
+	skos:definition "Represents an option in a collection" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:CollectionOptionInfo a owl:Class , linkml:ClassDefinition ;
+	rdfs:label "CollectionOptionInfo" ;
+	rdfs:subClassOf _:c14n109 , _:c14n133 , _:c14n164 , _:c14n208 , _:c14n24 , _:c14n255 , _:c14n258 , _:c14n279 , _:c14n287 , _:c14n342 , _:c14n344 , _:c14n39 , _:c14n67 , _:c14n88 , _:c14n94 ;
+	skos:definition "Additional information about a collection option" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:CollectionOptionType\#AddgenePlasmid a owl:Class , opencloning_linkml:CollectionOptionType ;
+	rdfs:label "AddgenePlasmid" ;
+	rdfs:subClassOf opencloning_linkml:CollectionOptionType ;
+	skos:definition "A plasmid from Addgene" .
+opencloning_linkml:CollectionOptionType\#OligoPair a owl:Class , opencloning_linkml:CollectionOptionType ;
+	rdfs:label "OligoPair" ;
+	rdfs:subClassOf opencloning_linkml:CollectionOptionType ;
+	skos:definition "A pair of oligonucleotides for hybridization" .
+opencloning_linkml:CollectionOptionType a owl:Class , linkml:EnumDefinition ;
+	rdfs:label "CollectionOptionType" ;
+	owl:unionOf _:c14n149 ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> ;
+	linkml:permissible_values opencloning_linkml:CollectionOptionType\#AddgenePlasmid , opencloning_linkml:CollectionOptionType\#OligoPair .
+opencloning_linkml:CollectionSource a owl:Class , linkml:ClassDefinition ;
+	rdfs:label "CollectionSource" ;
+	rdfs:subClassOf opencloning_linkml:Source , _:c14n142 , _:c14n159 , _:c14n200 , _:c14n230 , _:c14n286 , _:c14n319 , _:c14n320 , _:c14n332 , _:c14n354 , _:c14n4 , _:c14n77 , _:c14n84 , _:c14n86 ;
+	skos:definition "Represents a collection of possible sources in a template" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:CreLoxRecombinationSource a owl:Class , linkml:ClassDefinition ;
+	rdfs:label "CreLoxRecombinationSource" ;
+	rdfs:subClassOf opencloning_linkml:AssemblySource ;
+	skos:definition "Represents the source of a sequence that is generated by Cre - Lox recombination" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:DatabaseSource a owl:Class , linkml:ClassDefinition ;
+	rdfs:label "DatabaseSource" ;
+	rdfs:subClassOf opencloning_linkml:Source , _:c14n144 , _:c14n235 , _:c14n349 ;
+	skos:definition "Represents the source of a sequence that is identified by a database id" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:EuroscarfSource a owl:Class , linkml:ClassDefinition ;
+	rdfs:label "EuroscarfSource" ;
+	rdfs:subClassOf opencloning_linkml:RepositoryIdSource , _:c14n161 , _:c14n32 , _:c14n56 ;
+	skos:definition "Represents the source of a sequence from the Euroscarf plasmid library" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:GatewayReactionType\#BP a owl:Class , opencloning_linkml:GatewayReactionType ;
+	rdfs:label "BP" ;
+	rdfs:subClassOf opencloning_linkml:GatewayReactionType ;
+	skos:definition "BP reaction" .
+opencloning_linkml:GatewayReactionType\#LR a owl:Class , opencloning_linkml:GatewayReactionType ;
+	rdfs:label "LR" ;
+	rdfs:subClassOf opencloning_linkml:GatewayReactionType ;
+	skos:definition "LR reaction" .
+opencloning_linkml:GatewayReactionType a owl:Class , linkml:EnumDefinition ;
+	rdfs:label "GatewayReactionType" ;
+	owl:unionOf _:c14n184 ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> ;
+	linkml:permissible_values opencloning_linkml:GatewayReactionType\#BP , opencloning_linkml:GatewayReactionType\#LR .
+opencloning_linkml:GatewaySource a owl:Class , linkml:ClassDefinition ;
+	rdfs:label "GatewaySource" ;
+	rdfs:subClassOf opencloning_linkml:AssemblySource , _:c14n120 , _:c14n236 , _:c14n341 , _:c14n343 , _:c14n76 , _:c14n91 ;
+	skos:definition "Represents the source of a sequence that is generated by Gateway cloning" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:GenomeCoordinatesSource a owl:Class , linkml:ClassDefinition ;
+	rdfs:label "GenomeCoordinatesSource" ;
+	rdfs:subClassOf opencloning_linkml:NCBISequenceSource , _:c14n123 , _:c14n140 , _:c14n192 , _:c14n254 , _:c14n265 , _:c14n270 , _:c14n276 , _:c14n318 , _:c14n50 , _:c14n60 , _:c14n65 , _:c14n75 ;
+	skos:definition "Represents the source of a sequence that is identified by genome coordinates, requested from NCBI" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:GibsonAssemblySource a owl:Class , linkml:ClassDefinition ;
+	rdfs:label "GibsonAssemblySource" ;
+	rdfs:subClassOf opencloning_linkml:AssemblySource ;
+	skos:definition "Represents the source of a sequence that is generated by Gibson assembly" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:HomologousRecombinationSource a owl:Class , linkml:ClassDefinition ;
+	rdfs:label "HomologousRecombinationSource" ;
+	rdfs:subClassOf opencloning_linkml:AssemblySource ;
+	skos:definition "Represents the source of a sequence that is generated by homologous recombination" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:IGEMSource a owl:Class , linkml:ClassDefinition ;
+	rdfs:label "IGEMSource" ;
+	rdfs:subClassOf opencloning_linkml:RepositoryIdSource , _:c14n126 , _:c14n171 , _:c14n21 , _:c14n272 , _:c14n281 , _:c14n6 ;
+	skos:definition "Represents the source of a sequence from an iGEM collection" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:InFusionSource a owl:Class , linkml:ClassDefinition ;
+	rdfs:label "InFusionSource" ;
+	rdfs:subClassOf opencloning_linkml:AssemblySource ;
+	skos:definition "Represents the source of a sequence that is generated by In-Fusion cloning by Takara Bio" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:InVivoAssemblySource a owl:Class , linkml:ClassDefinition ;
+	rdfs:label "InVivoAssemblySource" ;
+	rdfs:subClassOf opencloning_linkml:AssemblySource ;
+	skos:definition "Represents the source of a sequence that is generated by in vivo assembly. Algorithmically equivalent to Gibson assembly." ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:LigationSource a owl:Class , linkml:ClassDefinition ;
+	rdfs:label "LigationSource" ;
+	rdfs:subClassOf opencloning_linkml:AssemblySource ;
+	skos:definition "Represents the source of a sequence that is generated by ligation with sticky or blunt ends." ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:ManuallyTypedSequence a owl:Class , linkml:ClassDefinition ;
+	rdfs:label "ManuallyTypedSequence" ;
+	rdfs:subClassOf opencloning_linkml:Sequence , _:c14n100 , _:c14n102 , _:c14n148 , _:c14n157 , _:c14n207 , _:c14n214 , _:c14n23 , _:c14n268 , _:c14n291 , _:c14n37 , _:c14n41 , _:c14n81 ;
+	skos:definition "Represents a sequence that is manually typed by the user" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:ManuallyTypedSource a owl:Class , linkml:ClassDefinition ;
+	rdfs:label "ManuallyTypedSource" ;
+	rdfs:subClassOf opencloning_linkml:Source ;
+	skos:definition "Represents the source of a sequence that is manually typed by the user" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:NCBISequenceSource a owl:Class , linkml:ClassDefinition ;
+	rdfs:label "NCBISequenceSource" ;
+	rdfs:subClassOf opencloning_linkml:RepositoryIdSource , _:c14n107 , _:c14n178 , _:c14n194 , _:c14n280 , _:c14n310 , _:c14n328 ;
+	skos:definition "Represents the source of a sequence that is identified by an NCBI sequence accession" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:NamedThing a owl:Class , linkml:ClassDefinition ;
+	rdfs:label "NamedThing" ;
+	rdfs:subClassOf _:c14n147 , _:c14n189 , _:c14n257 ;
+	skos:exactMatch schema1:Thing ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:OligoHybridizationSource a owl:Class , linkml:ClassDefinition ;
+	rdfs:label "OligoHybridizationSource" ;
+	rdfs:subClassOf opencloning_linkml:Source , _:c14n212 , _:c14n283 , _:c14n322 ;
+	skos:definition "Represents the source of a sequence that is generated by oligo hybridization" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:OpenDNACollectionsSource a owl:Class , linkml:ClassDefinition ;
+	rdfs:label "OpenDNACollectionsSource" ;
+	rdfs:subClassOf opencloning_linkml:RepositoryIdSource , _:c14n10 , _:c14n185 , _:c14n216 , _:c14n234 , _:c14n333 , _:c14n95 ;
+	skos:definition "Represents the source of a sequence from the Open DNA collections" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:OverlapExtensionPCRLigationSource a owl:Class , linkml:ClassDefinition ;
+	rdfs:label "OverlapExtensionPCRLigationSource" ;
+	rdfs:subClassOf opencloning_linkml:AssemblySource ;
+	skos:definition "Represents the source of a sequence that is generated by ligation of PCR products as part of overlap extension PCR. Algorithmically equivalent to Gibson assembly." ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:PCRSource a owl:Class , linkml:ClassDefinition ;
+	rdfs:label "PCRSource" ;
+	rdfs:subClassOf opencloning_linkml:AssemblySource , _:c14n156 , _:c14n33 , _:c14n61 ;
+	skos:definition "Represents the source of a sequence that is generated by PCR" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:PolymeraseExtensionSource a owl:Class , linkml:ClassDefinition ;
+	rdfs:label "PolymeraseExtensionSource" ;
+	rdfs:subClassOf opencloning_linkml:Source ;
+	skos:definition "Represents the source of a sequence that is generated by polymerase extension" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:Primer a owl:Class , linkml:ClassDefinition ;
+	rdfs:label "Primer" ;
+	rdfs:subClassOf opencloning_linkml:Sequence , _:c14n104 , _:c14n14 , _:c14n187 , _:c14n220 , _:c14n227 , _:c14n243 , _:c14n317 , _:c14n58 , _:c14n64 ;
+	skos:definition "An oligonucleotide or primer" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:Recombinase a owl:Class , linkml:ClassDefinition ;
+	rdfs:label "Recombinase" ;
+	rdfs:subClassOf _:c14n124 , _:c14n129 , _:c14n165 , _:c14n174 , _:c14n186 , _:c14n196 , _:c14n197 , _:c14n201 , _:c14n209 , _:c14n224 , _:c14n278 , _:c14n298 , _:c14n335 , _:c14n48 , _:c14n68 ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:RecombinaseSource a owl:Class , linkml:ClassDefinition ;
+	rdfs:label "RecombinaseSource" ;
+	rdfs:subClassOf opencloning_linkml:AssemblySource , _:c14n136 , _:c14n83 ;
+	skos:definition "Represents the source of a sequence that is generated by recombination using one or more recombinases" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:RepositoryIdSource a owl:Class , linkml:ClassDefinition ;
+	rdfs:label "RepositoryIdSource" ;
+	rdfs:subClassOf opencloning_linkml:Source , _:c14n117 , _:c14n122 , _:c14n34 ;
+	skos:definition "Represents the source of a sequence that is identified by a repository id" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:RestrictionAndLigationSource a owl:Class , linkml:ClassDefinition ;
+	rdfs:label "RestrictionAndLigationSource" ;
+	rdfs:subClassOf opencloning_linkml:AssemblySource , _:c14n127 , _:c14n36 ;
+	skos:definition "Represents the source of a sequence that is generated by restriction and ligation" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:RestrictionEnzymeDigestionSource a owl:Class , linkml:ClassDefinition ;
+	rdfs:label "RestrictionEnzymeDigestionSource" ;
+	rdfs:subClassOf opencloning_linkml:SequenceCutSource , _:c14n26 , _:c14n295 , _:c14n299 , _:c14n325 , _:c14n337 , _:c14n71 ;
+	skos:definition "Represents the source of a sequence that is a subfragment of another sequence, generated by sequence cutting using restriction enzymes." ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:RestrictionSequenceCut a owl:Class , linkml:ClassDefinition ;
+	rdfs:label "RestrictionSequenceCut" ;
+	rdfs:subClassOf opencloning_linkml:SequenceCut , _:c14n13 , _:c14n229 , _:c14n54 ;
+	skos:definition "Represents a cut in a DNA sequence that is made by a restriction enzyme" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:ReverseComplementSource a owl:Class , linkml:ClassDefinition ;
+	rdfs:label "ReverseComplementSource" ;
+	rdfs:subClassOf opencloning_linkml:Source ;
+	skos:definition "Represents the in-silico transformation of a sequence into its reverse complement" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:SEVASource a owl:Class , linkml:ClassDefinition ;
+	rdfs:label "SEVASource" ;
+	rdfs:subClassOf opencloning_linkml:RepositoryIdSource , _:c14n146 , _:c14n204 , _:c14n282 , _:c14n346 , _:c14n35 , _:c14n51 ;
+	skos:definition "Represents the source of a sequence that is identified by a SEVA id" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:Sequence a owl:Class , linkml:ClassDefinition ;
+	rdfs:label "Sequence" ;
+	rdfs:subClassOf opencloning_linkml:NamedThing , _:c14n121 , _:c14n152 , _:c14n160 , _:c14n211 , _:c14n228 , _:c14n339 , _:c14n73 ;
+	skos:definition "Represents a sequence" ;
+	skos:exactMatch bioschemas:DNA ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:SequenceCut a owl:Class , linkml:ClassDefinition ;
+	rdfs:label "SequenceCut" ;
+	rdfs:subClassOf _:c14n22 , _:c14n284 , _:c14n311 , _:c14n348 , _:c14n7 , _:c14n98 ;
+	skos:definition "Represents a cut in a DNA sequence" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:SequenceCutSource a owl:Class , linkml:ClassDefinition ;
+	rdfs:label "SequenceCutSource" ;
+	rdfs:subClassOf opencloning_linkml:Source , _:c14n244 , _:c14n259 , _:c14n267 , _:c14n340 , _:c14n52 , _:c14n8 ;
+	skos:definition "Represents the source of a sequence that is a subfragment of another sequence, generated by sequence cutting." ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:SequenceFileFormat\#embl a owl:Class , opencloning_linkml:SequenceFileFormat ;
+	rdfs:label "embl" ;
+	rdfs:subClassOf opencloning_linkml:SequenceFileFormat .
+opencloning_linkml:SequenceFileFormat\#fasta a owl:Class , opencloning_linkml:SequenceFileFormat ;
+	rdfs:label "fasta" ;
+	rdfs:subClassOf opencloning_linkml:SequenceFileFormat .
+opencloning_linkml:SequenceFileFormat\#genbank a owl:Class , opencloning_linkml:SequenceFileFormat ;
+	rdfs:label "genbank" ;
+	rdfs:subClassOf opencloning_linkml:SequenceFileFormat .
+opencloning_linkml:SequenceFileFormat\#snapgene a owl:Class , opencloning_linkml:SequenceFileFormat ;
+	rdfs:label "snapgene" ;
+	rdfs:subClassOf opencloning_linkml:SequenceFileFormat .
+opencloning_linkml:SequenceFileFormat a owl:Class , linkml:EnumDefinition ;
+	rdfs:label "SequenceFileFormat" ;
+	owl:unionOf _:c14n327 ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> ;
+	linkml:permissible_values opencloning_linkml:SequenceFileFormat\#embl , opencloning_linkml:SequenceFileFormat\#fasta , opencloning_linkml:SequenceFileFormat\#genbank , opencloning_linkml:SequenceFileFormat\#snapgene .
+opencloning_linkml:SequenceRange a owl:Class , linkml:TypeDefinition ;
+	rdfs:subClassOf linkml:String .
+opencloning_linkml:SequencingFile a owl:Class , linkml:ClassDefinition ;
+	rdfs:label "SequencingFile" ;
+	rdfs:subClassOf opencloning_linkml:AssociatedFile , _:c14n180 , _:c14n302 ;
+	skos:definition "Represents a sequencing file and its alignment to a sequence" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:SimpleSequenceLocation a owl:Class , linkml:TypeDefinition ;
+	rdfs:subClassOf linkml:String .
+opencloning_linkml:SnapGenePlasmidSource a owl:Class , linkml:ClassDefinition ;
+	rdfs:label "SnapGenePlasmidSource" ;
+	rdfs:subClassOf opencloning_linkml:RepositoryIdSource , _:c14n1 , _:c14n112 , _:c14n158 ;
+	skos:definition "Represents the source of a sequence from the SnapGene plasmid library identified by a SnapGene subpath of https://www.snapgene.com/plasmids/" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:Source a owl:Class , linkml:ClassDefinition ;
+	rdfs:label "Source" ;
+	rdfs:subClassOf opencloning_linkml:NamedThing , _:c14n105 , _:c14n130 , _:c14n15 , _:c14n179 , _:c14n190 , _:c14n198 , _:c14n199 , _:c14n252 , _:c14n290 , _:c14n313 , _:c14n40 , _:c14n62 ;
+	skos:definition "Represents the source of a sequence" ;
+	skos:exactMatch schema1:CreateAction ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:SourceInput a owl:Class , linkml:ClassDefinition ;
+	rdfs:label "SourceInput" ;
+	rdfs:subClassOf _:c14n113 , _:c14n172 , _:c14n240 , _:c14n247 , _:c14n308 , _:c14n47 ;
+	skos:definition "Represents an input to a source" ;
+	skos:exactMatch schema1:Role ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:TemplateSequence a owl:Class , linkml:ClassDefinition ;
+	rdfs:label "TemplateSequence" ;
+	rdfs:subClassOf opencloning_linkml:Sequence , _:c14n138 , _:c14n145 , _:c14n191 , _:c14n300 , _:c14n309 , _:c14n55 ;
+	skos:definition "Represents a sequence that is part of a template, where the actual sequence content will be determined by the user's actions" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:TextFileSequence a owl:Class , linkml:ClassDefinition ;
+	rdfs:label "TextFileSequence" ;
+	rdfs:subClassOf opencloning_linkml:Sequence , _:c14n115 , _:c14n12 , _:c14n135 , _:c14n222 , _:c14n231 , _:c14n29 , _:c14n297 , _:c14n338 , _:c14n351 , _:c14n38 , _:c14n85 , _:c14n93 ;
+	skos:definition "A sequence (may have features) defined by the content of a text file" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:UploadedFileSource a owl:Class , linkml:ClassDefinition ;
+	rdfs:label "UploadedFileSource" ;
+	rdfs:subClassOf opencloning_linkml:Source , _:c14n101 , _:c14n108 , _:c14n110 , _:c14n116 , _:c14n118 , _:c14n132 , _:c14n143 , _:c14n213 , _:c14n241 , _:c14n266 , _:c14n273 , _:c14n294 , _:c14n307 , _:c14n321 , _:c14n49 ;
+	skos:definition "Represents the source of a sequence that is uploaded as a file" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:VersionNumber a owl:Class , linkml:TypeDefinition ;
+	rdfs:subClassOf linkml:String .
+opencloning_linkml:WekWikGeneIdSource a owl:Class , linkml:ClassDefinition ;
+	rdfs:label "WekWikGeneIdSource" ;
+	rdfs:subClassOf opencloning_linkml:RepositoryIdSource , _:c14n176 , _:c14n183 , _:c14n217 , _:c14n275 , _:c14n306 , _:c14n315 ;
+	skos:definition "Represents the source of a sequence that is identified by a WeKwikGene id" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:add_primer_features a owl:ObjectProperty , linkml:SlotDefinition ;
+	rdfs:label "add_primer_features" ;
+	skos:definition "Whether to add primer features to the PCR product" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:addgene_sequence_type a owl:ObjectProperty , linkml:SlotDefinition ;
+	rdfs:label "addgene_sequence_type" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:alignment a owl:ObjectProperty , linkml:SlotDefinition ;
+	rdfs:label "alignment" ;
+	skos:definition "The alignment of the sequencing read to the sequence. List of strings representing aligned sequences." ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:assembly_accession a owl:ObjectProperty , linkml:SlotDefinition ;
+	rdfs:label "assembly_accession" ;
+	skos:definition "The accession of the assembly" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:backend_version a owl:ObjectProperty , linkml:SlotDefinition ;
+	rdfs:label "backend_version" ;
+	skos:definition "The version of the backend that was used to generate this cloning strategy" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:category_id a owl:ObjectProperty , linkml:SlotDefinition ;
+	rdfs:label "category_id" ;
+	skos:definition "The identifier of the category of the part in the template" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:circular a owl:ObjectProperty , linkml:SlotDefinition .
+opencloning_linkml:circularize a owl:ObjectProperty , linkml:SlotDefinition ;
+	rdfs:label "circularize" ;
+	skos:definition "Whether the sequence should be circularized (FASTA only)" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:coordinates a owl:ObjectProperty , linkml:SlotDefinition .
+opencloning_linkml:cut_watson a owl:ObjectProperty , linkml:SlotDefinition ;
+	rdfs:label "cut_watson" ;
+	skos:definition "The position of the cut in the watson strand. The cut is made before the base at this position (zero-based), so that cut position 1 cuts after the first base." ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:database_id a owl:ObjectProperty , linkml:SlotDefinition ;
+	rdfs:label "database_id" ;
+	rdfs:range linkml:Integer ;
+	skos:definition "The id of an entity in a database" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:description a owl:ObjectProperty , linkml:SlotDefinition .
+opencloning_linkml:file_content a owl:ObjectProperty , linkml:SlotDefinition ;
+	rdfs:label "file_content" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:file_name a owl:ObjectProperty , linkml:SlotDefinition .
+opencloning_linkml:file_type a owl:ObjectProperty , linkml:SlotDefinition ;
+	rdfs:label "file_type" ;
+	skos:definition "The type of file" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:files a owl:ObjectProperty , linkml:SlotDefinition ;
+	rdfs:label "files" ;
+	skos:definition "Files associated with this cloning strategy" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:frontend_version a owl:ObjectProperty , linkml:SlotDefinition ;
+	rdfs:label "frontend_version" ;
+	skos:definition "The version of the frontend that was used to generate this cloning strategy" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:gene_id a owl:ObjectProperty , linkml:SlotDefinition ;
+	rdfs:label "gene_id" ;
+	skos:definition "The gene id of the sequence" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:greedy a owl:ObjectProperty , linkml:SlotDefinition ;
+	rdfs:label "greedy" ;
+	skos:definition "Whether to use a greedy consensus sequence for att sites (see https://github.com/manulera/GateWayMine)" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:id a owl:ObjectProperty , linkml:SlotDefinition ;
+	rdfs:label "id" ;
+	rdfs:range linkml:Integer ;
+	skos:definition "A unique identifier for a thing" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:image a owl:ObjectProperty , linkml:SlotDefinition ;
+	rdfs:label "image" ;
+	skos:definition "URL and size of the image representing this category. For images with size specification, this is a list with two elements: [url, size]." ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:index_in_file a owl:ObjectProperty , linkml:SlotDefinition ;
+	rdfs:label "index_in_file" ;
+	skos:definition "The index of the sequence in the file" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:info a owl:ObjectProperty , linkml:SlotDefinition ;
+	rdfs:label "info" ;
+	skos:definition "Additional information about this option" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:input a owl:ObjectProperty , linkml:SlotDefinition ;
+	rdfs:label "input" ;
+	skos:definition "The inputs to this source. If the source represents external import of a sequence, it's empty." ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:left_edge a owl:ObjectProperty , linkml:SlotDefinition .
+opencloning_linkml:left_location a owl:ObjectProperty , linkml:SlotDefinition ;
+	rdfs:label "left_location" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:locus_tag a owl:ObjectProperty , linkml:SlotDefinition ;
+	rdfs:label "locus_tag" ;
+	skos:definition "The locus tag of the sequence" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:name a owl:ObjectProperty , linkml:SlotDefinition ;
+	rdfs:label "name" ;
+	rdfs:range linkml:String ;
+	skos:definition "A human-readable name for a thing" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:options a owl:ObjectProperty , linkml:SlotDefinition ;
+	rdfs:label "options" ;
+	skos:definition "The options available in this category." ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:output_name a owl:ObjectProperty , linkml:SlotDefinition ;
+	rdfs:label "output_name" ;
+	rdfs:range linkml:String ;
+	skos:definition "Used to specify the name of the output sequence" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:overhang a owl:ObjectProperty , linkml:SlotDefinition ;
+	rdfs:label "overhang" ;
+	skos:definition "The length of the overhang that is left after the cut. It can be negative, same meaning as in pydna's `dseq::ovhg` and biopython's `Bio.Restriction.RestrictionType.ovhg`." ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:overhang_crick_3prime a owl:ObjectProperty , linkml:SlotDefinition ;
+	rdfs:label "overhang_crick_3prime" ;
+	rdfs:range linkml:Integer ;
+	skos:definition "Taken from pydna's `dseq::ovhg`An integer describing the length of the crick strand overhang in the 5' of the molecule, or 3' of the crick strand" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:overhang_watson_3prime a owl:ObjectProperty , linkml:SlotDefinition ;
+	rdfs:label "overhang_watson_3prime" ;
+	rdfs:range linkml:Integer ;
+	skos:definition "The equivalent of `overhang_crick_3prime` but for the watson strand" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:primer_design a owl:ObjectProperty , linkml:SlotDefinition ;
+	rdfs:label "primer_design" ;
+	skos:definition "Can be used to indicate the intended primer design for this sequence in the template" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:primers a owl:ObjectProperty , linkml:SlotDefinition ;
+	rdfs:label "primers" ;
+	skos:definition "The primers that are used in the cloning strategy" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:reaction_type a owl:ObjectProperty , linkml:SlotDefinition ;
+	rdfs:label "reaction_type" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:recombinases a owl:ObjectProperty , linkml:SlotDefinition ;
+	rdfs:label "recombinases" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:repository_id a owl:ObjectProperty , linkml:SlotDefinition ;
+	rdfs:label "repository_id" ;
+	rdfs:range linkml:String ;
+	skos:definition "The id of the sequence in the repository" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:resistance a owl:ObjectProperty , linkml:SlotDefinition ;
+	rdfs:label "resistance" ;
+	skos:definition "The antibiotic resistance of the plasmid" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:restriction_enzyme a owl:ObjectProperty , linkml:SlotDefinition ;
+	rdfs:label "restriction_enzyme" ;
+	rdfs:range linkml:String ;
+	skos:exactMatch OBI:0000732 ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:restriction_enzymes a owl:ObjectProperty , linkml:SlotDefinition ;
+	rdfs:label "restriction_enzymes" ;
+	rdfs:range linkml:String ;
+	skos:exactMatch OBI:0000732 ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:reverse_complemented a owl:ObjectProperty , linkml:SlotDefinition ;
+	rdfs:label "reverse_complemented" ;
+	skos:definition "Whether the sequence is reverse complemented in the assembly" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:right_edge a owl:ObjectProperty , linkml:SlotDefinition .
+opencloning_linkml:right_location a owl:ObjectProperty , linkml:SlotDefinition ;
+	rdfs:label "right_location" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:schema_version a owl:ObjectProperty , linkml:SlotDefinition ;
+	rdfs:label "schema_version" ;
+	skos:definition "The version of the schema that was used to generate this cloning strategy" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:sequence a owl:ObjectProperty , linkml:SlotDefinition .
+opencloning_linkml:sequence_file_format a owl:ObjectProperty , linkml:SlotDefinition ;
+	rdfs:label "sequence_file_format" ;
+	rdfs:range opencloning_linkml:SequenceFileFormat ;
+	skos:definition "The format of a sequence file" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:sequence_file_url a owl:ObjectProperty , linkml:SlotDefinition ;
+	rdfs:label "sequence_file_url" ;
+	rdfs:range _:c14n195 ;
+	skos:definition "The URL of a sequence file" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:sequence_id a owl:ObjectProperty , linkml:SlotDefinition ;
+	rdfs:label "sequence_id" ;
+	skos:definition "The sequence this file is associated with" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:sequences a owl:ObjectProperty , linkml:SlotDefinition ;
+	rdfs:label "sequences" ;
+	skos:definition "The sequences that are used in the cloning strategy" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:site1 a owl:ObjectProperty , linkml:SlotDefinition ;
+	rdfs:label "site1" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:site1_name a owl:ObjectProperty , linkml:SlotDefinition ;
+	rdfs:label "site1_name" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:site2 a owl:ObjectProperty , linkml:SlotDefinition ;
+	rdfs:label "site2" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:site2_name a owl:ObjectProperty , linkml:SlotDefinition ;
+	rdfs:label "site2_name" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:source a owl:ObjectProperty , linkml:SlotDefinition ;
+	rdfs:label "source" ;
+	skos:definition "The source of the sequence for this option" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:sources a owl:ObjectProperty , linkml:SlotDefinition ;
+	rdfs:label "sources" ;
+	skos:definition "The sources of the sequences that are used in the cloning strategy" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:title a owl:ObjectProperty , linkml:SlotDefinition ;
+	rdfs:label "title" ;
+	skos:definition "The title of the category" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:type a owl:ObjectProperty , linkml:SlotDefinition ;
+	rdfs:label "type" ;
+	rdfs:range linkml:String ;
+	skos:definition "Designates the class" , "The type of the option, this is redundant with the type of the source, and could be removed." ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+opencloning_linkml:well a owl:ObjectProperty , linkml:SlotDefinition ;
+	rdfs:label "well" ;
+	skos:definition "The well position in the kit plate" ;
+	skos:inScheme <https://opencloning.github.io/OpenCloning_LinkML> .
+<https://opencloning.github.io/OpenCloning_LinkML> dcterms:license "MIT" ;
+	dcterms:title "OpenCloning_LinkML" ;
+	a owl:Ontology ;
+	rdfs:label "OpenCloning_LinkML" ;
+	rdfs:seeAlso <https://pypi.org/project/opencloning-linkml/> ;
+	skos:definition "A LinkML data model for OpenCloning" .
+_:c14n0 a owl:Restriction ;
+	rdfs:subClassOf opencloning_linkml:PCRSource ;
+	owl:onProperty opencloning_linkml:type ;
+	owl:someValuesFrom opencloning_linkml:PCRSource .
+_:c14n1 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:repository_id .
+_:c14n10 a owl:Restriction ;
+	owl:allValuesFrom _:c14n405 ;
+	owl:onProperty opencloning_linkml:sequence_file_url .
+_:c14n100 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:sequence .
+_:c14n101 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:sequence_file_format .
+_:c14n102 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:circular .
+_:c14n103 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:frontend_version .
+_:c14n104 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty opencloning_linkml:sequence .
+_:c14n105 a owl:Restriction ;
+	owl:allValuesFrom opencloning_linkml:SourceInput ;
+	owl:onProperty opencloning_linkml:input .
+_:c14n106 a owl:Restriction ;
+	owl:allValuesFrom linkml:String ;
+	owl:onProperty opencloning_linkml:name .
+_:c14n107 a owl:Restriction ;
+	owl:allValuesFrom opencloning_linkml:SimpleSequenceLocation ;
+	owl:onProperty opencloning_linkml:coordinates .
+_:c14n108 a owl:Restriction ;
+	owl:allValuesFrom opencloning_linkml:SequenceRange ;
+	owl:onProperty opencloning_linkml:coordinates .
+_:c14n109 a owl:Restriction ;
+	owl:allValuesFrom linkml:String ;
+	owl:onProperty opencloning_linkml:well .
+_:c14n11 a owl:Restriction ;
+	owl:allValuesFrom opencloning_linkml:VersionNumber ;
+	owl:onProperty opencloning_linkml:backend_version .
+_:c14n110 a owl:Restriction ;
+	owl:allValuesFrom linkml:String ;
+	owl:onProperty opencloning_linkml:file_name .
+_:c14n111 a owl:Restriction ;
+	owl:allValuesFrom _:c14n399 ;
+	owl:onProperty opencloning_linkml:sequence_file_url .
+_:c14n112 a owl:Restriction ;
+	owl:minCardinality 1 ;
+	owl:onProperty opencloning_linkml:repository_id .
+_:c14n113 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:type .
+_:c14n114 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:sequence_id .
+_:c14n115 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:overhang_watson_3prime .
+_:c14n116 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:coordinates .
+_:c14n117 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:repository_id .
+_:c14n118 a owl:Restriction ;
+	owl:allValuesFrom linkml:Boolean ;
+	owl:onProperty opencloning_linkml:circularize .
+_:c14n119 a owl:Restriction ;
+	owl:minCardinality 1 ;
+	owl:onProperty opencloning_linkml:file_name .
+_:c14n12 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:overhang_crick_3prime .
+_:c14n120 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:reaction_type .
+_:c14n121 a owl:Restriction ;
+	owl:allValuesFrom linkml:Integer ;
+	owl:onProperty opencloning_linkml:id .
+_:c14n122 a owl:Restriction ;
+	owl:minCardinality 1 ;
+	owl:onProperty opencloning_linkml:repository_id .
+_:c14n123 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:assembly_accession .
+_:c14n124 a owl:Restriction ;
+	owl:allValuesFrom linkml:String ;
+	owl:onProperty opencloning_linkml:site2_name .
+_:c14n125 a owl:Restriction ;
+	rdfs:subClassOf opencloning_linkml:OpenDNACollectionsSource ;
+	owl:onProperty opencloning_linkml:type ;
+	owl:someValuesFrom opencloning_linkml:OpenDNACollectionsSource .
+_:c14n126 a owl:Restriction ;
+	owl:allValuesFrom _:c14n411 ;
+	owl:onProperty opencloning_linkml:sequence_file_url .
+_:c14n127 a owl:Restriction ;
+	owl:allValuesFrom linkml:String ;
+	owl:onProperty opencloning_linkml:restriction_enzymes .
+_:c14n128 a owl:Restriction ;
+	owl:minCardinality 1 ;
+	owl:onProperty opencloning_linkml:repository_id .
+_:c14n129 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty opencloning_linkml:site2_name .
+_:c14n13 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:restriction_enzyme .
+_:c14n130 owl:unionOf _:c14n289 .
+_:c14n131 a owl:Restriction ;
+	rdfs:subClassOf opencloning_linkml:SnapGenePlasmidSource ;
+	owl:onProperty opencloning_linkml:type ;
+	owl:someValuesFrom opencloning_linkml:SnapGenePlasmidSource .
+_:c14n132 a owl:Restriction ;
+	owl:minCardinality 1 ;
+	owl:onProperty opencloning_linkml:sequence_file_format .
+_:c14n133 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:description .
+_:c14n134 a owl:Restriction ;
+	rdfs:subClassOf opencloning_linkml:RecombinaseSource ;
+	owl:onProperty opencloning_linkml:type ;
+	owl:someValuesFrom opencloning_linkml:RecombinaseSource .
+_:c14n135 a owl:Restriction ;
+	owl:allValuesFrom linkml:Integer ;
+	owl:onProperty opencloning_linkml:overhang_crick_3prime .
+_:c14n136 a owl:Restriction ;
+	owl:allValuesFrom opencloning_linkml:Recombinase ;
+	owl:onProperty opencloning_linkml:recombinases .
+_:c14n137 a owl:Restriction ;
+	owl:allValuesFrom opencloning_linkml:Source ;
+	owl:onProperty opencloning_linkml:sources .
+_:c14n138 a owl:Restriction ;
+	owl:allValuesFrom linkml:String ;
+	owl:onProperty opencloning_linkml:primer_design .
+_:c14n139 rdf:first opencloning_linkml:CollectionSource ;
+	rdf:rest _:c14n330 .
+_:c14n14 a owl:Restriction ;
+	owl:allValuesFrom linkml:Integer ;
+	owl:onProperty opencloning_linkml:database_id .
+_:c14n140 a owl:Restriction ;
+	owl:minCardinality 1 ;
+	owl:onProperty opencloning_linkml:location .
+_:c14n141 a owl:Restriction ;
+	rdfs:subClassOf opencloning_linkml:RestrictionEnzymeDigestionSource ;
+	owl:onProperty opencloning_linkml:type ;
+	owl:someValuesFrom opencloning_linkml:RestrictionEnzymeDigestionSource .
+_:c14n142 a owl:Restriction ;
+	owl:allValuesFrom linkml:String ;
+	owl:onProperty opencloning_linkml:category_id .
+_:c14n143 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty opencloning_linkml:coordinates .
+_:c14n144 a owl:Restriction ;
+	owl:minCardinality 1 ;
+	owl:onProperty opencloning_linkml:database_id .
+_:c14n145 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:primer_design .
+_:c14n146 a owl:Restriction ;
+	owl:allValuesFrom _:c14n419 ;
+	owl:onProperty opencloning_linkml:repository_id .
+_:c14n147 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:id .
+_:c14n148 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:overhang_watson_3prime .
+_:c14n149 rdf:first opencloning_linkml:CollectionOptionType\#OligoPair ;
+	rdf:rest _:c14n264 .
+_:c14n15 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:output_name .
+_:c14n150 a owl:Restriction ;
+	rdfs:subClassOf opencloning_linkml:OligoHybridizationSource ;
+	owl:onProperty opencloning_linkml:type ;
+	owl:someValuesFrom opencloning_linkml:OligoHybridizationSource .
+_:c14n151 a owl:Restriction ;
+	rdfs:subClassOf opencloning_linkml:HomologousRecombinationSource ;
+	owl:onProperty opencloning_linkml:type ;
+	owl:someValuesFrom opencloning_linkml:HomologousRecombinationSource .
+_:c14n152 owl:unionOf _:c14n350 .
+_:c14n153 xsd:pattern "^\\d+$" .
+_:c14n154 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:left_location .
+_:c14n155 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:reverse_complemented .
+_:c14n156 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty opencloning_linkml:add_primer_features .
+_:c14n157 a owl:Restriction ;
+	owl:allValuesFrom _:c14n387 ;
+	owl:onProperty opencloning_linkml:sequence .
+_:c14n158 a owl:Restriction ;
+	owl:allValuesFrom _:c14n421 ;
+	owl:onProperty opencloning_linkml:repository_id .
+_:c14n159 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty opencloning_linkml:image .
+_:c14n16 a owl:Restriction ;
+	rdfs:subClassOf opencloning_linkml:OverlapExtensionPCRLigationSource ;
+	owl:onProperty opencloning_linkml:type ;
+	owl:someValuesFrom opencloning_linkml:OverlapExtensionPCRLigationSource .
+_:c14n160 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty opencloning_linkml:type .
+_:c14n161 a owl:Restriction ;
+	owl:minCardinality 1 ;
+	owl:onProperty opencloning_linkml:repository_id .
+_:c14n162 a owl:Restriction ;
+	owl:allValuesFrom opencloning_linkml:Primer ;
+	owl:onProperty opencloning_linkml:primers .
+_:c14n163 a owl:Restriction ;
+	rdfs:subClassOf opencloning_linkml:EuroscarfSource ;
+	owl:onProperty opencloning_linkml:type ;
+	owl:someValuesFrom opencloning_linkml:EuroscarfSource .
+_:c14n164 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:well .
+_:c14n165 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:name .
+_:c14n166 a owl:Restriction ;
+	owl:allValuesFrom linkml:Boolean ;
+	owl:onProperty opencloning_linkml:circular .
+_:c14n167 rdf:first opencloning_linkml:Primer ;
+	rdf:rest _:c14n82 .
+_:c14n168 a owl:Restriction ;
+	owl:allValuesFrom opencloning_linkml:Sequence ;
+	owl:onProperty opencloning_linkml:sequence_id .
+_:c14n169 a owl:Restriction ;
+	rdfs:subClassOf opencloning_linkml:WekWikGeneIdSource ;
+	owl:onProperty opencloning_linkml:type ;
+	owl:someValuesFrom opencloning_linkml:WekWikGeneIdSource .
+_:c14n17 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:schema_version .
+_:c14n170 rdf:first opencloning_linkml:SequenceFileFormat\#genbank ;
+	rdf:rest _:c14n239 .
+_:c14n171 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:sequence_file_url .
+_:c14n172 a owl:Restriction ;
+	owl:allValuesFrom opencloning_linkml:Sequence ;
+	owl:onProperty opencloning_linkml:sequence .
+_:c14n173 a owl:Restriction ;
+	owl:minCardinality 1 ;
+	owl:onProperty opencloning_linkml:reverse_complemented .
+_:c14n174 a owl:Restriction ;
+	owl:allValuesFrom linkml:String ;
+	owl:onProperty opencloning_linkml:site1_name .
+_:c14n175 a owl:Restriction ;
+	rdfs:subClassOf opencloning_linkml:InVivoAssemblySource ;
+	owl:onProperty opencloning_linkml:type ;
+	owl:someValuesFrom opencloning_linkml:InVivoAssemblySource .
+_:c14n176 a owl:Restriction ;
+	owl:allValuesFrom _:c14n415 ;
+	owl:onProperty opencloning_linkml:repository_id .
+_:c14n177 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty opencloning_linkml:sequence_file_url .
+_:c14n178 a owl:Restriction ;
+	owl:minCardinality 1 ;
+	owl:onProperty opencloning_linkml:repository_id .
+_:c14n179 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:type .
+_:c14n18 rdf:first opencloning_linkml:OligoHybridizationSource ;
+	rdf:rest _:c14n261 .
+_:c14n180 a owl:Restriction ;
+	owl:minCardinality 1 ;
+	owl:onProperty opencloning_linkml:alignment .
+_:c14n181 rdf:first opencloning_linkml:TextFileSequence ;
+	rdf:rest rdf:nil .
+_:c14n182 a owl:Restriction ;
+	owl:allValuesFrom opencloning_linkml:Source ;
+	owl:onProperty opencloning_linkml:source .
+_:c14n183 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:repository_id .
+_:c14n184 rdf:first opencloning_linkml:GatewayReactionType\#LR ;
+	rdf:rest _:c14n285 .
+_:c14n185 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:sequence_file_url .
+_:c14n186 a owl:Restriction ;
+	owl:allValuesFrom linkml:String ;
+	owl:onProperty opencloning_linkml:name .
+_:c14n187 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:name .
+_:c14n188 a owl:Restriction ;
+	rdfs:subClassOf opencloning_linkml:Source ;
+	owl:onProperty opencloning_linkml:type ;
+	owl:someValuesFrom opencloning_linkml:Source .
+_:c14n189 a owl:Restriction ;
+	owl:allValuesFrom linkml:Integer ;
+	owl:onProperty opencloning_linkml:id .
+_:c14n19 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:description .
+_:c14n190 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty opencloning_linkml:database_id .
+_:c14n191 a owl:Restriction ;
+	owl:allValuesFrom linkml:Boolean ;
+	owl:onProperty opencloning_linkml:circular .
+_:c14n192 a owl:Restriction ;
+	owl:allValuesFrom linkml:String ;
+	owl:onProperty opencloning_linkml:locus_tag .
+_:c14n193 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty opencloning_linkml:schema_version .
+_:c14n194 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:coordinates .
+_:c14n195 a rdfs:Datatype ;
+	owl:intersectionOf _:c14n369 .
+_:c14n196 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:site1_name .
+_:c14n197 a owl:Restriction ;
+	owl:minCardinality 1 ;
+	owl:onProperty opencloning_linkml:site2 .
+_:c14n198 a owl:Restriction ;
+	owl:allValuesFrom linkml:Integer ;
+	owl:onProperty opencloning_linkml:database_id .
+_:c14n199 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty opencloning_linkml:input .
+_:c14n2 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty opencloning_linkml:right_location .
+_:c14n20 rdf:first opencloning_linkml:Collection\#AddgenePlasmid ;
+	rdf:rest _:c14n253 .
+_:c14n200 a owl:Restriction ;
+	owl:minCardinality 1 ;
+	owl:onProperty opencloning_linkml:title .
+_:c14n201 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:site2_name .
+_:c14n202 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:info .
+_:c14n203 a owl:Restriction ;
+	rdfs:subClassOf opencloning_linkml:AssociatedFile ;
+	owl:onProperty opencloning_linkml:type ;
+	owl:someValuesFrom opencloning_linkml:AssociatedFile .
+_:c14n204 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty opencloning_linkml:sequence_file_url .
+_:c14n205 a owl:Restriction ;
+	rdfs:subClassOf opencloning_linkml:GenomeCoordinatesSource ;
+	owl:onProperty opencloning_linkml:type ;
+	owl:someValuesFrom opencloning_linkml:GenomeCoordinatesSource .
+_:c14n206 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty opencloning_linkml:description .
+_:c14n207 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty opencloning_linkml:circular .
+_:c14n208 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty opencloning_linkml:name .
+_:c14n209 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:site1 .
+_:c14n21 a owl:Restriction ;
+	owl:minCardinality 1 ;
+	owl:onProperty opencloning_linkml:sequence_file_url .
+_:c14n210 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty opencloning_linkml:type .
+_:c14n211 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:type .
+_:c14n212 a owl:Restriction ;
+	owl:allValuesFrom linkml:Integer ;
+	owl:onProperty opencloning_linkml:overhang_crick_3prime .
+_:c14n213 a owl:Restriction ;
+	owl:allValuesFrom opencloning_linkml:SequenceFileFormat ;
+	owl:onProperty opencloning_linkml:sequence_file_format .
+_:c14n214 a owl:Restriction ;
+	owl:allValuesFrom linkml:Boolean ;
+	owl:onProperty opencloning_linkml:circular .
+_:c14n215 a owl:Restriction ;
+	rdfs:subClassOf opencloning_linkml:IGEMSource ;
+	owl:onProperty opencloning_linkml:type ;
+	owl:someValuesFrom opencloning_linkml:IGEMSource .
+_:c14n216 a owl:Restriction ;
+	owl:minCardinality 1 ;
+	owl:onProperty opencloning_linkml:repository_id .
+_:c14n217 a owl:Restriction ;
+	owl:minCardinality 1 ;
+	owl:onProperty opencloning_linkml:repository_id .
+_:c14n218 a owl:Restriction ;
+	rdfs:subClassOf opencloning_linkml:SequenceCutSource ;
+	owl:onProperty opencloning_linkml:type ;
+	owl:someValuesFrom opencloning_linkml:SequenceCutSource .
+_:c14n219 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:right_location .
+_:c14n22 a owl:Restriction ;
+	owl:allValuesFrom linkml:Integer ;
+	owl:onProperty opencloning_linkml:cut_watson .
+_:c14n220 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:database_id .
+_:c14n221 a owl:Restriction ;
+	rdfs:subClassOf opencloning_linkml:PolymeraseExtensionSource ;
+	owl:onProperty opencloning_linkml:type ;
+	owl:someValuesFrom opencloning_linkml:PolymeraseExtensionSource .
+_:c14n222 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty opencloning_linkml:file_content .
+_:c14n223 a owl:Restriction ;
+	rdfs:subClassOf opencloning_linkml:AssemblyFragment ;
+	owl:onProperty opencloning_linkml:type ;
+	owl:someValuesFrom opencloning_linkml:AssemblyFragment .
+_:c14n224 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:site2 .
+_:c14n225 a owl:Restriction ;
+	owl:minCardinality 1 ;
+	owl:onProperty opencloning_linkml:sources .
+_:c14n226 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:backend_version .
+_:c14n227 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty opencloning_linkml:name .
+_:c14n228 a owl:Restriction ;
+	owl:allValuesFrom linkml:String ;
+	owl:onProperty opencloning_linkml:type .
+_:c14n229 a owl:Restriction ;
+	owl:minCardinality 1 ;
+	owl:onProperty opencloning_linkml:restriction_enzyme .
+_:c14n23 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty opencloning_linkml:overhang_crick_3prime .
+_:c14n230 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:title .
+_:c14n231 a owl:Restriction ;
+	owl:allValuesFrom linkml:String ;
+	owl:onProperty opencloning_linkml:file_content .
+_:c14n232 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:repository_id .
+_:c14n233 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty opencloning_linkml:addgene_sequence_type .
+_:c14n234 a owl:Restriction ;
+	owl:allValuesFrom _:c14n424 ;
+	owl:onProperty opencloning_linkml:repository_id .
+_:c14n235 a owl:Restriction ;
+	owl:allValuesFrom linkml:Integer ;
+	owl:onProperty opencloning_linkml:database_id .
+_:c14n236 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty opencloning_linkml:greedy .
+_:c14n237 a owl:Restriction ;
+	rdfs:subClassOf opencloning_linkml:SEVASource ;
+	owl:onProperty opencloning_linkml:type ;
+	owl:someValuesFrom opencloning_linkml:SEVASource .
+_:c14n238 xsd:pattern "^.*.gb$" .
+_:c14n239 rdf:first opencloning_linkml:SequenceFileFormat\#snapgene ;
+	rdf:rest _:c14n96 .
+_:c14n24 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:type .
+_:c14n240 a owl:Restriction ;
+	owl:allValuesFrom linkml:String ;
+	owl:onProperty opencloning_linkml:type .
+_:c14n241 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:circularize .
+_:c14n242 a owl:Restriction ;
+	owl:allValuesFrom linkml:String ;
+	owl:onProperty opencloning_linkml:description .
+_:c14n243 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:sequence .
+_:c14n244 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:right_edge .
+_:c14n245 a owl:Restriction ;
+	owl:allValuesFrom opencloning_linkml:Sequence ;
+	owl:onProperty opencloning_linkml:sequences .
+_:c14n246 a owl:Restriction ;
+	rdfs:subClassOf opencloning_linkml:DatabaseSource ;
+	owl:onProperty opencloning_linkml:type ;
+	owl:someValuesFrom opencloning_linkml:DatabaseSource .
+_:c14n247 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty opencloning_linkml:type .
+_:c14n248 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty opencloning_linkml:backend_version .
+_:c14n249 a owl:Restriction ;
+	rdfs:subClassOf opencloning_linkml:TextFileSequence ;
+	owl:onProperty opencloning_linkml:type ;
+	owl:someValuesFrom opencloning_linkml:TextFileSequence .
+_:c14n25 a owl:Restriction ;
+	rdfs:subClassOf opencloning_linkml:InFusionSource ;
+	owl:onProperty opencloning_linkml:type ;
+	owl:someValuesFrom opencloning_linkml:InFusionSource .
+_:c14n250 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:addgene_sequence_type .
+_:c14n251 a owl:Restriction ;
+	rdfs:subClassOf opencloning_linkml:RepositoryIdSource ;
+	owl:onProperty opencloning_linkml:type ;
+	owl:someValuesFrom opencloning_linkml:RepositoryIdSource .
+_:c14n252 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty opencloning_linkml:type .
+_:c14n253 rdf:first opencloning_linkml:Collection\#OligoPair ;
+	rdf:rest rdf:nil .
+_:c14n254 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:location .
+_:c14n255 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty opencloning_linkml:well .
+_:c14n256 rdf:first opencloning_linkml:UploadedFileSource ;
+	rdf:rest rdf:nil .
+_:c14n257 a owl:Restriction ;
+	owl:minCardinality 1 ;
+	owl:onProperty opencloning_linkml:id .
+_:c14n258 a owl:Restriction ;
+	owl:allValuesFrom linkml:String ;
+	owl:onProperty opencloning_linkml:description .
+_:c14n259 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty opencloning_linkml:right_edge .
+_:c14n26 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty opencloning_linkml:left_edge .
+_:c14n260 xsd:pattern "^P\\d+$" .
+_:c14n261 rdf:first opencloning_linkml:PolymeraseExtensionSource ;
+	rdf:rest _:c14n45 .
+_:c14n262 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:source .
+_:c14n263 a owl:Restriction ;
+	rdfs:subClassOf opencloning_linkml:LigationSource ;
+	owl:onProperty opencloning_linkml:type ;
+	owl:someValuesFrom opencloning_linkml:LigationSource .
+_:c14n264 rdf:first opencloning_linkml:CollectionOptionType\#AddgenePlasmid ;
+	rdf:rest rdf:nil .
+_:c14n265 a owl:Restriction ;
+	owl:allValuesFrom linkml:String ;
+	owl:onProperty opencloning_linkml:assembly_accession .
+_:c14n266 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty opencloning_linkml:index_in_file .
+_:c14n267 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty opencloning_linkml:left_edge .
+_:c14n268 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:overhang_crick_3prime .
+_:c14n269 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:circular .
+_:c14n27 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:sequence_file_url .
+_:c14n270 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty opencloning_linkml:gene_id .
+_:c14n271 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty opencloning_linkml:files .
+_:c14n272 a owl:Restriction ;
+	owl:minCardinality 1 ;
+	owl:onProperty opencloning_linkml:repository_id .
+_:c14n273 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:file_name .
+_:c14n274 a owl:Restriction ;
+	owl:allValuesFrom opencloning_linkml:SequenceRange ;
+	owl:onProperty opencloning_linkml:left_location .
+_:c14n275 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:sequence_file_url .
+_:c14n276 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty opencloning_linkml:assembly_accession .
+_:c14n277 a owl:Restriction ;
+	rdfs:subClassOf opencloning_linkml:GibsonAssemblySource ;
+	owl:onProperty opencloning_linkml:type ;
+	owl:someValuesFrom opencloning_linkml:GibsonAssemblySource .
+_:c14n278 a owl:Restriction ;
+	owl:minCardinality 1 ;
+	owl:onProperty opencloning_linkml:site1 .
+_:c14n279 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty opencloning_linkml:type .
+_:c14n28 a owl:Restriction ;
+	owl:allValuesFrom linkml:String ;
+	owl:onProperty opencloning_linkml:type .
+_:c14n280 a owl:Restriction ;
+	owl:allValuesFrom linkml:String ;
+	owl:onProperty opencloning_linkml:repository_id .
+_:c14n281 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:repository_id .
+_:c14n282 a owl:Restriction ;
+	owl:minCardinality 1 ;
+	owl:onProperty opencloning_linkml:repository_id .
+_:c14n283 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty opencloning_linkml:overhang_crick_3prime .
+_:c14n284 a owl:Restriction ;
+	owl:minCardinality 1 ;
+	owl:onProperty opencloning_linkml:cut_watson .
+_:c14n285 rdf:first opencloning_linkml:GatewayReactionType\#BP ;
+	rdf:rest rdf:nil .
+_:c14n286 a owl:Restriction ;
+	owl:allValuesFrom linkml:String ;
+	owl:onProperty opencloning_linkml:title .
+_:c14n287 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty opencloning_linkml:resistance .
+_:c14n288 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty opencloning_linkml:frontend_version .
+_:c14n289 rdf:first opencloning_linkml:AssemblySource ;
+	rdf:rest _:c14n139 .
+_:c14n29 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:file_content .
+_:c14n290 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:database_id .
+_:c14n291 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty opencloning_linkml:overhang_watson_3prime .
+_:c14n292 a owl:Restriction ;
+	rdfs:subClassOf opencloning_linkml:ManuallyTypedSequence ;
+	owl:onProperty opencloning_linkml:type ;
+	owl:someValuesFrom opencloning_linkml:ManuallyTypedSequence .
+_:c14n293 rdf:first opencloning_linkml:ManuallyTypedSource ;
+	rdf:rest _:c14n18 .
+_:c14n294 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:index_in_file .
+_:c14n295 a owl:Restriction ;
+	owl:allValuesFrom opencloning_linkml:RestrictionSequenceCut ;
+	owl:onProperty opencloning_linkml:right_edge .
+_:c14n296 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty opencloning_linkml:primers .
+_:c14n297 a owl:Restriction ;
+	owl:allValuesFrom opencloning_linkml:SequenceFileFormat ;
+	owl:onProperty opencloning_linkml:sequence_file_format .
+_:c14n298 a owl:Restriction ;
+	owl:allValuesFrom _:c14n393 ;
+	owl:onProperty opencloning_linkml:site1 .
+_:c14n299 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty opencloning_linkml:right_edge .
+_:c14n3 a owl:Restriction ;
+	rdfs:subClassOf opencloning_linkml:CRISPRSource ;
+	owl:onProperty opencloning_linkml:type ;
+	owl:someValuesFrom opencloning_linkml:CRISPRSource .
+_:c14n30 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:file_name .
+_:c14n300 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:circular .
+_:c14n301 a owl:Restriction ;
+	rdfs:subClassOf opencloning_linkml:ManuallyTypedSource ;
+	owl:onProperty opencloning_linkml:type ;
+	owl:someValuesFrom opencloning_linkml:ManuallyTypedSource .
+_:c14n302 a owl:Restriction ;
+	owl:allValuesFrom linkml:String ;
+	owl:onProperty opencloning_linkml:alignment .
+_:c14n303 a owl:Restriction ;
+	owl:allValuesFrom opencloning_linkml:AssociatedFileType ;
+	owl:onProperty opencloning_linkml:file_type .
+_:c14n304 a owl:Restriction ;
+	rdfs:subClassOf opencloning_linkml:SourceInput ;
+	owl:onProperty opencloning_linkml:type ;
+	owl:someValuesFrom opencloning_linkml:SourceInput .
+_:c14n305 a owl:Restriction ;
+	rdfs:subClassOf opencloning_linkml:NCBISequenceSource ;
+	owl:onProperty opencloning_linkml:type ;
+	owl:someValuesFrom opencloning_linkml:NCBISequenceSource .
+_:c14n306 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty opencloning_linkml:sequence_file_url .
+_:c14n307 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty opencloning_linkml:file_name .
+_:c14n308 a owl:Restriction ;
+	owl:minCardinality 1 ;
+	owl:onProperty opencloning_linkml:sequence .
+_:c14n309 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty opencloning_linkml:primer_design .
+_:c14n31 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty opencloning_linkml:info .
+_:c14n310 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:repository_id .
+_:c14n311 a owl:Restriction ;
+	owl:minCardinality 1 ;
+	owl:onProperty opencloning_linkml:overhang .
+_:c14n312 a owl:Restriction ;
+	rdfs:subClassOf opencloning_linkml:CollectionSource ;
+	owl:onProperty opencloning_linkml:type ;
+	owl:someValuesFrom opencloning_linkml:CollectionSource .
+_:c14n313 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty opencloning_linkml:output_name .
+_:c14n314 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty opencloning_linkml:left_location .
+_:c14n315 a owl:Restriction ;
+	owl:allValuesFrom _:c14n364 ;
+	owl:onProperty opencloning_linkml:sequence_file_url .
+_:c14n316 a owl:Restriction ;
+	owl:allValuesFrom opencloning_linkml:AssociatedFile ;
+	owl:onProperty opencloning_linkml:files .
+_:c14n317 a owl:Restriction ;
+	owl:allValuesFrom _:c14n381 ;
+	owl:onProperty opencloning_linkml:sequence .
+_:c14n318 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:gene_id .
+_:c14n319 a owl:Restriction ;
+	owl:allValuesFrom linkml:String ;
+	owl:onProperty opencloning_linkml:image .
+_:c14n32 a owl:Restriction ;
+	owl:allValuesFrom _:c14n417 ;
+	owl:onProperty opencloning_linkml:repository_id .
+_:c14n320 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty opencloning_linkml:options .
+_:c14n321 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty opencloning_linkml:circularize .
+_:c14n322 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:overhang_crick_3prime .
+_:c14n323 a owl:Restriction ;
+	owl:minCardinality 1 ;
+	owl:onProperty opencloning_linkml:file_type .
+_:c14n324 a owl:Restriction ;
+	rdfs:subClassOf opencloning_linkml:BenchlingUrlSource ;
+	owl:onProperty opencloning_linkml:type ;
+	owl:someValuesFrom opencloning_linkml:BenchlingUrlSource .
+_:c14n325 a owl:Restriction ;
+	owl:allValuesFrom opencloning_linkml:RestrictionSequenceCut ;
+	owl:onProperty opencloning_linkml:left_edge .
+_:c14n326 a owl:Restriction ;
+	owl:allValuesFrom opencloning_linkml:SequenceRange ;
+	owl:onProperty opencloning_linkml:right_location .
+_:c14n327 rdf:first opencloning_linkml:SequenceFileFormat\#fasta ;
+	rdf:rest _:c14n170 .
+_:c14n328 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty opencloning_linkml:coordinates .
+_:c14n329 a owl:Restriction ;
+	owl:allValuesFrom opencloning_linkml:VersionNumber ;
+	owl:onProperty opencloning_linkml:frontend_version .
+_:c14n33 a owl:Restriction ;
+	owl:allValuesFrom linkml:Boolean ;
+	owl:onProperty opencloning_linkml:add_primer_features .
+_:c14n330 rdf:first opencloning_linkml:DatabaseSource ;
+	rdf:rest _:c14n293 .
+_:c14n331 a owl:Restriction ;
+	owl:allValuesFrom _:c14n413 ;
+	owl:onProperty opencloning_linkml:repository_id .
+_:c14n332 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:category_id .
+_:c14n333 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty opencloning_linkml:sequence_file_url .
+_:c14n334 a owl:Restriction ;
+	rdfs:subClassOf opencloning_linkml:Primer ;
+	owl:onProperty opencloning_linkml:type ;
+	owl:someValuesFrom opencloning_linkml:Primer .
+_:c14n335 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty opencloning_linkml:site1_name .
+_:c14n336 a owl:Restriction ;
+	rdfs:subClassOf opencloning_linkml:SequencingFile ;
+	owl:onProperty opencloning_linkml:type ;
+	owl:someValuesFrom opencloning_linkml:SequencingFile .
+_:c14n337 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:right_edge .
+_:c14n338 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty opencloning_linkml:overhang_watson_3prime .
+_:c14n339 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:id .
+_:c14n34 a owl:Restriction ;
+	owl:allValuesFrom linkml:String ;
+	owl:onProperty opencloning_linkml:repository_id .
+_:c14n340 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:left_edge .
+_:c14n341 a owl:Restriction ;
+	owl:allValuesFrom opencloning_linkml:GatewayReactionType ;
+	owl:onProperty opencloning_linkml:reaction_type .
+_:c14n342 a owl:Restriction ;
+	owl:allValuesFrom linkml:String ;
+	owl:onProperty opencloning_linkml:name .
+_:c14n343 a owl:Restriction ;
+	owl:allValuesFrom linkml:Boolean ;
+	owl:onProperty opencloning_linkml:greedy .
+_:c14n344 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:resistance .
+_:c14n345 rdf:first opencloning_linkml:ReverseComplementSource ;
+	rdf:rest _:c14n90 .
+_:c14n346 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:sequence_file_url .
+_:c14n347 a owl:Restriction ;
+	owl:minCardinality 1 ;
+	owl:onProperty opencloning_linkml:source .
+_:c14n348 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:overhang .
+_:c14n349 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:database_id .
+_:c14n35 a owl:Restriction ;
+	owl:allValuesFrom _:c14n375 ;
+	owl:onProperty opencloning_linkml:sequence_file_url .
+_:c14n350 rdf:first opencloning_linkml:ManuallyTypedSequence ;
+	rdf:rest _:c14n167 .
+_:c14n351 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty opencloning_linkml:overhang_crick_3prime .
+_:c14n352 a owl:Restriction ;
+	rdfs:subClassOf opencloning_linkml:ReverseComplementSource ;
+	owl:onProperty opencloning_linkml:type ;
+	owl:someValuesFrom opencloning_linkml:ReverseComplementSource .
+_:c14n353 a owl:Restriction ;
+	owl:allValuesFrom opencloning_linkml:VersionNumber ;
+	owl:onProperty opencloning_linkml:schema_version .
+_:c14n354 a owl:Restriction ;
+	owl:allValuesFrom opencloning_linkml:CollectionOption ;
+	owl:onProperty opencloning_linkml:options .
+_:c14n355 a rdfs:Datatype ;
+	owl:onDatatype xsd:string ;
+	owl:withRestrictions _:c14n359 .
+_:c14n356 rdf:first _:c14n355 ;
+	rdf:rest rdf:nil .
+_:c14n357 rdf:first linkml:String ;
+	rdf:rest _:c14n356 .
+_:c14n358 a rdfs:Datatype ;
+	owl:intersectionOf _:c14n357 .
+_:c14n359 rdf:first _:c14n360 ;
+	rdf:rest rdf:nil .
+_:c14n36 a owl:Restriction ;
+	owl:minCardinality 1 ;
+	owl:onProperty opencloning_linkml:restriction_enzymes .
+_:c14n360 xsd:pattern "^[A-Z]+[a-z]+[A-Z]+$" .
+_:c14n361 a rdfs:Datatype ;
+	owl:onDatatype xsd:string ;
+	owl:withRestrictions _:c14n365 .
+_:c14n362 rdf:first _:c14n361 ;
+	rdf:rest rdf:nil .
+_:c14n363 rdf:first linkml:String ;
+	rdf:rest _:c14n362 .
+_:c14n364 a rdfs:Datatype ;
+	owl:intersectionOf _:c14n363 .
+_:c14n365 rdf:first _:c14n366 ;
+	rdf:rest rdf:nil .
+_:c14n366 xsd:pattern "^https?:\\/\\/(www\\.)?[-a-zA-Z0-9@:%._\\+~#=]{1,256}\\.[a-zA-Z0-9()]{1,6}\\b([-a-zA-Z0-9()@:%_\\+.~#?&//=]*)$" .
+_:c14n367 a rdfs:Datatype ;
+	owl:onDatatype xsd:string ;
+	owl:withRestrictions _:c14n370 .
+_:c14n368 rdf:first _:c14n367 ;
+	rdf:rest rdf:nil .
+_:c14n369 rdf:first linkml:String ;
+	rdf:rest _:c14n368 .
+_:c14n37 a owl:Restriction ;
+	owl:allValuesFrom linkml:Integer ;
+	owl:onProperty opencloning_linkml:overhang_crick_3prime .
+_:c14n370 rdf:first _:c14n371 ;
+	rdf:rest rdf:nil .
+_:c14n371 xsd:pattern "^https?:\\/\\/(www\\.)?[-a-zA-Z0-9@:%._\\+~#=]{1,256}\\.[a-zA-Z0-9()]{1,6}\\b([-a-zA-Z0-9()@:%_\\+.~#?&//=]*)$" .
+_:c14n372 a rdfs:Datatype ;
+	owl:onDatatype xsd:string ;
+	owl:withRestrictions _:c14n376 .
+_:c14n373 rdf:first _:c14n372 ;
+	rdf:rest rdf:nil .
+_:c14n374 rdf:first linkml:String ;
+	rdf:rest _:c14n373 .
+_:c14n375 a rdfs:Datatype ;
+	owl:intersectionOf _:c14n374 .
+_:c14n376 rdf:first _:c14n377 ;
+	rdf:rest rdf:nil .
+_:c14n377 xsd:pattern "^https?:\\/\\/(www\\.)?[-a-zA-Z0-9@:%._\\+~#=]{1,256}\\.[a-zA-Z0-9()]{1,6}\\b([-a-zA-Z0-9()@:%_\\+.~#?&//=]*)$" .
+_:c14n378 a rdfs:Datatype ;
+	owl:onDatatype xsd:string ;
+	owl:withRestrictions _:c14n382 .
+_:c14n379 rdf:first _:c14n378 ;
+	rdf:rest rdf:nil .
+_:c14n38 a owl:Restriction ;
+	owl:allValuesFrom linkml:Integer ;
+	owl:onProperty opencloning_linkml:overhang_watson_3prime .
+_:c14n380 rdf:first linkml:String ;
+	rdf:rest _:c14n379 .
+_:c14n381 a rdfs:Datatype ;
+	owl:intersectionOf _:c14n380 .
+_:c14n382 rdf:first _:c14n383 ;
+	rdf:rest rdf:nil .
+_:c14n383 xsd:pattern "^[acgtACGT]+$" .
+_:c14n384 a rdfs:Datatype ;
+	owl:onDatatype xsd:string ;
+	owl:withRestrictions _:c14n388 .
+_:c14n385 rdf:first _:c14n384 ;
+	rdf:rest rdf:nil .
+_:c14n386 rdf:first linkml:String ;
+	rdf:rest _:c14n385 .
+_:c14n387 a rdfs:Datatype ;
+	owl:intersectionOf _:c14n386 .
+_:c14n388 rdf:first _:c14n389 ;
+	rdf:rest rdf:nil .
+_:c14n389 xsd:pattern "^[acgtACGT]+$" .
+_:c14n39 a owl:Restriction ;
+	owl:allValuesFrom opencloning_linkml:CollectionOptionType ;
+	owl:onProperty opencloning_linkml:type .
+_:c14n390 a rdfs:Datatype ;
+	owl:onDatatype xsd:string ;
+	owl:withRestrictions _:c14n394 .
+_:c14n391 rdf:first _:c14n390 ;
+	rdf:rest rdf:nil .
+_:c14n392 rdf:first linkml:String ;
+	rdf:rest _:c14n391 .
+_:c14n393 a rdfs:Datatype ;
+	owl:intersectionOf _:c14n392 .
+_:c14n394 rdf:first _:c14n395 ;
+	rdf:rest rdf:nil .
+_:c14n395 xsd:pattern "^[A-Z]+[a-z]+[A-Z]+$" .
+_:c14n396 a rdfs:Datatype ;
+	owl:onDatatype xsd:string ;
+	owl:withRestrictions _:c14n400 .
+_:c14n397 rdf:first _:c14n396 ;
+	rdf:rest rdf:nil .
+_:c14n398 rdf:first linkml:String ;
+	rdf:rest _:c14n397 .
+_:c14n399 a rdfs:Datatype ;
+	owl:intersectionOf _:c14n398 .
+_:c14n4 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty opencloning_linkml:description .
+_:c14n40 a owl:Restriction ;
+	owl:allValuesFrom linkml:String ;
+	owl:onProperty opencloning_linkml:type .
+_:c14n400 rdf:first _:c14n401 ;
+	rdf:rest rdf:nil .
+_:c14n401 xsd:pattern "^https?:\\/\\/(www\\.)?[-a-zA-Z0-9@:%._\\+~#=]{1,256}\\.[a-zA-Z0-9()]{1,6}\\b([-a-zA-Z0-9()@:%_\\+.~#?&//=]*)$" .
+_:c14n402 a rdfs:Datatype ;
+	owl:onDatatype xsd:string ;
+	owl:withRestrictions _:c14n406 .
+_:c14n403 rdf:first _:c14n402 ;
+	rdf:rest rdf:nil .
+_:c14n404 rdf:first linkml:String ;
+	rdf:rest _:c14n403 .
+_:c14n405 a rdfs:Datatype ;
+	owl:intersectionOf _:c14n404 .
+_:c14n406 rdf:first _:c14n407 ;
+	rdf:rest rdf:nil .
+_:c14n407 xsd:pattern "^https?:\\/\\/(www\\.)?[-a-zA-Z0-9@:%._\\+~#=]{1,256}\\.[a-zA-Z0-9()]{1,6}\\b([-a-zA-Z0-9()@:%_\\+.~#?&//=]*)$" .
+_:c14n408 a rdfs:Datatype ;
+	owl:onDatatype xsd:string ;
+	owl:withRestrictions _:c14n412 .
+_:c14n409 rdf:first _:c14n408 ;
+	rdf:rest rdf:nil .
+_:c14n41 a owl:Restriction ;
+	owl:allValuesFrom linkml:Integer ;
+	owl:onProperty opencloning_linkml:overhang_watson_3prime .
+_:c14n410 rdf:first linkml:String ;
+	rdf:rest _:c14n409 .
+_:c14n411 a rdfs:Datatype ;
+	owl:intersectionOf _:c14n410 .
+_:c14n412 rdf:first _:c14n238 ;
+	rdf:rest rdf:nil .
+_:c14n413 a rdfs:Datatype ;
+	owl:onDatatype xsd:string ;
+	owl:withRestrictions _:c14n414 .
+_:c14n414 rdf:first _:c14n79 ;
+	rdf:rest rdf:nil .
+_:c14n415 a rdfs:Datatype ;
+	owl:onDatatype xsd:string ;
+	owl:withRestrictions _:c14n416 .
+_:c14n416 rdf:first _:c14n153 ;
+	rdf:rest rdf:nil .
+_:c14n417 a rdfs:Datatype ;
+	owl:onDatatype xsd:string ;
+	owl:withRestrictions _:c14n418 .
+_:c14n418 rdf:first _:c14n260 ;
+	rdf:rest rdf:nil .
+_:c14n419 a rdfs:Datatype ;
+	owl:onDatatype xsd:string ;
+	owl:withRestrictions _:c14n420 .
+_:c14n42 a owl:Restriction ;
+	rdfs:subClassOf opencloning_linkml:AssemblySource ;
+	owl:onProperty opencloning_linkml:type ;
+	owl:someValuesFrom opencloning_linkml:AssemblySource .
+_:c14n420 rdf:first _:c14n74 ;
+	rdf:rest rdf:nil .
+_:c14n421 a rdfs:Datatype ;
+	owl:onDatatype xsd:string ;
+	owl:withRestrictions _:c14n422 .
+_:c14n422 rdf:first _:c14n423 ;
+	rdf:rest rdf:nil .
+_:c14n423 xsd:pattern "^[^\\/]+\\/[^\\/]+$" .
+_:c14n424 a rdfs:Datatype ;
+	owl:onDatatype xsd:string ;
+	owl:withRestrictions _:c14n425 .
+_:c14n425 rdf:first _:c14n426 ;
+	rdf:rest rdf:nil .
+_:c14n426 xsd:pattern "^[^\\/]+\\/[^\\/]+$" .
+_:c14n43 a owl:Restriction ;
+	owl:minCardinality 1 ;
+	owl:onProperty opencloning_linkml:name .
+_:c14n44 a owl:Restriction ;
+	owl:minCardinality 1 ;
+	owl:onProperty opencloning_linkml:sequence_id .
+_:c14n45 rdf:first opencloning_linkml:RepositoryIdSource ;
+	rdf:rest _:c14n345 .
+_:c14n46 a owl:Restriction ;
+	rdfs:subClassOf opencloning_linkml:RestrictionAndLigationSource ;
+	owl:onProperty opencloning_linkml:type ;
+	owl:someValuesFrom opencloning_linkml:RestrictionAndLigationSource .
+_:c14n47 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:sequence .
+_:c14n48 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty opencloning_linkml:name .
+_:c14n49 a owl:Restriction ;
+	owl:allValuesFrom linkml:Integer ;
+	owl:onProperty opencloning_linkml:index_in_file .
+_:c14n5 a owl:Restriction ;
+	rdfs:subClassOf opencloning_linkml:AddgeneIdSource ;
+	owl:onProperty opencloning_linkml:type ;
+	owl:someValuesFrom opencloning_linkml:AddgeneIdSource .
+_:c14n50 a owl:Restriction ;
+	owl:allValuesFrom linkml:Integer ;
+	owl:onProperty opencloning_linkml:gene_id .
+_:c14n51 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:repository_id .
+_:c14n52 a owl:Restriction ;
+	owl:allValuesFrom opencloning_linkml:SequenceCut ;
+	owl:onProperty opencloning_linkml:left_edge .
+_:c14n53 a owl:Restriction ;
+	owl:allValuesFrom opencloning_linkml:CollectionOptionInfo ;
+	owl:onProperty opencloning_linkml:info .
+_:c14n54 a owl:Restriction ;
+	owl:allValuesFrom linkml:String ;
+	owl:onProperty opencloning_linkml:restriction_enzyme .
+_:c14n55 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty opencloning_linkml:circular .
+_:c14n56 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:repository_id .
+_:c14n57 a owl:Restriction ;
+	rdfs:subClassOf opencloning_linkml:Sequence ;
+	owl:onProperty opencloning_linkml:type ;
+	owl:someValuesFrom opencloning_linkml:Sequence .
+_:c14n58 a owl:Restriction ;
+	owl:allValuesFrom linkml:String ;
+	owl:onProperty opencloning_linkml:name .
+_:c14n59 a owl:Restriction ;
+	rdfs:subClassOf opencloning_linkml:GatewaySource ;
+	owl:onProperty opencloning_linkml:type ;
+	owl:someValuesFrom opencloning_linkml:GatewaySource .
+_:c14n6 a owl:Restriction ;
+	owl:allValuesFrom linkml:String ;
+	owl:onProperty opencloning_linkml:repository_id .
+_:c14n60 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty opencloning_linkml:locus_tag .
+_:c14n61 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:add_primer_features .
+_:c14n62 a owl:Restriction ;
+	owl:allValuesFrom linkml:String ;
+	owl:onProperty opencloning_linkml:output_name .
+_:c14n63 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:file_type .
+_:c14n64 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty opencloning_linkml:database_id .
+_:c14n65 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:locus_tag .
+_:c14n66 rdf:first opencloning_linkml:AddgeneSequenceType\#depositor-full ;
+	rdf:rest _:c14n99 .
+_:c14n67 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty opencloning_linkml:description .
+_:c14n68 a owl:Restriction ;
+	owl:allValuesFrom _:c14n358 ;
+	owl:onProperty opencloning_linkml:site2 .
+_:c14n69 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:type .
+_:c14n7 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:cut_watson .
+_:c14n70 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:name .
+_:c14n71 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:left_edge .
+_:c14n72 a owl:Restriction ;
+	rdfs:subClassOf opencloning_linkml:UploadedFileSource ;
+	owl:onProperty opencloning_linkml:type ;
+	owl:someValuesFrom opencloning_linkml:UploadedFileSource .
+_:c14n73 a owl:Restriction ;
+	owl:minCardinality 1 ;
+	owl:onProperty opencloning_linkml:id .
+_:c14n74 xsd:pattern "^pSEVA\\d+.*$" .
+_:c14n75 a owl:Restriction ;
+	owl:allValuesFrom linkml:String ;
+	owl:onProperty opencloning_linkml:location .
+_:c14n76 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:greedy .
+_:c14n77 a owl:Restriction ;
+	owl:allValuesFrom linkml:String ;
+	owl:onProperty opencloning_linkml:description .
+_:c14n78 a owl:Restriction ;
+	owl:allValuesFrom linkml:Boolean ;
+	owl:onProperty opencloning_linkml:reverse_complemented .
+_:c14n79 xsd:pattern "^https:\\/\\/benchling\\.com\\/.+\\.gb$" .
+_:c14n8 a owl:Restriction ;
+	owl:allValuesFrom opencloning_linkml:SequenceCut ;
+	owl:onProperty opencloning_linkml:right_edge .
+_:c14n80 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty opencloning_linkml:circular .
+_:c14n81 a owl:Restriction ;
+	owl:minCardinality 1 ;
+	owl:onProperty opencloning_linkml:sequence .
+_:c14n82 rdf:first opencloning_linkml:TemplateSequence ;
+	rdf:rest _:c14n181 .
+_:c14n83 a owl:Restriction ;
+	owl:minCardinality 1 ;
+	owl:onProperty opencloning_linkml:recombinases .
+_:c14n84 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:description .
+_:c14n85 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:sequence_file_format .
+_:c14n86 a owl:Restriction ;
+	owl:minCardinality 0 ;
+	owl:onProperty opencloning_linkml:category_id .
+_:c14n87 a owl:Restriction ;
+	owl:minCardinality 1 ;
+	owl:onProperty opencloning_linkml:sequences .
+_:c14n88 a owl:Restriction ;
+	owl:allValuesFrom linkml:String ;
+	owl:onProperty opencloning_linkml:resistance .
+_:c14n89 a owl:Restriction ;
+	rdfs:subClassOf opencloning_linkml:CreLoxRecombinationSource ;
+	owl:onProperty opencloning_linkml:type ;
+	owl:someValuesFrom opencloning_linkml:CreLoxRecombinationSource .
+_:c14n9 a owl:Restriction ;
+	rdfs:subClassOf opencloning_linkml:TemplateSequence ;
+	owl:onProperty opencloning_linkml:type ;
+	owl:someValuesFrom opencloning_linkml:TemplateSequence .
+_:c14n90 rdf:first opencloning_linkml:SequenceCutSource ;
+	rdf:rest _:c14n256 .
+_:c14n91 a owl:Restriction ;
+	owl:minCardinality 1 ;
+	owl:onProperty opencloning_linkml:reaction_type .
+_:c14n92 a owl:Restriction ;
+	owl:allValuesFrom opencloning_linkml:AddgeneSequenceType ;
+	owl:onProperty opencloning_linkml:addgene_sequence_type .
+_:c14n93 a owl:Restriction ;
+	owl:minCardinality 1 ;
+	owl:onProperty opencloning_linkml:sequence_file_format .
+_:c14n94 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:name .
+_:c14n95 a owl:Restriction ;
+	owl:maxCardinality 1 ;
+	owl:onProperty opencloning_linkml:repository_id .
+_:c14n96 rdf:first opencloning_linkml:SequenceFileFormat\#embl ;
+	rdf:rest rdf:nil .
+_:c14n97 a owl:Restriction ;
+	owl:allValuesFrom linkml:String ;
+	owl:onProperty opencloning_linkml:file_name .
+_:c14n98 a owl:Restriction ;
+	owl:allValuesFrom linkml:Integer ;
+	owl:onProperty opencloning_linkml:overhang .
+_:c14n99 rdf:first opencloning_linkml:AddgeneSequenceType\#addgene-full ;
+	rdf:rest rdf:nil .

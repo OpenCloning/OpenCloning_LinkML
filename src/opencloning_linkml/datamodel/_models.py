@@ -7,15 +7,26 @@ from decimal import Decimal
 from enum import Enum
 from typing import Any, ClassVar, Literal, Optional, Union
 
-from pydantic import BaseModel, ConfigDict, Field, RootModel, field_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    RootModel,
+    SerializationInfo,
+    SerializerFunctionWrapHandler,
+    field_validator,
+    model_serializer,
+)
 
 
-metamodel_version = "None"
+metamodel_version = "1.12.0"
 version = "None"
 
 
 class ConfiguredBaseModel(BaseModel):
     model_config = ConfigDict(
+        serialize_by_alias=True,
+        validate_by_name=True,
         validate_assignment=True,
         validate_default=True,
         extra="forbid",
@@ -23,7 +34,6 @@ class ConfiguredBaseModel(BaseModel):
         use_enum_values=True,
         strict=False,
     )
-    pass
 
 
 class LinkMLMeta(RootModel):
@@ -150,10 +160,6 @@ class GatewayReactionType(str, Enum):
     """
 
 
-class AnnotationTool(str, Enum):
-    plannotate = "plannotate"
-
-
 class AssociatedFileType(str, Enum):
     Sequencing_file = "Sequencing file"
     """
@@ -180,9 +186,7 @@ class NamedThing(ConfiguredBaseModel):
     id: int = Field(
         default=...,
         description="""A unique identifier for a thing""",
-        json_schema_extra={
-            "linkml_meta": {"alias": "id", "domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}
-        },
+        json_schema_extra={"linkml_meta": {"domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}},
     )
 
 
@@ -202,25 +206,15 @@ class Sequence(NamedThing):
     id: int = Field(
         default=...,
         description="""A unique identifier for a thing""",
-        json_schema_extra={
-            "linkml_meta": {"alias": "id", "domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}
-        },
+        json_schema_extra={"linkml_meta": {"domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}},
     )
     type: Literal["Sequence"] = Field(
         default="Sequence",
         description="""Designates the class""",
         json_schema_extra={
             "linkml_meta": {
-                "alias": "type",
                 "designates_type": True,
-                "domain_of": [
-                    "Sequence",
-                    "SourceInput",
-                    "Source",
-                    "CollectionOptionInfo",
-                    "AnnotationReport",
-                    "AssociatedFile",
-                ],
+                "domain_of": ["Sequence", "SourceInput", "Source", "CollectionOptionInfo", "AssociatedFile"],
             }
         },
     )
@@ -237,39 +231,26 @@ class TemplateSequence(Sequence):
         default=None,
         description="""Whether the sequence is circular or linear""",
         json_schema_extra={
-            "linkml_meta": {
-                "alias": "circular",
-                "domain_of": ["TemplateSequence", "ManuallyTypedSequence", "AssemblySource"],
-            }
+            "linkml_meta": {"domain_of": ["TemplateSequence", "ManuallyTypedSequence", "AssemblySource"]}
         },
     )
     primer_design: Optional[str] = Field(
         default=None,
         description="""Can be used to indicate the intended primer design for this sequence in the template""",
-        json_schema_extra={"linkml_meta": {"alias": "primer_design", "domain_of": ["TemplateSequence"]}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["TemplateSequence"]}},
     )
     id: int = Field(
         default=...,
         description="""A unique identifier for a thing""",
-        json_schema_extra={
-            "linkml_meta": {"alias": "id", "domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}
-        },
+        json_schema_extra={"linkml_meta": {"domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}},
     )
     type: Literal["TemplateSequence"] = Field(
         default="TemplateSequence",
         description="""Designates the class""",
         json_schema_extra={
             "linkml_meta": {
-                "alias": "type",
                 "designates_type": True,
-                "domain_of": [
-                    "Sequence",
-                    "SourceInput",
-                    "Source",
-                    "CollectionOptionInfo",
-                    "AnnotationReport",
-                    "AssociatedFile",
-                ],
+                "domain_of": ["Sequence", "SourceInput", "Source", "CollectionOptionInfo", "AssociatedFile"],
             }
         },
     )
@@ -294,16 +275,13 @@ class TextFileSequence(Sequence):
     sequence_file_format: SequenceFileFormat = Field(
         default=...,
         description="""The format of a sequence file""",
-        json_schema_extra={
-            "linkml_meta": {"alias": "sequence_file_format", "domain_of": ["TextFileSequence", "UploadedFileSource"]}
-        },
+        json_schema_extra={"linkml_meta": {"domain_of": ["TextFileSequence", "UploadedFileSource"]}},
     )
     overhang_crick_3prime: Optional[int] = Field(
         default=0,
         description="""Taken from pydna's `dseq::ovhg`An integer describing the length of the crick strand overhang in the 5' of the molecule, or 3' of the crick strand""",
         json_schema_extra={
             "linkml_meta": {
-                "alias": "overhang_crick_3prime",
                 "domain_of": ["TextFileSequence", "ManuallyTypedSequence", "OligoHybridizationSource"],
                 "ifabsent": "int(0)",
             }
@@ -313,38 +291,24 @@ class TextFileSequence(Sequence):
         default=0,
         description="""The equivalent of `overhang_crick_3prime` but for the watson strand""",
         json_schema_extra={
-            "linkml_meta": {
-                "alias": "overhang_watson_3prime",
-                "domain_of": ["TextFileSequence", "ManuallyTypedSequence"],
-                "ifabsent": "int(0)",
-            }
+            "linkml_meta": {"domain_of": ["TextFileSequence", "ManuallyTypedSequence"], "ifabsent": "int(0)"}
         },
     )
     file_content: Optional[str] = Field(
-        default=None, json_schema_extra={"linkml_meta": {"alias": "file_content", "domain_of": ["TextFileSequence"]}}
+        default=None, json_schema_extra={"linkml_meta": {"domain_of": ["TextFileSequence"]}}
     )
     id: int = Field(
         default=...,
         description="""A unique identifier for a thing""",
-        json_schema_extra={
-            "linkml_meta": {"alias": "id", "domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}
-        },
+        json_schema_extra={"linkml_meta": {"domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}},
     )
     type: Literal["TextFileSequence"] = Field(
         default="TextFileSequence",
         description="""Designates the class""",
         json_schema_extra={
             "linkml_meta": {
-                "alias": "type",
                 "designates_type": True,
-                "domain_of": [
-                    "Sequence",
-                    "SourceInput",
-                    "Source",
-                    "CollectionOptionInfo",
-                    "AnnotationReport",
-                    "AssociatedFile",
-                ],
+                "domain_of": ["Sequence", "SourceInput", "Source", "CollectionOptionInfo", "AssociatedFile"],
             }
         },
     )
@@ -370,7 +334,6 @@ class ManuallyTypedSequence(Sequence):
         description="""Taken from pydna's `dseq::ovhg`An integer describing the length of the crick strand overhang in the 5' of the molecule, or 3' of the crick strand""",
         json_schema_extra={
             "linkml_meta": {
-                "alias": "overhang_crick_3prime",
                 "domain_of": ["TextFileSequence", "ManuallyTypedSequence", "OligoHybridizationSource"],
                 "ifabsent": "int(0)",
             }
@@ -380,29 +343,19 @@ class ManuallyTypedSequence(Sequence):
         default=0,
         description="""The equivalent of `overhang_crick_3prime` but for the watson strand""",
         json_schema_extra={
-            "linkml_meta": {
-                "alias": "overhang_watson_3prime",
-                "domain_of": ["TextFileSequence", "ManuallyTypedSequence"],
-                "ifabsent": "int(0)",
-            }
+            "linkml_meta": {"domain_of": ["TextFileSequence", "ManuallyTypedSequence"], "ifabsent": "int(0)"}
         },
     )
     sequence: str = Field(
         default=...,
         description="""The sequence of the manually typed sequence""",
-        json_schema_extra={
-            "linkml_meta": {
-                "alias": "sequence",
-                "domain_of": ["ManuallyTypedSequence", "Primer", "SourceInput", "PlannotateAnnotationReport"],
-            }
-        },
+        json_schema_extra={"linkml_meta": {"domain_of": ["ManuallyTypedSequence", "Primer", "SourceInput"]}},
     )
     circular: Optional[bool] = Field(
         default=False,
         description="""Whether the sequence is circular or linear""",
         json_schema_extra={
             "linkml_meta": {
-                "alias": "circular",
                 "domain_of": ["TemplateSequence", "ManuallyTypedSequence", "AssemblySource"],
                 "ifabsent": "boolean(false)",
             }
@@ -411,25 +364,15 @@ class ManuallyTypedSequence(Sequence):
     id: int = Field(
         default=...,
         description="""A unique identifier for a thing""",
-        json_schema_extra={
-            "linkml_meta": {"alias": "id", "domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}
-        },
+        json_schema_extra={"linkml_meta": {"domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}},
     )
     type: Literal["ManuallyTypedSequence"] = Field(
         default="ManuallyTypedSequence",
         description="""Designates the class""",
         json_schema_extra={
             "linkml_meta": {
-                "alias": "type",
                 "designates_type": True,
-                "domain_of": [
-                    "Sequence",
-                    "SourceInput",
-                    "Source",
-                    "CollectionOptionInfo",
-                    "AnnotationReport",
-                    "AssociatedFile",
-                ],
+                "domain_of": ["Sequence", "SourceInput", "Source", "CollectionOptionInfo", "AssociatedFile"],
             }
         },
     )
@@ -439,10 +382,10 @@ class ManuallyTypedSequence(Sequence):
         pattern = re.compile(r"^[acgtACGT]+$")
         if isinstance(v, list):
             for element in v:
-                if isinstance(element, str) and not pattern.match(element):
+                if isinstance(element, str) and not pattern.search(element):
                     err_msg = f"Invalid sequence format: {element}"
                     raise ValueError(err_msg)
-        elif isinstance(v, str) and not pattern.match(v):
+        elif isinstance(v, str) and not pattern.search(v):
             err_msg = f"Invalid sequence format: {v}"
             raise ValueError(err_msg)
         return v
@@ -460,7 +403,6 @@ class Primer(Sequence):
         description="""A human-readable name for a thing""",
         json_schema_extra={
             "linkml_meta": {
-                "alias": "name",
                 "domain_of": ["Primer", "CollectionOption", "CollectionOptionInfo", "Recombinase"],
                 "slot_uri": "schema:name",
             }
@@ -470,44 +412,25 @@ class Primer(Sequence):
         default=None,
         description="""The id of an entity in a database""",
         json_schema_extra={
-            "linkml_meta": {
-                "alias": "database_id",
-                "domain_of": ["Primer", "Source", "DatabaseSource"],
-                "slot_uri": "schema:identifier",
-            }
+            "linkml_meta": {"domain_of": ["Primer", "Source", "DatabaseSource"], "slot_uri": "schema:identifier"}
         },
     )
     sequence: Optional[str] = Field(
         default=None,
-        json_schema_extra={
-            "linkml_meta": {
-                "alias": "sequence",
-                "domain_of": ["ManuallyTypedSequence", "Primer", "SourceInput", "PlannotateAnnotationReport"],
-            }
-        },
+        json_schema_extra={"linkml_meta": {"domain_of": ["ManuallyTypedSequence", "Primer", "SourceInput"]}},
     )
     id: int = Field(
         default=...,
         description="""A unique identifier for a thing""",
-        json_schema_extra={
-            "linkml_meta": {"alias": "id", "domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}
-        },
+        json_schema_extra={"linkml_meta": {"domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}},
     )
     type: Literal["Primer"] = Field(
         default="Primer",
         description="""Designates the class""",
         json_schema_extra={
             "linkml_meta": {
-                "alias": "type",
                 "designates_type": True,
-                "domain_of": [
-                    "Sequence",
-                    "SourceInput",
-                    "Source",
-                    "CollectionOptionInfo",
-                    "AnnotationReport",
-                    "AssociatedFile",
-                ],
+                "domain_of": ["Sequence", "SourceInput", "Source", "CollectionOptionInfo", "AssociatedFile"],
             }
         },
     )
@@ -517,10 +440,10 @@ class Primer(Sequence):
         pattern = re.compile(r"^[acgtACGT]+$")
         if isinstance(v, list):
             for element in v:
-                if isinstance(element, str) and not pattern.match(element):
+                if isinstance(element, str) and not pattern.search(element):
                     err_msg = f"Invalid sequence format: {element}"
                     raise ValueError(err_msg)
-        elif isinstance(v, str) and not pattern.match(v):
+        elif isinstance(v, str) and not pattern.search(v):
             err_msg = f"Invalid sequence format: {v}"
             raise ValueError(err_msg)
         return v
@@ -544,28 +467,15 @@ class SourceInput(ConfiguredBaseModel):
         description="""Designates the class""",
         json_schema_extra={
             "linkml_meta": {
-                "alias": "type",
                 "designates_type": True,
-                "domain_of": [
-                    "Sequence",
-                    "SourceInput",
-                    "Source",
-                    "CollectionOptionInfo",
-                    "AnnotationReport",
-                    "AssociatedFile",
-                ],
+                "domain_of": ["Sequence", "SourceInput", "Source", "CollectionOptionInfo", "AssociatedFile"],
             }
         },
     )
     sequence: int = Field(
         default=...,
         description="""The input sequence""",
-        json_schema_extra={
-            "linkml_meta": {
-                "alias": "sequence",
-                "domain_of": ["ManuallyTypedSequence", "Primer", "SourceInput", "PlannotateAnnotationReport"],
-            }
-        },
+        json_schema_extra={"linkml_meta": {"domain_of": ["ManuallyTypedSequence", "Primer", "SourceInput"]}},
     )
 
 
@@ -579,12 +489,12 @@ class SequenceCut(ConfiguredBaseModel):
     cut_watson: int = Field(
         default=...,
         description="""The position of the cut in the watson strand. The cut is made before the base at this position (zero-based), so that cut position 1 cuts after the first base.""",
-        json_schema_extra={"linkml_meta": {"alias": "cut_watson", "domain_of": ["SequenceCut"]}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["SequenceCut"]}},
     )
     overhang: int = Field(
         default=...,
         description="""The length of the overhang that is left after the cut. It can be negative, same meaning as in pydna's `dseq::ovhg` and biopython's `Bio.Restriction.RestrictionType.ovhg`.""",
-        json_schema_extra={"linkml_meta": {"alias": "overhang", "domain_of": ["SequenceCut"]}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["SequenceCut"]}},
     )
 
 
@@ -603,22 +513,18 @@ class RestrictionSequenceCut(SequenceCut):
     restriction_enzyme: str = Field(
         default=...,
         json_schema_extra={
-            "linkml_meta": {
-                "alias": "restriction_enzyme",
-                "domain_of": ["RestrictionSequenceCut"],
-                "exact_mappings": ["OBI:0000732"],
-            }
+            "linkml_meta": {"domain_of": ["RestrictionSequenceCut"], "exact_mappings": ["OBI:0000732"]}
         },
     )
     cut_watson: int = Field(
         default=...,
         description="""The position of the cut in the watson strand. The cut is made before the base at this position (zero-based), so that cut position 1 cuts after the first base.""",
-        json_schema_extra={"linkml_meta": {"alias": "cut_watson", "domain_of": ["SequenceCut"]}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["SequenceCut"]}},
     )
     overhang: int = Field(
         default=...,
         description="""The length of the overhang that is left after the cut. It can be negative, same meaning as in pydna's `dseq::ovhg` and biopython's `Bio.Restriction.RestrictionType.ovhg`.""",
-        json_schema_extra={"linkml_meta": {"alias": "overhang", "domain_of": ["SequenceCut"]}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["SequenceCut"]}},
     )
 
 
@@ -640,46 +546,32 @@ class Source(NamedThing):
         description="""Designates the class""",
         json_schema_extra={
             "linkml_meta": {
-                "alias": "type",
                 "designates_type": True,
-                "domain_of": [
-                    "Sequence",
-                    "SourceInput",
-                    "Source",
-                    "CollectionOptionInfo",
-                    "AnnotationReport",
-                    "AssociatedFile",
-                ],
+                "domain_of": ["Sequence", "SourceInput", "Source", "CollectionOptionInfo", "AssociatedFile"],
             }
         },
     )
     output_name: Optional[str] = Field(
         default=None,
         description="""Used to specify the name of the output sequence""",
-        json_schema_extra={"linkml_meta": {"alias": "output_name", "domain_of": ["Source"]}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["Source"]}},
     )
     database_id: Optional[int] = Field(
         default=None,
         description="""The id of an entity in a database""",
         json_schema_extra={
-            "linkml_meta": {
-                "alias": "database_id",
-                "domain_of": ["Primer", "Source", "DatabaseSource"],
-                "slot_uri": "schema:identifier",
-            }
+            "linkml_meta": {"domain_of": ["Primer", "Source", "DatabaseSource"], "slot_uri": "schema:identifier"}
         },
     )
     input: Optional[list[Union[SourceInput, AssemblyFragment]]] = Field(
         default_factory=list,
         description="""The inputs to this source. If the source represents external import of a sequence, it's empty.""",
-        json_schema_extra={"linkml_meta": {"alias": "input", "domain_of": ["Source"], "slot_uri": "schema:object"}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["Source"], "slot_uri": "schema:object"}},
     )
     id: int = Field(
         default=...,
         description="""A unique identifier for a thing""",
-        json_schema_extra={
-            "linkml_meta": {"alias": "id", "domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}
-        },
+        json_schema_extra={"linkml_meta": {"domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}},
     )
 
 
@@ -699,11 +591,7 @@ class DatabaseSource(Source):
         default=...,
         description="""The id of an entity in a database""",
         json_schema_extra={
-            "linkml_meta": {
-                "alias": "database_id",
-                "domain_of": ["Primer", "Source", "DatabaseSource"],
-                "slot_uri": "schema:identifier",
-            }
+            "linkml_meta": {"domain_of": ["Primer", "Source", "DatabaseSource"], "slot_uri": "schema:identifier"}
         },
     )
     type: Literal["DatabaseSource"] = Field(
@@ -711,35 +599,25 @@ class DatabaseSource(Source):
         description="""Designates the class""",
         json_schema_extra={
             "linkml_meta": {
-                "alias": "type",
                 "designates_type": True,
-                "domain_of": [
-                    "Sequence",
-                    "SourceInput",
-                    "Source",
-                    "CollectionOptionInfo",
-                    "AnnotationReport",
-                    "AssociatedFile",
-                ],
+                "domain_of": ["Sequence", "SourceInput", "Source", "CollectionOptionInfo", "AssociatedFile"],
             }
         },
     )
     output_name: Optional[str] = Field(
         default=None,
         description="""Used to specify the name of the output sequence""",
-        json_schema_extra={"linkml_meta": {"alias": "output_name", "domain_of": ["Source"]}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["Source"]}},
     )
     input: Optional[list[Union[SourceInput, AssemblyFragment]]] = Field(
         default_factory=list,
         description="""The inputs to this source. If the source represents external import of a sequence, it's empty.""",
-        json_schema_extra={"linkml_meta": {"alias": "input", "domain_of": ["Source"], "slot_uri": "schema:object"}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["Source"], "slot_uri": "schema:object"}},
     )
     id: int = Field(
         default=...,
         description="""A unique identifier for a thing""",
-        json_schema_extra={
-            "linkml_meta": {"alias": "id", "domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}
-        },
+        json_schema_extra={"linkml_meta": {"domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}},
     )
 
 
@@ -753,78 +631,61 @@ class CollectionSource(Source):
     category_id: Optional[str] = Field(
         default=None,
         description="""The identifier of the category of the part in the template""",
-        json_schema_extra={"linkml_meta": {"alias": "category_id", "domain_of": ["CollectionSource"]}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["CollectionSource"]}},
     )
     title: str = Field(
         default=...,
         description="""The title of the category""",
-        json_schema_extra={"linkml_meta": {"alias": "title", "domain_of": ["CollectionSource"]}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["CollectionSource"]}},
     )
     description: Optional[str] = Field(
         default=None,
         description="""A description of the category""",
         json_schema_extra={
-            "linkml_meta": {
-                "alias": "description",
-                "domain_of": ["CollectionSource", "CollectionOptionInfo", "CloningStrategy"],
-            }
+            "linkml_meta": {"domain_of": ["CollectionSource", "CollectionOptionInfo", "CloningStrategy"]}
         },
     )
     image: Optional[list[str]] = Field(
         default=None,
         description="""URL and size of the image representing this category. For images with size specification, this is a list with two elements: [url, size].""",
-        json_schema_extra={"linkml_meta": {"alias": "image", "domain_of": ["CollectionSource"]}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["CollectionSource"]}},
     )
     options: Optional[list[CollectionOption]] = Field(
         default=None,
         description="""The options available in this category.""",
-        json_schema_extra={"linkml_meta": {"alias": "options", "domain_of": ["CollectionSource"]}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["CollectionSource"]}},
     )
     type: Literal["CollectionSource"] = Field(
         default="CollectionSource",
         description="""Designates the class""",
         json_schema_extra={
             "linkml_meta": {
-                "alias": "type",
                 "designates_type": True,
-                "domain_of": [
-                    "Sequence",
-                    "SourceInput",
-                    "Source",
-                    "CollectionOptionInfo",
-                    "AnnotationReport",
-                    "AssociatedFile",
-                ],
+                "domain_of": ["Sequence", "SourceInput", "Source", "CollectionOptionInfo", "AssociatedFile"],
             }
         },
     )
     output_name: Optional[str] = Field(
         default=None,
         description="""Used to specify the name of the output sequence""",
-        json_schema_extra={"linkml_meta": {"alias": "output_name", "domain_of": ["Source"]}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["Source"]}},
     )
     database_id: Optional[int] = Field(
         default=None,
         description="""The id of an entity in a database""",
         json_schema_extra={
-            "linkml_meta": {
-                "alias": "database_id",
-                "domain_of": ["Primer", "Source", "DatabaseSource"],
-                "slot_uri": "schema:identifier",
-            }
+            "linkml_meta": {"domain_of": ["Primer", "Source", "DatabaseSource"], "slot_uri": "schema:identifier"}
         },
     )
     input: Optional[list[Union[SourceInput, AssemblyFragment]]] = Field(
         default_factory=list,
         description="""The inputs to this source. If the source represents external import of a sequence, it's empty.""",
-        json_schema_extra={"linkml_meta": {"alias": "input", "domain_of": ["Source"], "slot_uri": "schema:object"}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["Source"], "slot_uri": "schema:object"}},
     )
     id: int = Field(
         default=...,
         description="""A unique identifier for a thing""",
-        json_schema_extra={
-            "linkml_meta": {"alias": "id", "domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}
-        },
+        json_schema_extra={"linkml_meta": {"domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}},
     )
 
 
@@ -845,14 +706,12 @@ class CollectionOption(ConfiguredBaseModel):
         description="""A human-readable name for a thing""",
         json_schema_extra={
             "linkml_meta": {
-                "alias": "name",
                 "domain_of": ["Primer", "CollectionOption", "CollectionOptionInfo", "Recombinase"],
                 "slot_uri": "schema:name",
             }
         },
     )
     source: Union[
-        Source,
         DatabaseSource,
         CollectionSource,
         ManuallyTypedSource,
@@ -862,7 +721,6 @@ class CollectionOption(ConfiguredBaseModel):
         AssemblySource,
         OligoHybridizationSource,
         PolymeraseExtensionSource,
-        AnnotationSource,
         ReverseComplementSource,
         PCRSource,
         LigationSource,
@@ -890,12 +748,12 @@ class CollectionOption(ConfiguredBaseModel):
     ] = Field(
         default=...,
         description="""The source of the sequence for this option""",
-        json_schema_extra={"linkml_meta": {"alias": "source", "domain_of": ["CollectionOption"]}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["CollectionOption"]}},
     )
     info: Optional[CollectionOptionInfo] = Field(
         default=None,
         description="""Additional information about this option""",
-        json_schema_extra={"linkml_meta": {"alias": "info", "domain_of": ["CollectionOption"]}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["CollectionOption"]}},
     )
 
 
@@ -916,7 +774,6 @@ class CollectionOptionInfo(ConfiguredBaseModel):
         description="""A human-readable name for a thing""",
         json_schema_extra={
             "linkml_meta": {
-                "alias": "name",
                 "domain_of": ["Primer", "CollectionOption", "CollectionOptionInfo", "Recombinase"],
                 "slot_uri": "schema:name",
             }
@@ -926,10 +783,7 @@ class CollectionOptionInfo(ConfiguredBaseModel):
         default=None,
         description="""A description of the option""",
         json_schema_extra={
-            "linkml_meta": {
-                "alias": "description",
-                "domain_of": ["CollectionSource", "CollectionOptionInfo", "CloningStrategy"],
-            }
+            "linkml_meta": {"domain_of": ["CollectionSource", "CollectionOptionInfo", "CloningStrategy"]}
         },
     )
     type: Optional[CollectionOptionType] = Field(
@@ -937,27 +791,19 @@ class CollectionOptionInfo(ConfiguredBaseModel):
         description="""The type of the option, this is redundant with the type of the source, and could be removed.""",
         json_schema_extra={
             "linkml_meta": {
-                "alias": "type",
-                "domain_of": [
-                    "Sequence",
-                    "SourceInput",
-                    "Source",
-                    "CollectionOptionInfo",
-                    "AnnotationReport",
-                    "AssociatedFile",
-                ],
+                "domain_of": ["Sequence", "SourceInput", "Source", "CollectionOptionInfo", "AssociatedFile"]
             }
         },
     )
     resistance: Optional[str] = Field(
         default=None,
         description="""The antibiotic resistance of the plasmid""",
-        json_schema_extra={"linkml_meta": {"alias": "resistance", "domain_of": ["CollectionOptionInfo"]}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["CollectionOptionInfo"]}},
     )
     well: Optional[str] = Field(
         default=None,
         description="""The well position in the kit plate""",
-        json_schema_extra={"linkml_meta": {"alias": "well", "domain_of": ["CollectionOptionInfo"]}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["CollectionOptionInfo"]}},
     )
 
 
@@ -973,46 +819,32 @@ class ManuallyTypedSource(Source):
         description="""Designates the class""",
         json_schema_extra={
             "linkml_meta": {
-                "alias": "type",
                 "designates_type": True,
-                "domain_of": [
-                    "Sequence",
-                    "SourceInput",
-                    "Source",
-                    "CollectionOptionInfo",
-                    "AnnotationReport",
-                    "AssociatedFile",
-                ],
+                "domain_of": ["Sequence", "SourceInput", "Source", "CollectionOptionInfo", "AssociatedFile"],
             }
         },
     )
     output_name: Optional[str] = Field(
         default=None,
         description="""Used to specify the name of the output sequence""",
-        json_schema_extra={"linkml_meta": {"alias": "output_name", "domain_of": ["Source"]}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["Source"]}},
     )
     database_id: Optional[int] = Field(
         default=None,
         description="""The id of an entity in a database""",
         json_schema_extra={
-            "linkml_meta": {
-                "alias": "database_id",
-                "domain_of": ["Primer", "Source", "DatabaseSource"],
-                "slot_uri": "schema:identifier",
-            }
+            "linkml_meta": {"domain_of": ["Primer", "Source", "DatabaseSource"], "slot_uri": "schema:identifier"}
         },
     )
     input: Optional[list[Union[SourceInput, AssemblyFragment]]] = Field(
         default_factory=list,
         description="""The inputs to this source. If the source represents external import of a sequence, it's empty.""",
-        json_schema_extra={"linkml_meta": {"alias": "input", "domain_of": ["Source"], "slot_uri": "schema:object"}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["Source"], "slot_uri": "schema:object"}},
     )
     id: int = Field(
         default=...,
         description="""A unique identifier for a thing""",
-        json_schema_extra={
-            "linkml_meta": {"alias": "id", "domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}
-        },
+        json_schema_extra={"linkml_meta": {"domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}},
     )
 
 
@@ -1031,79 +863,59 @@ class UploadedFileSource(Source):
     sequence_file_format: SequenceFileFormat = Field(
         default=...,
         description="""The format of a sequence file""",
-        json_schema_extra={
-            "linkml_meta": {"alias": "sequence_file_format", "domain_of": ["TextFileSequence", "UploadedFileSource"]}
-        },
+        json_schema_extra={"linkml_meta": {"domain_of": ["TextFileSequence", "UploadedFileSource"]}},
     )
     file_name: Optional[str] = Field(
         default=None,
         description="""The name of the file""",
-        json_schema_extra={
-            "linkml_meta": {"alias": "file_name", "domain_of": ["UploadedFileSource", "AssociatedFile"]}
-        },
+        json_schema_extra={"linkml_meta": {"domain_of": ["UploadedFileSource", "AssociatedFile"]}},
     )
     index_in_file: Optional[int] = Field(
         default=None,
         description="""The index of the sequence in the file""",
-        json_schema_extra={"linkml_meta": {"alias": "index_in_file", "domain_of": ["UploadedFileSource"]}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["UploadedFileSource"]}},
     )
     circularize: Optional[bool] = Field(
         default=None,
         description="""Whether the sequence should be circularized (FASTA only)""",
-        json_schema_extra={"linkml_meta": {"alias": "circularize", "domain_of": ["UploadedFileSource"]}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["UploadedFileSource"]}},
     )
     coordinates: Optional[str] = Field(
         default=None,
         description="""If provided, coordinates within the sequence of the file to extract a subsequence""",
-        json_schema_extra={
-            "linkml_meta": {"alias": "coordinates", "domain_of": ["UploadedFileSource", "NCBISequenceSource"]}
-        },
+        json_schema_extra={"linkml_meta": {"domain_of": ["UploadedFileSource", "NCBISequenceSource"]}},
     )
     type: Literal["UploadedFileSource"] = Field(
         default="UploadedFileSource",
         description="""Designates the class""",
         json_schema_extra={
             "linkml_meta": {
-                "alias": "type",
                 "designates_type": True,
-                "domain_of": [
-                    "Sequence",
-                    "SourceInput",
-                    "Source",
-                    "CollectionOptionInfo",
-                    "AnnotationReport",
-                    "AssociatedFile",
-                ],
+                "domain_of": ["Sequence", "SourceInput", "Source", "CollectionOptionInfo", "AssociatedFile"],
             }
         },
     )
     output_name: Optional[str] = Field(
         default=None,
         description="""Used to specify the name of the output sequence""",
-        json_schema_extra={"linkml_meta": {"alias": "output_name", "domain_of": ["Source"]}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["Source"]}},
     )
     database_id: Optional[int] = Field(
         default=None,
         description="""The id of an entity in a database""",
         json_schema_extra={
-            "linkml_meta": {
-                "alias": "database_id",
-                "domain_of": ["Primer", "Source", "DatabaseSource"],
-                "slot_uri": "schema:identifier",
-            }
+            "linkml_meta": {"domain_of": ["Primer", "Source", "DatabaseSource"], "slot_uri": "schema:identifier"}
         },
     )
     input: Optional[list[Union[SourceInput, AssemblyFragment]]] = Field(
         default_factory=list,
         description="""The inputs to this source. If the source represents external import of a sequence, it's empty.""",
-        json_schema_extra={"linkml_meta": {"alias": "input", "domain_of": ["Source"], "slot_uri": "schema:object"}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["Source"], "slot_uri": "schema:object"}},
     )
     id: int = Field(
         default=...,
         description="""A unique identifier for a thing""",
-        json_schema_extra={
-            "linkml_meta": {"alias": "id", "domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}
-        },
+        json_schema_extra={"linkml_meta": {"domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}},
     )
 
 
@@ -1117,53 +929,39 @@ class RepositoryIdSource(Source):
     repository_id: str = Field(
         default=...,
         description="""The id of the sequence in the repository""",
-        json_schema_extra={"linkml_meta": {"alias": "repository_id", "domain_of": ["RepositoryIdSource"]}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["RepositoryIdSource"]}},
     )
     type: Literal["RepositoryIdSource"] = Field(
         default="RepositoryIdSource",
         description="""Designates the class""",
         json_schema_extra={
             "linkml_meta": {
-                "alias": "type",
                 "designates_type": True,
-                "domain_of": [
-                    "Sequence",
-                    "SourceInput",
-                    "Source",
-                    "CollectionOptionInfo",
-                    "AnnotationReport",
-                    "AssociatedFile",
-                ],
+                "domain_of": ["Sequence", "SourceInput", "Source", "CollectionOptionInfo", "AssociatedFile"],
             }
         },
     )
     output_name: Optional[str] = Field(
         default=None,
         description="""Used to specify the name of the output sequence""",
-        json_schema_extra={"linkml_meta": {"alias": "output_name", "domain_of": ["Source"]}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["Source"]}},
     )
     database_id: Optional[int] = Field(
         default=None,
         description="""The id of an entity in a database""",
         json_schema_extra={
-            "linkml_meta": {
-                "alias": "database_id",
-                "domain_of": ["Primer", "Source", "DatabaseSource"],
-                "slot_uri": "schema:identifier",
-            }
+            "linkml_meta": {"domain_of": ["Primer", "Source", "DatabaseSource"], "slot_uri": "schema:identifier"}
         },
     )
     input: Optional[list[Union[SourceInput, AssemblyFragment]]] = Field(
         default_factory=list,
         description="""The inputs to this source. If the source represents external import of a sequence, it's empty.""",
-        json_schema_extra={"linkml_meta": {"alias": "input", "domain_of": ["Source"], "slot_uri": "schema:object"}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["Source"], "slot_uri": "schema:object"}},
     )
     id: int = Field(
         default=...,
         description="""A unique identifier for a thing""",
-        json_schema_extra={
-            "linkml_meta": {"alias": "id", "domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}
-        },
+        json_schema_extra={"linkml_meta": {"domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}},
     )
 
 
@@ -1179,71 +977,55 @@ class AddgeneIdSource(RepositoryIdSource):
         description="""The URL of a sequence file""",
         json_schema_extra={
             "linkml_meta": {
-                "alias": "sequence_file_url",
                 "domain_of": [
                     "AddgeneIdSource",
                     "WekWikGeneIdSource",
                     "SEVASource",
                     "IGEMSource",
                     "OpenDNACollectionsSource",
-                ],
+                ]
             }
         },
     )
     addgene_sequence_type: Optional[AddgeneSequenceType] = Field(
-        default=None,
-        json_schema_extra={"linkml_meta": {"alias": "addgene_sequence_type", "domain_of": ["AddgeneIdSource"]}},
+        default=None, json_schema_extra={"linkml_meta": {"domain_of": ["AddgeneIdSource"]}}
     )
     repository_id: str = Field(
         default=...,
         description="""The id of the sequence in the repository""",
-        json_schema_extra={"linkml_meta": {"alias": "repository_id", "domain_of": ["RepositoryIdSource"]}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["RepositoryIdSource"]}},
     )
     type: Literal["AddgeneIdSource"] = Field(
         default="AddgeneIdSource",
         description="""Designates the class""",
         json_schema_extra={
             "linkml_meta": {
-                "alias": "type",
                 "designates_type": True,
-                "domain_of": [
-                    "Sequence",
-                    "SourceInput",
-                    "Source",
-                    "CollectionOptionInfo",
-                    "AnnotationReport",
-                    "AssociatedFile",
-                ],
+                "domain_of": ["Sequence", "SourceInput", "Source", "CollectionOptionInfo", "AssociatedFile"],
             }
         },
     )
     output_name: Optional[str] = Field(
         default=None,
         description="""Used to specify the name of the output sequence""",
-        json_schema_extra={"linkml_meta": {"alias": "output_name", "domain_of": ["Source"]}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["Source"]}},
     )
     database_id: Optional[int] = Field(
         default=None,
         description="""The id of an entity in a database""",
         json_schema_extra={
-            "linkml_meta": {
-                "alias": "database_id",
-                "domain_of": ["Primer", "Source", "DatabaseSource"],
-                "slot_uri": "schema:identifier",
-            }
+            "linkml_meta": {"domain_of": ["Primer", "Source", "DatabaseSource"], "slot_uri": "schema:identifier"}
         },
     )
     input: Optional[list[Union[SourceInput, AssemblyFragment]]] = Field(
         default_factory=list,
         description="""The inputs to this source. If the source represents external import of a sequence, it's empty.""",
-        json_schema_extra={"linkml_meta": {"alias": "input", "domain_of": ["Source"], "slot_uri": "schema:object"}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["Source"], "slot_uri": "schema:object"}},
     )
     id: int = Field(
         default=...,
         description="""A unique identifier for a thing""",
-        json_schema_extra={
-            "linkml_meta": {"alias": "id", "domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}
-        },
+        json_schema_extra={"linkml_meta": {"domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}},
     )
 
     @field_validator("sequence_file_url")
@@ -1253,10 +1035,10 @@ class AddgeneIdSource(RepositoryIdSource):
         )
         if isinstance(v, list):
             for element in v:
-                if isinstance(element, str) and not pattern.match(element):
+                if isinstance(element, str) and not pattern.search(element):
                     err_msg = f"Invalid sequence_file_url format: {element}"
                     raise ValueError(err_msg)
-        elif isinstance(v, str) and not pattern.match(v):
+        elif isinstance(v, str) and not pattern.search(v):
             err_msg = f"Invalid sequence_file_url format: {v}"
             raise ValueError(err_msg)
         return v
@@ -1272,7 +1054,7 @@ class WekWikGeneIdSource(RepositoryIdSource):
             "from_schema": "https://opencloning.github.io/OpenCloning_LinkML",
             "slot_usage": {
                 "repository_id": {
-                    "description": "The id of the gene in the " "WeKwikGene database",
+                    "description": "The id of the gene in the WeKwikGene database",
                     "name": "repository_id",
                     "pattern": "^\\d+$",
                 }
@@ -1285,67 +1067,52 @@ class WekWikGeneIdSource(RepositoryIdSource):
         description="""The URL of a sequence file""",
         json_schema_extra={
             "linkml_meta": {
-                "alias": "sequence_file_url",
                 "domain_of": [
                     "AddgeneIdSource",
                     "WekWikGeneIdSource",
                     "SEVASource",
                     "IGEMSource",
                     "OpenDNACollectionsSource",
-                ],
+                ]
             }
         },
     )
     repository_id: str = Field(
         default=...,
         description="""The id of the gene in the WeKwikGene database""",
-        json_schema_extra={"linkml_meta": {"alias": "repository_id", "domain_of": ["RepositoryIdSource"]}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["RepositoryIdSource"]}},
     )
     type: Literal["WekWikGeneIdSource"] = Field(
         default="WekWikGeneIdSource",
         description="""Designates the class""",
         json_schema_extra={
             "linkml_meta": {
-                "alias": "type",
                 "designates_type": True,
-                "domain_of": [
-                    "Sequence",
-                    "SourceInput",
-                    "Source",
-                    "CollectionOptionInfo",
-                    "AnnotationReport",
-                    "AssociatedFile",
-                ],
+                "domain_of": ["Sequence", "SourceInput", "Source", "CollectionOptionInfo", "AssociatedFile"],
             }
         },
     )
     output_name: Optional[str] = Field(
         default=None,
         description="""Used to specify the name of the output sequence""",
-        json_schema_extra={"linkml_meta": {"alias": "output_name", "domain_of": ["Source"]}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["Source"]}},
     )
     database_id: Optional[int] = Field(
         default=None,
         description="""The id of an entity in a database""",
         json_schema_extra={
-            "linkml_meta": {
-                "alias": "database_id",
-                "domain_of": ["Primer", "Source", "DatabaseSource"],
-                "slot_uri": "schema:identifier",
-            }
+            "linkml_meta": {"domain_of": ["Primer", "Source", "DatabaseSource"], "slot_uri": "schema:identifier"}
         },
     )
     input: Optional[list[Union[SourceInput, AssemblyFragment]]] = Field(
         default_factory=list,
         description="""The inputs to this source. If the source represents external import of a sequence, it's empty.""",
-        json_schema_extra={"linkml_meta": {"alias": "input", "domain_of": ["Source"], "slot_uri": "schema:object"}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["Source"], "slot_uri": "schema:object"}},
     )
     id: int = Field(
         default=...,
         description="""A unique identifier for a thing""",
-        json_schema_extra={
-            "linkml_meta": {"alias": "id", "domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}
-        },
+        json_schema_extra={"linkml_meta": {"domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}},
     )
 
     @field_validator("sequence_file_url")
@@ -1355,10 +1122,10 @@ class WekWikGeneIdSource(RepositoryIdSource):
         )
         if isinstance(v, list):
             for element in v:
-                if isinstance(element, str) and not pattern.match(element):
+                if isinstance(element, str) and not pattern.search(element):
                     err_msg = f"Invalid sequence_file_url format: {element}"
                     raise ValueError(err_msg)
-        elif isinstance(v, str) and not pattern.match(v):
+        elif isinstance(v, str) and not pattern.search(v):
             err_msg = f"Invalid sequence_file_url format: {v}"
             raise ValueError(err_msg)
         return v
@@ -1368,10 +1135,10 @@ class WekWikGeneIdSource(RepositoryIdSource):
         pattern = re.compile(r"^\d+$")
         if isinstance(v, list):
             for element in v:
-                if isinstance(element, str) and not pattern.match(element):
+                if isinstance(element, str) and not pattern.search(element):
                     err_msg = f"Invalid repository_id format: {element}"
                     raise ValueError(err_msg)
-        elif isinstance(v, str) and not pattern.match(v):
+        elif isinstance(v, str) and not pattern.search(v):
             err_msg = f"Invalid repository_id format: {v}"
             raise ValueError(err_msg)
         return v
@@ -1408,67 +1175,52 @@ class SEVASource(RepositoryIdSource):
         description="""The URL of the sequence file, which can refer to a a gb file hosted on the SEVA website or an entry in the NCBI.""",
         json_schema_extra={
             "linkml_meta": {
-                "alias": "sequence_file_url",
                 "domain_of": [
                     "AddgeneIdSource",
                     "WekWikGeneIdSource",
                     "SEVASource",
                     "IGEMSource",
                     "OpenDNACollectionsSource",
-                ],
+                ]
             }
         },
     )
     repository_id: str = Field(
         default=...,
         description="""The SEVA plasmid name""",
-        json_schema_extra={"linkml_meta": {"alias": "repository_id", "domain_of": ["RepositoryIdSource"]}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["RepositoryIdSource"]}},
     )
     type: Literal["SEVASource"] = Field(
         default="SEVASource",
         description="""Designates the class""",
         json_schema_extra={
             "linkml_meta": {
-                "alias": "type",
                 "designates_type": True,
-                "domain_of": [
-                    "Sequence",
-                    "SourceInput",
-                    "Source",
-                    "CollectionOptionInfo",
-                    "AnnotationReport",
-                    "AssociatedFile",
-                ],
+                "domain_of": ["Sequence", "SourceInput", "Source", "CollectionOptionInfo", "AssociatedFile"],
             }
         },
     )
     output_name: Optional[str] = Field(
         default=None,
         description="""Used to specify the name of the output sequence""",
-        json_schema_extra={"linkml_meta": {"alias": "output_name", "domain_of": ["Source"]}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["Source"]}},
     )
     database_id: Optional[int] = Field(
         default=None,
         description="""The id of an entity in a database""",
         json_schema_extra={
-            "linkml_meta": {
-                "alias": "database_id",
-                "domain_of": ["Primer", "Source", "DatabaseSource"],
-                "slot_uri": "schema:identifier",
-            }
+            "linkml_meta": {"domain_of": ["Primer", "Source", "DatabaseSource"], "slot_uri": "schema:identifier"}
         },
     )
     input: Optional[list[Union[SourceInput, AssemblyFragment]]] = Field(
         default_factory=list,
         description="""The inputs to this source. If the source represents external import of a sequence, it's empty.""",
-        json_schema_extra={"linkml_meta": {"alias": "input", "domain_of": ["Source"], "slot_uri": "schema:object"}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["Source"], "slot_uri": "schema:object"}},
     )
     id: int = Field(
         default=...,
         description="""A unique identifier for a thing""",
-        json_schema_extra={
-            "linkml_meta": {"alias": "id", "domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}
-        },
+        json_schema_extra={"linkml_meta": {"domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}},
     )
 
     @field_validator("sequence_file_url")
@@ -1478,10 +1230,10 @@ class SEVASource(RepositoryIdSource):
         )
         if isinstance(v, list):
             for element in v:
-                if isinstance(element, str) and not pattern.match(element):
+                if isinstance(element, str) and not pattern.search(element):
                     err_msg = f"Invalid sequence_file_url format: {element}"
                     raise ValueError(err_msg)
-        elif isinstance(v, str) and not pattern.match(v):
+        elif isinstance(v, str) and not pattern.search(v):
             err_msg = f"Invalid sequence_file_url format: {v}"
             raise ValueError(err_msg)
         return v
@@ -1491,10 +1243,10 @@ class SEVASource(RepositoryIdSource):
         pattern = re.compile(r"^pSEVA\d+.*$")
         if isinstance(v, list):
             for element in v:
-                if isinstance(element, str) and not pattern.match(element):
+                if isinstance(element, str) and not pattern.search(element):
                     err_msg = f"Invalid repository_id format: {element}"
                     raise ValueError(err_msg)
-        elif isinstance(v, str) and not pattern.match(v):
+        elif isinstance(v, str) and not pattern.search(v):
             err_msg = f"Invalid repository_id format: {v}"
             raise ValueError(err_msg)
         return v
@@ -1510,7 +1262,7 @@ class BenchlingUrlSource(RepositoryIdSource):
             "from_schema": "https://opencloning.github.io/OpenCloning_LinkML",
             "slot_usage": {
                 "repository_id": {
-                    "description": "The url of the gb file " "associated with the sequence",
+                    "description": "The url of the gb file associated with the sequence",
                     "name": "repository_id",
                     "pattern": "^https:\\/\\/benchling\\.com\\/.+\\.gb$",
                 }
@@ -1521,53 +1273,39 @@ class BenchlingUrlSource(RepositoryIdSource):
     repository_id: str = Field(
         default=...,
         description="""The url of the gb file associated with the sequence""",
-        json_schema_extra={"linkml_meta": {"alias": "repository_id", "domain_of": ["RepositoryIdSource"]}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["RepositoryIdSource"]}},
     )
     type: Literal["BenchlingUrlSource"] = Field(
         default="BenchlingUrlSource",
         description="""Designates the class""",
         json_schema_extra={
             "linkml_meta": {
-                "alias": "type",
                 "designates_type": True,
-                "domain_of": [
-                    "Sequence",
-                    "SourceInput",
-                    "Source",
-                    "CollectionOptionInfo",
-                    "AnnotationReport",
-                    "AssociatedFile",
-                ],
+                "domain_of": ["Sequence", "SourceInput", "Source", "CollectionOptionInfo", "AssociatedFile"],
             }
         },
     )
     output_name: Optional[str] = Field(
         default=None,
         description="""Used to specify the name of the output sequence""",
-        json_schema_extra={"linkml_meta": {"alias": "output_name", "domain_of": ["Source"]}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["Source"]}},
     )
     database_id: Optional[int] = Field(
         default=None,
         description="""The id of an entity in a database""",
         json_schema_extra={
-            "linkml_meta": {
-                "alias": "database_id",
-                "domain_of": ["Primer", "Source", "DatabaseSource"],
-                "slot_uri": "schema:identifier",
-            }
+            "linkml_meta": {"domain_of": ["Primer", "Source", "DatabaseSource"], "slot_uri": "schema:identifier"}
         },
     )
     input: Optional[list[Union[SourceInput, AssemblyFragment]]] = Field(
         default_factory=list,
         description="""The inputs to this source. If the source represents external import of a sequence, it's empty.""",
-        json_schema_extra={"linkml_meta": {"alias": "input", "domain_of": ["Source"], "slot_uri": "schema:object"}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["Source"], "slot_uri": "schema:object"}},
     )
     id: int = Field(
         default=...,
         description="""A unique identifier for a thing""",
-        json_schema_extra={
-            "linkml_meta": {"alias": "id", "domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}
-        },
+        json_schema_extra={"linkml_meta": {"domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}},
     )
 
     @field_validator("repository_id")
@@ -1575,10 +1313,10 @@ class BenchlingUrlSource(RepositoryIdSource):
         pattern = re.compile(r"^https:\/\/benchling\.com\/.+\.gb$")
         if isinstance(v, list):
             for element in v:
-                if isinstance(element, str) and not pattern.match(element):
+                if isinstance(element, str) and not pattern.search(element):
                     err_msg = f"Invalid repository_id format: {element}"
                     raise ValueError(err_msg)
-        elif isinstance(v, str) and not pattern.match(v):
+        elif isinstance(v, str) and not pattern.search(v):
             err_msg = f"Invalid repository_id format: {v}"
             raise ValueError(err_msg)
         return v
@@ -1614,53 +1352,39 @@ class SnapGenePlasmidSource(RepositoryIdSource):
     repository_id: str = Field(
         default=...,
         description="""The subpath of the plasmid in the SnapGene plasmid library. Requesting the plasmid is possible with https://www.snapgene.com/local/fetch.php?set={category_path}&plasmid={plasmid['subpath']} where category_path is the left part of the subpath before the first / and plasmid is the subpath after the /.""",
-        json_schema_extra={"linkml_meta": {"alias": "repository_id", "domain_of": ["RepositoryIdSource"]}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["RepositoryIdSource"]}},
     )
     type: Literal["SnapGenePlasmidSource"] = Field(
         default="SnapGenePlasmidSource",
         description="""Designates the class""",
         json_schema_extra={
             "linkml_meta": {
-                "alias": "type",
                 "designates_type": True,
-                "domain_of": [
-                    "Sequence",
-                    "SourceInput",
-                    "Source",
-                    "CollectionOptionInfo",
-                    "AnnotationReport",
-                    "AssociatedFile",
-                ],
+                "domain_of": ["Sequence", "SourceInput", "Source", "CollectionOptionInfo", "AssociatedFile"],
             }
         },
     )
     output_name: Optional[str] = Field(
         default=None,
         description="""Used to specify the name of the output sequence""",
-        json_schema_extra={"linkml_meta": {"alias": "output_name", "domain_of": ["Source"]}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["Source"]}},
     )
     database_id: Optional[int] = Field(
         default=None,
         description="""The id of an entity in a database""",
         json_schema_extra={
-            "linkml_meta": {
-                "alias": "database_id",
-                "domain_of": ["Primer", "Source", "DatabaseSource"],
-                "slot_uri": "schema:identifier",
-            }
+            "linkml_meta": {"domain_of": ["Primer", "Source", "DatabaseSource"], "slot_uri": "schema:identifier"}
         },
     )
     input: Optional[list[Union[SourceInput, AssemblyFragment]]] = Field(
         default_factory=list,
         description="""The inputs to this source. If the source represents external import of a sequence, it's empty.""",
-        json_schema_extra={"linkml_meta": {"alias": "input", "domain_of": ["Source"], "slot_uri": "schema:object"}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["Source"], "slot_uri": "schema:object"}},
     )
     id: int = Field(
         default=...,
         description="""A unique identifier for a thing""",
-        json_schema_extra={
-            "linkml_meta": {"alias": "id", "domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}
-        },
+        json_schema_extra={"linkml_meta": {"domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}},
     )
 
     @field_validator("repository_id")
@@ -1668,10 +1392,10 @@ class SnapGenePlasmidSource(RepositoryIdSource):
         pattern = re.compile(r"^[^\/]+\/[^\/]+$")
         if isinstance(v, list):
             for element in v:
-                if isinstance(element, str) and not pattern.match(element):
+                if isinstance(element, str) and not pattern.search(element):
                     err_msg = f"Invalid repository_id format: {element}"
                     raise ValueError(err_msg)
-        elif isinstance(v, str) and not pattern.match(v):
+        elif isinstance(v, str) and not pattern.search(v):
             err_msg = f"Invalid repository_id format: {v}"
             raise ValueError(err_msg)
         return v
@@ -1687,7 +1411,7 @@ class EuroscarfSource(RepositoryIdSource):
             "from_schema": "https://opencloning.github.io/OpenCloning_LinkML",
             "slot_usage": {
                 "repository_id": {
-                    "description": "The id of the plasmid in the " "Euroscarf plasmid library",
+                    "description": "The id of the plasmid in the Euroscarf plasmid library",
                     "name": "repository_id",
                     "pattern": "^P\\d+$",
                 }
@@ -1698,53 +1422,39 @@ class EuroscarfSource(RepositoryIdSource):
     repository_id: str = Field(
         default=...,
         description="""The id of the plasmid in the Euroscarf plasmid library""",
-        json_schema_extra={"linkml_meta": {"alias": "repository_id", "domain_of": ["RepositoryIdSource"]}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["RepositoryIdSource"]}},
     )
     type: Literal["EuroscarfSource"] = Field(
         default="EuroscarfSource",
         description="""Designates the class""",
         json_schema_extra={
             "linkml_meta": {
-                "alias": "type",
                 "designates_type": True,
-                "domain_of": [
-                    "Sequence",
-                    "SourceInput",
-                    "Source",
-                    "CollectionOptionInfo",
-                    "AnnotationReport",
-                    "AssociatedFile",
-                ],
+                "domain_of": ["Sequence", "SourceInput", "Source", "CollectionOptionInfo", "AssociatedFile"],
             }
         },
     )
     output_name: Optional[str] = Field(
         default=None,
         description="""Used to specify the name of the output sequence""",
-        json_schema_extra={"linkml_meta": {"alias": "output_name", "domain_of": ["Source"]}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["Source"]}},
     )
     database_id: Optional[int] = Field(
         default=None,
         description="""The id of an entity in a database""",
         json_schema_extra={
-            "linkml_meta": {
-                "alias": "database_id",
-                "domain_of": ["Primer", "Source", "DatabaseSource"],
-                "slot_uri": "schema:identifier",
-            }
+            "linkml_meta": {"domain_of": ["Primer", "Source", "DatabaseSource"], "slot_uri": "schema:identifier"}
         },
     )
     input: Optional[list[Union[SourceInput, AssemblyFragment]]] = Field(
         default_factory=list,
         description="""The inputs to this source. If the source represents external import of a sequence, it's empty.""",
-        json_schema_extra={"linkml_meta": {"alias": "input", "domain_of": ["Source"], "slot_uri": "schema:object"}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["Source"], "slot_uri": "schema:object"}},
     )
     id: int = Field(
         default=...,
         description="""A unique identifier for a thing""",
-        json_schema_extra={
-            "linkml_meta": {"alias": "id", "domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}
-        },
+        json_schema_extra={"linkml_meta": {"domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}},
     )
 
     @field_validator("repository_id")
@@ -1752,10 +1462,10 @@ class EuroscarfSource(RepositoryIdSource):
         pattern = re.compile(r"^P\d+$")
         if isinstance(v, list):
             for element in v:
-                if isinstance(element, str) and not pattern.match(element):
+                if isinstance(element, str) and not pattern.search(element):
                     err_msg = f"Invalid repository_id format: {element}"
                     raise ValueError(err_msg)
-        elif isinstance(v, str) and not pattern.match(v):
+        elif isinstance(v, str) and not pattern.search(v):
             err_msg = f"Invalid repository_id format: {v}"
             raise ValueError(err_msg)
         return v
@@ -1779,7 +1489,7 @@ class IGEMSource(RepositoryIdSource):
                     "name": "repository_id",
                 },
                 "sequence_file_url": {
-                    "description": "The URL of the sequence " "file, for now github " "repository",
+                    "description": "The URL of the sequence file, for now github repository",
                     "name": "sequence_file_url",
                     "pattern": "^.*.gb$",
                     "required": True,
@@ -1793,67 +1503,52 @@ class IGEMSource(RepositoryIdSource):
         description="""The URL of the sequence file, for now github repository""",
         json_schema_extra={
             "linkml_meta": {
-                "alias": "sequence_file_url",
                 "domain_of": [
                     "AddgeneIdSource",
                     "WekWikGeneIdSource",
                     "SEVASource",
                     "IGEMSource",
                     "OpenDNACollectionsSource",
-                ],
+                ]
             }
         },
     )
     repository_id: str = Field(
         default=...,
         description="""The unique identifier of the sequence in the iGEM collection (for now, {part_id}-{plasmid_backbone}) pattern: ^[^-]+-[^-]+$""",
-        json_schema_extra={"linkml_meta": {"alias": "repository_id", "domain_of": ["RepositoryIdSource"]}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["RepositoryIdSource"]}},
     )
     type: Literal["IGEMSource"] = Field(
         default="IGEMSource",
         description="""Designates the class""",
         json_schema_extra={
             "linkml_meta": {
-                "alias": "type",
                 "designates_type": True,
-                "domain_of": [
-                    "Sequence",
-                    "SourceInput",
-                    "Source",
-                    "CollectionOptionInfo",
-                    "AnnotationReport",
-                    "AssociatedFile",
-                ],
+                "domain_of": ["Sequence", "SourceInput", "Source", "CollectionOptionInfo", "AssociatedFile"],
             }
         },
     )
     output_name: Optional[str] = Field(
         default=None,
         description="""Used to specify the name of the output sequence""",
-        json_schema_extra={"linkml_meta": {"alias": "output_name", "domain_of": ["Source"]}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["Source"]}},
     )
     database_id: Optional[int] = Field(
         default=None,
         description="""The id of an entity in a database""",
         json_schema_extra={
-            "linkml_meta": {
-                "alias": "database_id",
-                "domain_of": ["Primer", "Source", "DatabaseSource"],
-                "slot_uri": "schema:identifier",
-            }
+            "linkml_meta": {"domain_of": ["Primer", "Source", "DatabaseSource"], "slot_uri": "schema:identifier"}
         },
     )
     input: Optional[list[Union[SourceInput, AssemblyFragment]]] = Field(
         default_factory=list,
         description="""The inputs to this source. If the source represents external import of a sequence, it's empty.""",
-        json_schema_extra={"linkml_meta": {"alias": "input", "domain_of": ["Source"], "slot_uri": "schema:object"}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["Source"], "slot_uri": "schema:object"}},
     )
     id: int = Field(
         default=...,
         description="""A unique identifier for a thing""",
-        json_schema_extra={
-            "linkml_meta": {"alias": "id", "domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}
-        },
+        json_schema_extra={"linkml_meta": {"domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}},
     )
 
     @field_validator("sequence_file_url")
@@ -1861,10 +1556,10 @@ class IGEMSource(RepositoryIdSource):
         pattern = re.compile(r"^.*.gb$")
         if isinstance(v, list):
             for element in v:
-                if isinstance(element, str) and not pattern.match(element):
+                if isinstance(element, str) and not pattern.search(element):
                     err_msg = f"Invalid sequence_file_url format: {element}"
                     raise ValueError(err_msg)
-        elif isinstance(v, str) and not pattern.match(v):
+        elif isinstance(v, str) and not pattern.search(v):
             err_msg = f"Invalid sequence_file_url format: {v}"
             raise ValueError(err_msg)
         return v
@@ -1880,7 +1575,7 @@ class OpenDNACollectionsSource(RepositoryIdSource):
             "from_schema": "https://opencloning.github.io/OpenCloning_LinkML",
             "slot_usage": {
                 "repository_id": {
-                    "description": "Subpath of the sequence in " "the Open DNA collections " "repository",
+                    "description": "Subpath of the sequence in the Open DNA collections repository",
                     "name": "repository_id",
                     "pattern": "^[^\\/]+\\/[^\\/]+$",
                 }
@@ -1893,67 +1588,52 @@ class OpenDNACollectionsSource(RepositoryIdSource):
         description="""The URL of a sequence file""",
         json_schema_extra={
             "linkml_meta": {
-                "alias": "sequence_file_url",
                 "domain_of": [
                     "AddgeneIdSource",
                     "WekWikGeneIdSource",
                     "SEVASource",
                     "IGEMSource",
                     "OpenDNACollectionsSource",
-                ],
+                ]
             }
         },
     )
     repository_id: str = Field(
         default=...,
         description="""Subpath of the sequence in the Open DNA collections repository""",
-        json_schema_extra={"linkml_meta": {"alias": "repository_id", "domain_of": ["RepositoryIdSource"]}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["RepositoryIdSource"]}},
     )
     type: Literal["OpenDNACollectionsSource"] = Field(
         default="OpenDNACollectionsSource",
         description="""Designates the class""",
         json_schema_extra={
             "linkml_meta": {
-                "alias": "type",
                 "designates_type": True,
-                "domain_of": [
-                    "Sequence",
-                    "SourceInput",
-                    "Source",
-                    "CollectionOptionInfo",
-                    "AnnotationReport",
-                    "AssociatedFile",
-                ],
+                "domain_of": ["Sequence", "SourceInput", "Source", "CollectionOptionInfo", "AssociatedFile"],
             }
         },
     )
     output_name: Optional[str] = Field(
         default=None,
         description="""Used to specify the name of the output sequence""",
-        json_schema_extra={"linkml_meta": {"alias": "output_name", "domain_of": ["Source"]}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["Source"]}},
     )
     database_id: Optional[int] = Field(
         default=None,
         description="""The id of an entity in a database""",
         json_schema_extra={
-            "linkml_meta": {
-                "alias": "database_id",
-                "domain_of": ["Primer", "Source", "DatabaseSource"],
-                "slot_uri": "schema:identifier",
-            }
+            "linkml_meta": {"domain_of": ["Primer", "Source", "DatabaseSource"], "slot_uri": "schema:identifier"}
         },
     )
     input: Optional[list[Union[SourceInput, AssemblyFragment]]] = Field(
         default_factory=list,
         description="""The inputs to this source. If the source represents external import of a sequence, it's empty.""",
-        json_schema_extra={"linkml_meta": {"alias": "input", "domain_of": ["Source"], "slot_uri": "schema:object"}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["Source"], "slot_uri": "schema:object"}},
     )
     id: int = Field(
         default=...,
         description="""A unique identifier for a thing""",
-        json_schema_extra={
-            "linkml_meta": {"alias": "id", "domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}
-        },
+        json_schema_extra={"linkml_meta": {"domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}},
     )
 
     @field_validator("sequence_file_url")
@@ -1963,10 +1643,10 @@ class OpenDNACollectionsSource(RepositoryIdSource):
         )
         if isinstance(v, list):
             for element in v:
-                if isinstance(element, str) and not pattern.match(element):
+                if isinstance(element, str) and not pattern.search(element):
                     err_msg = f"Invalid sequence_file_url format: {element}"
                     raise ValueError(err_msg)
-        elif isinstance(v, str) and not pattern.match(v):
+        elif isinstance(v, str) and not pattern.search(v):
             err_msg = f"Invalid sequence_file_url format: {v}"
             raise ValueError(err_msg)
         return v
@@ -1976,10 +1656,10 @@ class OpenDNACollectionsSource(RepositoryIdSource):
         pattern = re.compile(r"^[^\/]+\/[^\/]+$")
         if isinstance(v, list):
             for element in v:
-                if isinstance(element, str) and not pattern.match(element):
+                if isinstance(element, str) and not pattern.search(element):
                     err_msg = f"Invalid repository_id format: {element}"
                     raise ValueError(err_msg)
-        elif isinstance(v, str) and not pattern.match(v):
+        elif isinstance(v, str) and not pattern.search(v):
             err_msg = f"Invalid repository_id format: {v}"
             raise ValueError(err_msg)
         return v
@@ -1994,7 +1674,7 @@ class NCBISequenceSource(RepositoryIdSource):
         {
             "from_schema": "https://opencloning.github.io/OpenCloning_LinkML",
             "slot_usage": {
-                "repository_id": {"description": "The sequence accession (e.g. " "X60065.1)", "name": "repository_id"}
+                "repository_id": {"description": "The sequence accession (e.g. X60065.1)", "name": "repository_id"}
             },
         }
     )
@@ -2002,60 +1682,44 @@ class NCBISequenceSource(RepositoryIdSource):
     coordinates: Optional[str] = Field(
         default=None,
         description="""If provided, represents the location of a subsequence within the sequence identified by the sequence accession.""",
-        json_schema_extra={
-            "linkml_meta": {"alias": "coordinates", "domain_of": ["UploadedFileSource", "NCBISequenceSource"]}
-        },
+        json_schema_extra={"linkml_meta": {"domain_of": ["UploadedFileSource", "NCBISequenceSource"]}},
     )
     repository_id: str = Field(
         default=...,
         description="""The sequence accession (e.g. X60065.1)""",
-        json_schema_extra={"linkml_meta": {"alias": "repository_id", "domain_of": ["RepositoryIdSource"]}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["RepositoryIdSource"]}},
     )
     type: Literal["NCBISequenceSource"] = Field(
         default="NCBISequenceSource",
         description="""Designates the class""",
         json_schema_extra={
             "linkml_meta": {
-                "alias": "type",
                 "designates_type": True,
-                "domain_of": [
-                    "Sequence",
-                    "SourceInput",
-                    "Source",
-                    "CollectionOptionInfo",
-                    "AnnotationReport",
-                    "AssociatedFile",
-                ],
+                "domain_of": ["Sequence", "SourceInput", "Source", "CollectionOptionInfo", "AssociatedFile"],
             }
         },
     )
     output_name: Optional[str] = Field(
         default=None,
         description="""Used to specify the name of the output sequence""",
-        json_schema_extra={"linkml_meta": {"alias": "output_name", "domain_of": ["Source"]}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["Source"]}},
     )
     database_id: Optional[int] = Field(
         default=None,
         description="""The id of an entity in a database""",
         json_schema_extra={
-            "linkml_meta": {
-                "alias": "database_id",
-                "domain_of": ["Primer", "Source", "DatabaseSource"],
-                "slot_uri": "schema:identifier",
-            }
+            "linkml_meta": {"domain_of": ["Primer", "Source", "DatabaseSource"], "slot_uri": "schema:identifier"}
         },
     )
     input: Optional[list[Union[SourceInput, AssemblyFragment]]] = Field(
         default_factory=list,
         description="""The inputs to this source. If the source represents external import of a sequence, it's empty.""",
-        json_schema_extra={"linkml_meta": {"alias": "input", "domain_of": ["Source"], "slot_uri": "schema:object"}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["Source"], "slot_uri": "schema:object"}},
     )
     id: int = Field(
         default=...,
         description="""A unique identifier for a thing""",
-        json_schema_extra={
-            "linkml_meta": {"alias": "id", "domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}
-        },
+        json_schema_extra={"linkml_meta": {"domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}},
     )
 
 
@@ -2074,75 +1738,59 @@ class GenomeCoordinatesSource(NCBISequenceSource):
     assembly_accession: Optional[str] = Field(
         default=None,
         description="""The accession of the assembly""",
-        json_schema_extra={"linkml_meta": {"alias": "assembly_accession", "domain_of": ["GenomeCoordinatesSource"]}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["GenomeCoordinatesSource"]}},
     )
     locus_tag: Optional[str] = Field(
         default=None,
         description="""The locus tag of the sequence""",
-        json_schema_extra={"linkml_meta": {"alias": "locus_tag", "domain_of": ["GenomeCoordinatesSource"]}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["GenomeCoordinatesSource"]}},
     )
     gene_id: Optional[int] = Field(
         default=None,
         description="""The gene id of the sequence""",
-        json_schema_extra={"linkml_meta": {"alias": "gene_id", "domain_of": ["GenomeCoordinatesSource"]}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["GenomeCoordinatesSource"]}},
     )
     coordinates: Optional[str] = Field(
         default=None,
         description="""If provided, represents the location of a subsequence within the sequence identified by the sequence accession.""",
-        json_schema_extra={
-            "linkml_meta": {"alias": "coordinates", "domain_of": ["UploadedFileSource", "NCBISequenceSource"]}
-        },
+        json_schema_extra={"linkml_meta": {"domain_of": ["UploadedFileSource", "NCBISequenceSource"]}},
     )
     repository_id: str = Field(
         default=...,
         description="""The sequence accession (e.g. X60065.1)""",
-        json_schema_extra={"linkml_meta": {"alias": "repository_id", "domain_of": ["RepositoryIdSource"]}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["RepositoryIdSource"]}},
     )
     type: Literal["GenomeCoordinatesSource"] = Field(
         default="GenomeCoordinatesSource",
         description="""Designates the class""",
         json_schema_extra={
             "linkml_meta": {
-                "alias": "type",
                 "designates_type": True,
-                "domain_of": [
-                    "Sequence",
-                    "SourceInput",
-                    "Source",
-                    "CollectionOptionInfo",
-                    "AnnotationReport",
-                    "AssociatedFile",
-                ],
+                "domain_of": ["Sequence", "SourceInput", "Source", "CollectionOptionInfo", "AssociatedFile"],
             }
         },
     )
     output_name: Optional[str] = Field(
         default=None,
         description="""Used to specify the name of the output sequence""",
-        json_schema_extra={"linkml_meta": {"alias": "output_name", "domain_of": ["Source"]}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["Source"]}},
     )
     database_id: Optional[int] = Field(
         default=None,
         description="""The id of an entity in a database""",
         json_schema_extra={
-            "linkml_meta": {
-                "alias": "database_id",
-                "domain_of": ["Primer", "Source", "DatabaseSource"],
-                "slot_uri": "schema:identifier",
-            }
+            "linkml_meta": {"domain_of": ["Primer", "Source", "DatabaseSource"], "slot_uri": "schema:identifier"}
         },
     )
     input: Optional[list[Union[SourceInput, AssemblyFragment]]] = Field(
         default_factory=list,
         description="""The inputs to this source. If the source represents external import of a sequence, it's empty.""",
-        json_schema_extra={"linkml_meta": {"alias": "input", "domain_of": ["Source"], "slot_uri": "schema:object"}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["Source"], "slot_uri": "schema:object"}},
     )
     id: int = Field(
         default=...,
         description="""A unique identifier for a thing""",
-        json_schema_extra={
-            "linkml_meta": {"alias": "id", "domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}
-        },
+        json_schema_extra={"linkml_meta": {"domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}},
     )
 
 
@@ -2155,67 +1803,43 @@ class SequenceCutSource(Source):
 
     left_edge: Optional[SequenceCut] = Field(
         default=None,
-        json_schema_extra={
-            "linkml_meta": {
-                "alias": "left_edge",
-                "domain_of": ["SequenceCutSource", "RestrictionEnzymeDigestionSource"],
-            }
-        },
+        json_schema_extra={"linkml_meta": {"domain_of": ["SequenceCutSource", "RestrictionEnzymeDigestionSource"]}},
     )
     right_edge: Optional[SequenceCut] = Field(
         default=None,
-        json_schema_extra={
-            "linkml_meta": {
-                "alias": "right_edge",
-                "domain_of": ["SequenceCutSource", "RestrictionEnzymeDigestionSource"],
-            }
-        },
+        json_schema_extra={"linkml_meta": {"domain_of": ["SequenceCutSource", "RestrictionEnzymeDigestionSource"]}},
     )
     type: Literal["SequenceCutSource"] = Field(
         default="SequenceCutSource",
         description="""Designates the class""",
         json_schema_extra={
             "linkml_meta": {
-                "alias": "type",
                 "designates_type": True,
-                "domain_of": [
-                    "Sequence",
-                    "SourceInput",
-                    "Source",
-                    "CollectionOptionInfo",
-                    "AnnotationReport",
-                    "AssociatedFile",
-                ],
+                "domain_of": ["Sequence", "SourceInput", "Source", "CollectionOptionInfo", "AssociatedFile"],
             }
         },
     )
     output_name: Optional[str] = Field(
         default=None,
         description="""Used to specify the name of the output sequence""",
-        json_schema_extra={"linkml_meta": {"alias": "output_name", "domain_of": ["Source"]}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["Source"]}},
     )
     database_id: Optional[int] = Field(
         default=None,
         description="""The id of an entity in a database""",
         json_schema_extra={
-            "linkml_meta": {
-                "alias": "database_id",
-                "domain_of": ["Primer", "Source", "DatabaseSource"],
-                "slot_uri": "schema:identifier",
-            }
+            "linkml_meta": {"domain_of": ["Primer", "Source", "DatabaseSource"], "slot_uri": "schema:identifier"}
         },
     )
     input: Optional[list[Union[SourceInput, AssemblyFragment]]] = Field(
         default_factory=list,
         description="""The inputs to this source. If the source represents external import of a sequence, it's empty.""",
-        json_schema_extra={"linkml_meta": {"alias": "input", "domain_of": ["Source"], "slot_uri": "schema:object"}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["Source"], "slot_uri": "schema:object"}},
     )
     id: int = Field(
         default=...,
         description="""A unique identifier for a thing""",
-        json_schema_extra={
-            "linkml_meta": {"alias": "id", "domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}
-        },
+        json_schema_extra={"linkml_meta": {"domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}},
     )
 
 
@@ -2228,67 +1852,43 @@ class RestrictionEnzymeDigestionSource(SequenceCutSource):
 
     left_edge: Optional[RestrictionSequenceCut] = Field(
         default=None,
-        json_schema_extra={
-            "linkml_meta": {
-                "alias": "left_edge",
-                "domain_of": ["SequenceCutSource", "RestrictionEnzymeDigestionSource"],
-            }
-        },
+        json_schema_extra={"linkml_meta": {"domain_of": ["SequenceCutSource", "RestrictionEnzymeDigestionSource"]}},
     )
     right_edge: Optional[RestrictionSequenceCut] = Field(
         default=None,
-        json_schema_extra={
-            "linkml_meta": {
-                "alias": "right_edge",
-                "domain_of": ["SequenceCutSource", "RestrictionEnzymeDigestionSource"],
-            }
-        },
+        json_schema_extra={"linkml_meta": {"domain_of": ["SequenceCutSource", "RestrictionEnzymeDigestionSource"]}},
     )
     type: Literal["RestrictionEnzymeDigestionSource"] = Field(
         default="RestrictionEnzymeDigestionSource",
         description="""Designates the class""",
         json_schema_extra={
             "linkml_meta": {
-                "alias": "type",
                 "designates_type": True,
-                "domain_of": [
-                    "Sequence",
-                    "SourceInput",
-                    "Source",
-                    "CollectionOptionInfo",
-                    "AnnotationReport",
-                    "AssociatedFile",
-                ],
+                "domain_of": ["Sequence", "SourceInput", "Source", "CollectionOptionInfo", "AssociatedFile"],
             }
         },
     )
     output_name: Optional[str] = Field(
         default=None,
         description="""Used to specify the name of the output sequence""",
-        json_schema_extra={"linkml_meta": {"alias": "output_name", "domain_of": ["Source"]}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["Source"]}},
     )
     database_id: Optional[int] = Field(
         default=None,
         description="""The id of an entity in a database""",
         json_schema_extra={
-            "linkml_meta": {
-                "alias": "database_id",
-                "domain_of": ["Primer", "Source", "DatabaseSource"],
-                "slot_uri": "schema:identifier",
-            }
+            "linkml_meta": {"domain_of": ["Primer", "Source", "DatabaseSource"], "slot_uri": "schema:identifier"}
         },
     )
     input: Optional[list[Union[SourceInput, AssemblyFragment]]] = Field(
         default_factory=list,
         description="""The inputs to this source. If the source represents external import of a sequence, it's empty.""",
-        json_schema_extra={"linkml_meta": {"alias": "input", "domain_of": ["Source"], "slot_uri": "schema:object"}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["Source"], "slot_uri": "schema:object"}},
     )
     id: int = Field(
         default=...,
         description="""A unique identifier for a thing""",
-        json_schema_extra={
-            "linkml_meta": {"alias": "id", "domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}
-        },
+        json_schema_extra={"linkml_meta": {"domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}},
     )
 
 
@@ -2300,43 +1900,30 @@ class AssemblyFragment(SourceInput):
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({"from_schema": "https://opencloning.github.io/OpenCloning_LinkML"})
 
     left_location: Optional[str] = Field(
-        default=None, json_schema_extra={"linkml_meta": {"alias": "left_location", "domain_of": ["AssemblyFragment"]}}
+        default=None, json_schema_extra={"linkml_meta": {"domain_of": ["AssemblyFragment"]}}
     )
     right_location: Optional[str] = Field(
-        default=None, json_schema_extra={"linkml_meta": {"alias": "right_location", "domain_of": ["AssemblyFragment"]}}
+        default=None, json_schema_extra={"linkml_meta": {"domain_of": ["AssemblyFragment"]}}
     )
     reverse_complemented: bool = Field(
         default=...,
         description="""Whether the sequence is reverse complemented in the assembly""",
-        json_schema_extra={"linkml_meta": {"alias": "reverse_complemented", "domain_of": ["AssemblyFragment"]}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["AssemblyFragment"]}},
     )
     type: Literal["AssemblyFragment"] = Field(
         default="AssemblyFragment",
         description="""Designates the class""",
         json_schema_extra={
             "linkml_meta": {
-                "alias": "type",
                 "designates_type": True,
-                "domain_of": [
-                    "Sequence",
-                    "SourceInput",
-                    "Source",
-                    "CollectionOptionInfo",
-                    "AnnotationReport",
-                    "AssociatedFile",
-                ],
+                "domain_of": ["Sequence", "SourceInput", "Source", "CollectionOptionInfo", "AssociatedFile"],
             }
         },
     )
     sequence: int = Field(
         default=...,
         description="""The input sequence""",
-        json_schema_extra={
-            "linkml_meta": {
-                "alias": "sequence",
-                "domain_of": ["ManuallyTypedSequence", "Primer", "SourceInput", "PlannotateAnnotationReport"],
-            }
-        },
+        json_schema_extra={"linkml_meta": {"domain_of": ["ManuallyTypedSequence", "Primer", "SourceInput"]}},
     )
 
 
@@ -2351,10 +1938,7 @@ class AssemblySource(Source):
         default=None,
         description="""Whether the assembly is circular or not""",
         json_schema_extra={
-            "linkml_meta": {
-                "alias": "circular",
-                "domain_of": ["TemplateSequence", "ManuallyTypedSequence", "AssemblySource"],
-            }
+            "linkml_meta": {"domain_of": ["TemplateSequence", "ManuallyTypedSequence", "AssemblySource"]}
         },
     )
     type: Literal["AssemblySource"] = Field(
@@ -2362,46 +1946,32 @@ class AssemblySource(Source):
         description="""Designates the class""",
         json_schema_extra={
             "linkml_meta": {
-                "alias": "type",
                 "designates_type": True,
-                "domain_of": [
-                    "Sequence",
-                    "SourceInput",
-                    "Source",
-                    "CollectionOptionInfo",
-                    "AnnotationReport",
-                    "AssociatedFile",
-                ],
+                "domain_of": ["Sequence", "SourceInput", "Source", "CollectionOptionInfo", "AssociatedFile"],
             }
         },
     )
     output_name: Optional[str] = Field(
         default=None,
         description="""Used to specify the name of the output sequence""",
-        json_schema_extra={"linkml_meta": {"alias": "output_name", "domain_of": ["Source"]}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["Source"]}},
     )
     database_id: Optional[int] = Field(
         default=None,
         description="""The id of an entity in a database""",
         json_schema_extra={
-            "linkml_meta": {
-                "alias": "database_id",
-                "domain_of": ["Primer", "Source", "DatabaseSource"],
-                "slot_uri": "schema:identifier",
-            }
+            "linkml_meta": {"domain_of": ["Primer", "Source", "DatabaseSource"], "slot_uri": "schema:identifier"}
         },
     )
     input: Optional[list[Union[SourceInput, AssemblyFragment]]] = Field(
         default_factory=list,
         description="""The inputs to this source. If the source represents external import of a sequence, it's empty.""",
-        json_schema_extra={"linkml_meta": {"alias": "input", "domain_of": ["Source"], "slot_uri": "schema:object"}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["Source"], "slot_uri": "schema:object"}},
     )
     id: int = Field(
         default=...,
         description="""A unique identifier for a thing""",
-        json_schema_extra={
-            "linkml_meta": {"alias": "id", "domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}
-        },
+        json_schema_extra={"linkml_meta": {"domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}},
     )
 
 
@@ -2415,18 +1985,13 @@ class PCRSource(AssemblySource):
     add_primer_features: Optional[bool] = Field(
         default=False,
         description="""Whether to add primer features to the PCR product""",
-        json_schema_extra={
-            "linkml_meta": {"alias": "add_primer_features", "domain_of": ["PCRSource"], "ifabsent": "boolean(false)"}
-        },
+        json_schema_extra={"linkml_meta": {"domain_of": ["PCRSource"], "ifabsent": "boolean(false)"}},
     )
     circular: Optional[bool] = Field(
         default=None,
         description="""Whether the assembly is circular or not""",
         json_schema_extra={
-            "linkml_meta": {
-                "alias": "circular",
-                "domain_of": ["TemplateSequence", "ManuallyTypedSequence", "AssemblySource"],
-            }
+            "linkml_meta": {"domain_of": ["TemplateSequence", "ManuallyTypedSequence", "AssemblySource"]}
         },
     )
     type: Literal["PCRSource"] = Field(
@@ -2434,46 +1999,32 @@ class PCRSource(AssemblySource):
         description="""Designates the class""",
         json_schema_extra={
             "linkml_meta": {
-                "alias": "type",
                 "designates_type": True,
-                "domain_of": [
-                    "Sequence",
-                    "SourceInput",
-                    "Source",
-                    "CollectionOptionInfo",
-                    "AnnotationReport",
-                    "AssociatedFile",
-                ],
+                "domain_of": ["Sequence", "SourceInput", "Source", "CollectionOptionInfo", "AssociatedFile"],
             }
         },
     )
     output_name: Optional[str] = Field(
         default=None,
         description="""Used to specify the name of the output sequence""",
-        json_schema_extra={"linkml_meta": {"alias": "output_name", "domain_of": ["Source"]}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["Source"]}},
     )
     database_id: Optional[int] = Field(
         default=None,
         description="""The id of an entity in a database""",
         json_schema_extra={
-            "linkml_meta": {
-                "alias": "database_id",
-                "domain_of": ["Primer", "Source", "DatabaseSource"],
-                "slot_uri": "schema:identifier",
-            }
+            "linkml_meta": {"domain_of": ["Primer", "Source", "DatabaseSource"], "slot_uri": "schema:identifier"}
         },
     )
     input: Optional[list[Union[SourceInput, AssemblyFragment]]] = Field(
         default_factory=list,
         description="""The inputs to this source. If the source represents external import of a sequence, it's empty.""",
-        json_schema_extra={"linkml_meta": {"alias": "input", "domain_of": ["Source"], "slot_uri": "schema:object"}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["Source"], "slot_uri": "schema:object"}},
     )
     id: int = Field(
         default=...,
         description="""A unique identifier for a thing""",
-        json_schema_extra={
-            "linkml_meta": {"alias": "id", "domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}
-        },
+        json_schema_extra={"linkml_meta": {"domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}},
     )
 
 
@@ -2488,10 +2039,7 @@ class LigationSource(AssemblySource):
         default=None,
         description="""Whether the assembly is circular or not""",
         json_schema_extra={
-            "linkml_meta": {
-                "alias": "circular",
-                "domain_of": ["TemplateSequence", "ManuallyTypedSequence", "AssemblySource"],
-            }
+            "linkml_meta": {"domain_of": ["TemplateSequence", "ManuallyTypedSequence", "AssemblySource"]}
         },
     )
     type: Literal["LigationSource"] = Field(
@@ -2499,46 +2047,32 @@ class LigationSource(AssemblySource):
         description="""Designates the class""",
         json_schema_extra={
             "linkml_meta": {
-                "alias": "type",
                 "designates_type": True,
-                "domain_of": [
-                    "Sequence",
-                    "SourceInput",
-                    "Source",
-                    "CollectionOptionInfo",
-                    "AnnotationReport",
-                    "AssociatedFile",
-                ],
+                "domain_of": ["Sequence", "SourceInput", "Source", "CollectionOptionInfo", "AssociatedFile"],
             }
         },
     )
     output_name: Optional[str] = Field(
         default=None,
         description="""Used to specify the name of the output sequence""",
-        json_schema_extra={"linkml_meta": {"alias": "output_name", "domain_of": ["Source"]}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["Source"]}},
     )
     database_id: Optional[int] = Field(
         default=None,
         description="""The id of an entity in a database""",
         json_schema_extra={
-            "linkml_meta": {
-                "alias": "database_id",
-                "domain_of": ["Primer", "Source", "DatabaseSource"],
-                "slot_uri": "schema:identifier",
-            }
+            "linkml_meta": {"domain_of": ["Primer", "Source", "DatabaseSource"], "slot_uri": "schema:identifier"}
         },
     )
     input: Optional[list[Union[SourceInput, AssemblyFragment]]] = Field(
         default_factory=list,
         description="""The inputs to this source. If the source represents external import of a sequence, it's empty.""",
-        json_schema_extra={"linkml_meta": {"alias": "input", "domain_of": ["Source"], "slot_uri": "schema:object"}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["Source"], "slot_uri": "schema:object"}},
     )
     id: int = Field(
         default=...,
         description="""A unique identifier for a thing""",
-        json_schema_extra={
-            "linkml_meta": {"alias": "id", "domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}
-        },
+        json_schema_extra={"linkml_meta": {"domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}},
     )
 
 
@@ -2553,10 +2087,7 @@ class HomologousRecombinationSource(AssemblySource):
         default=None,
         description="""Whether the assembly is circular or not""",
         json_schema_extra={
-            "linkml_meta": {
-                "alias": "circular",
-                "domain_of": ["TemplateSequence", "ManuallyTypedSequence", "AssemblySource"],
-            }
+            "linkml_meta": {"domain_of": ["TemplateSequence", "ManuallyTypedSequence", "AssemblySource"]}
         },
     )
     type: Literal["HomologousRecombinationSource"] = Field(
@@ -2564,46 +2095,32 @@ class HomologousRecombinationSource(AssemblySource):
         description="""Designates the class""",
         json_schema_extra={
             "linkml_meta": {
-                "alias": "type",
                 "designates_type": True,
-                "domain_of": [
-                    "Sequence",
-                    "SourceInput",
-                    "Source",
-                    "CollectionOptionInfo",
-                    "AnnotationReport",
-                    "AssociatedFile",
-                ],
+                "domain_of": ["Sequence", "SourceInput", "Source", "CollectionOptionInfo", "AssociatedFile"],
             }
         },
     )
     output_name: Optional[str] = Field(
         default=None,
         description="""Used to specify the name of the output sequence""",
-        json_schema_extra={"linkml_meta": {"alias": "output_name", "domain_of": ["Source"]}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["Source"]}},
     )
     database_id: Optional[int] = Field(
         default=None,
         description="""The id of an entity in a database""",
         json_schema_extra={
-            "linkml_meta": {
-                "alias": "database_id",
-                "domain_of": ["Primer", "Source", "DatabaseSource"],
-                "slot_uri": "schema:identifier",
-            }
+            "linkml_meta": {"domain_of": ["Primer", "Source", "DatabaseSource"], "slot_uri": "schema:identifier"}
         },
     )
     input: Optional[list[Union[SourceInput, AssemblyFragment]]] = Field(
         default_factory=list,
         description="""The inputs to this source. If the source represents external import of a sequence, it's empty.""",
-        json_schema_extra={"linkml_meta": {"alias": "input", "domain_of": ["Source"], "slot_uri": "schema:object"}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["Source"], "slot_uri": "schema:object"}},
     )
     id: int = Field(
         default=...,
         description="""A unique identifier for a thing""",
-        json_schema_extra={
-            "linkml_meta": {"alias": "id", "domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}
-        },
+        json_schema_extra={"linkml_meta": {"domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}},
     )
 
 
@@ -2618,10 +2135,7 @@ class GibsonAssemblySource(AssemblySource):
         default=None,
         description="""Whether the assembly is circular or not""",
         json_schema_extra={
-            "linkml_meta": {
-                "alias": "circular",
-                "domain_of": ["TemplateSequence", "ManuallyTypedSequence", "AssemblySource"],
-            }
+            "linkml_meta": {"domain_of": ["TemplateSequence", "ManuallyTypedSequence", "AssemblySource"]}
         },
     )
     type: Literal["GibsonAssemblySource"] = Field(
@@ -2629,46 +2143,32 @@ class GibsonAssemblySource(AssemblySource):
         description="""Designates the class""",
         json_schema_extra={
             "linkml_meta": {
-                "alias": "type",
                 "designates_type": True,
-                "domain_of": [
-                    "Sequence",
-                    "SourceInput",
-                    "Source",
-                    "CollectionOptionInfo",
-                    "AnnotationReport",
-                    "AssociatedFile",
-                ],
+                "domain_of": ["Sequence", "SourceInput", "Source", "CollectionOptionInfo", "AssociatedFile"],
             }
         },
     )
     output_name: Optional[str] = Field(
         default=None,
         description="""Used to specify the name of the output sequence""",
-        json_schema_extra={"linkml_meta": {"alias": "output_name", "domain_of": ["Source"]}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["Source"]}},
     )
     database_id: Optional[int] = Field(
         default=None,
         description="""The id of an entity in a database""",
         json_schema_extra={
-            "linkml_meta": {
-                "alias": "database_id",
-                "domain_of": ["Primer", "Source", "DatabaseSource"],
-                "slot_uri": "schema:identifier",
-            }
+            "linkml_meta": {"domain_of": ["Primer", "Source", "DatabaseSource"], "slot_uri": "schema:identifier"}
         },
     )
     input: Optional[list[Union[SourceInput, AssemblyFragment]]] = Field(
         default_factory=list,
         description="""The inputs to this source. If the source represents external import of a sequence, it's empty.""",
-        json_schema_extra={"linkml_meta": {"alias": "input", "domain_of": ["Source"], "slot_uri": "schema:object"}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["Source"], "slot_uri": "schema:object"}},
     )
     id: int = Field(
         default=...,
         description="""A unique identifier for a thing""",
-        json_schema_extra={
-            "linkml_meta": {"alias": "id", "domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}
-        },
+        json_schema_extra={"linkml_meta": {"domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}},
     )
 
 
@@ -2683,10 +2183,7 @@ class InFusionSource(AssemblySource):
         default=None,
         description="""Whether the assembly is circular or not""",
         json_schema_extra={
-            "linkml_meta": {
-                "alias": "circular",
-                "domain_of": ["TemplateSequence", "ManuallyTypedSequence", "AssemblySource"],
-            }
+            "linkml_meta": {"domain_of": ["TemplateSequence", "ManuallyTypedSequence", "AssemblySource"]}
         },
     )
     type: Literal["InFusionSource"] = Field(
@@ -2694,46 +2191,32 @@ class InFusionSource(AssemblySource):
         description="""Designates the class""",
         json_schema_extra={
             "linkml_meta": {
-                "alias": "type",
                 "designates_type": True,
-                "domain_of": [
-                    "Sequence",
-                    "SourceInput",
-                    "Source",
-                    "CollectionOptionInfo",
-                    "AnnotationReport",
-                    "AssociatedFile",
-                ],
+                "domain_of": ["Sequence", "SourceInput", "Source", "CollectionOptionInfo", "AssociatedFile"],
             }
         },
     )
     output_name: Optional[str] = Field(
         default=None,
         description="""Used to specify the name of the output sequence""",
-        json_schema_extra={"linkml_meta": {"alias": "output_name", "domain_of": ["Source"]}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["Source"]}},
     )
     database_id: Optional[int] = Field(
         default=None,
         description="""The id of an entity in a database""",
         json_schema_extra={
-            "linkml_meta": {
-                "alias": "database_id",
-                "domain_of": ["Primer", "Source", "DatabaseSource"],
-                "slot_uri": "schema:identifier",
-            }
+            "linkml_meta": {"domain_of": ["Primer", "Source", "DatabaseSource"], "slot_uri": "schema:identifier"}
         },
     )
     input: Optional[list[Union[SourceInput, AssemblyFragment]]] = Field(
         default_factory=list,
         description="""The inputs to this source. If the source represents external import of a sequence, it's empty.""",
-        json_schema_extra={"linkml_meta": {"alias": "input", "domain_of": ["Source"], "slot_uri": "schema:object"}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["Source"], "slot_uri": "schema:object"}},
     )
     id: int = Field(
         default=...,
         description="""A unique identifier for a thing""",
-        json_schema_extra={
-            "linkml_meta": {"alias": "id", "domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}
-        },
+        json_schema_extra={"linkml_meta": {"domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}},
     )
 
 
@@ -2748,10 +2231,7 @@ class OverlapExtensionPCRLigationSource(AssemblySource):
         default=None,
         description="""Whether the assembly is circular or not""",
         json_schema_extra={
-            "linkml_meta": {
-                "alias": "circular",
-                "domain_of": ["TemplateSequence", "ManuallyTypedSequence", "AssemblySource"],
-            }
+            "linkml_meta": {"domain_of": ["TemplateSequence", "ManuallyTypedSequence", "AssemblySource"]}
         },
     )
     type: Literal["OverlapExtensionPCRLigationSource"] = Field(
@@ -2759,46 +2239,32 @@ class OverlapExtensionPCRLigationSource(AssemblySource):
         description="""Designates the class""",
         json_schema_extra={
             "linkml_meta": {
-                "alias": "type",
                 "designates_type": True,
-                "domain_of": [
-                    "Sequence",
-                    "SourceInput",
-                    "Source",
-                    "CollectionOptionInfo",
-                    "AnnotationReport",
-                    "AssociatedFile",
-                ],
+                "domain_of": ["Sequence", "SourceInput", "Source", "CollectionOptionInfo", "AssociatedFile"],
             }
         },
     )
     output_name: Optional[str] = Field(
         default=None,
         description="""Used to specify the name of the output sequence""",
-        json_schema_extra={"linkml_meta": {"alias": "output_name", "domain_of": ["Source"]}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["Source"]}},
     )
     database_id: Optional[int] = Field(
         default=None,
         description="""The id of an entity in a database""",
         json_schema_extra={
-            "linkml_meta": {
-                "alias": "database_id",
-                "domain_of": ["Primer", "Source", "DatabaseSource"],
-                "slot_uri": "schema:identifier",
-            }
+            "linkml_meta": {"domain_of": ["Primer", "Source", "DatabaseSource"], "slot_uri": "schema:identifier"}
         },
     )
     input: Optional[list[Union[SourceInput, AssemblyFragment]]] = Field(
         default_factory=list,
         description="""The inputs to this source. If the source represents external import of a sequence, it's empty.""",
-        json_schema_extra={"linkml_meta": {"alias": "input", "domain_of": ["Source"], "slot_uri": "schema:object"}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["Source"], "slot_uri": "schema:object"}},
     )
     id: int = Field(
         default=...,
         description="""A unique identifier for a thing""",
-        json_schema_extra={
-            "linkml_meta": {"alias": "id", "domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}
-        },
+        json_schema_extra={"linkml_meta": {"domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}},
     )
 
 
@@ -2813,10 +2279,7 @@ class InVivoAssemblySource(AssemblySource):
         default=None,
         description="""Whether the assembly is circular or not""",
         json_schema_extra={
-            "linkml_meta": {
-                "alias": "circular",
-                "domain_of": ["TemplateSequence", "ManuallyTypedSequence", "AssemblySource"],
-            }
+            "linkml_meta": {"domain_of": ["TemplateSequence", "ManuallyTypedSequence", "AssemblySource"]}
         },
     )
     type: Literal["InVivoAssemblySource"] = Field(
@@ -2824,46 +2287,32 @@ class InVivoAssemblySource(AssemblySource):
         description="""Designates the class""",
         json_schema_extra={
             "linkml_meta": {
-                "alias": "type",
                 "designates_type": True,
-                "domain_of": [
-                    "Sequence",
-                    "SourceInput",
-                    "Source",
-                    "CollectionOptionInfo",
-                    "AnnotationReport",
-                    "AssociatedFile",
-                ],
+                "domain_of": ["Sequence", "SourceInput", "Source", "CollectionOptionInfo", "AssociatedFile"],
             }
         },
     )
     output_name: Optional[str] = Field(
         default=None,
         description="""Used to specify the name of the output sequence""",
-        json_schema_extra={"linkml_meta": {"alias": "output_name", "domain_of": ["Source"]}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["Source"]}},
     )
     database_id: Optional[int] = Field(
         default=None,
         description="""The id of an entity in a database""",
         json_schema_extra={
-            "linkml_meta": {
-                "alias": "database_id",
-                "domain_of": ["Primer", "Source", "DatabaseSource"],
-                "slot_uri": "schema:identifier",
-            }
+            "linkml_meta": {"domain_of": ["Primer", "Source", "DatabaseSource"], "slot_uri": "schema:identifier"}
         },
     )
     input: Optional[list[Union[SourceInput, AssemblyFragment]]] = Field(
         default_factory=list,
         description="""The inputs to this source. If the source represents external import of a sequence, it's empty.""",
-        json_schema_extra={"linkml_meta": {"alias": "input", "domain_of": ["Source"], "slot_uri": "schema:object"}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["Source"], "slot_uri": "schema:object"}},
     )
     id: int = Field(
         default=...,
         description="""A unique identifier for a thing""",
-        json_schema_extra={
-            "linkml_meta": {"alias": "id", "domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}
-        },
+        json_schema_extra={"linkml_meta": {"domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}},
     )
 
 
@@ -2882,21 +2331,14 @@ class RestrictionAndLigationSource(AssemblySource):
     restriction_enzymes: list[str] = Field(
         default=...,
         json_schema_extra={
-            "linkml_meta": {
-                "alias": "restriction_enzymes",
-                "domain_of": ["RestrictionAndLigationSource"],
-                "exact_mappings": ["OBI:0000732"],
-            }
+            "linkml_meta": {"domain_of": ["RestrictionAndLigationSource"], "exact_mappings": ["OBI:0000732"]}
         },
     )
     circular: Optional[bool] = Field(
         default=None,
         description="""Whether the assembly is circular or not""",
         json_schema_extra={
-            "linkml_meta": {
-                "alias": "circular",
-                "domain_of": ["TemplateSequence", "ManuallyTypedSequence", "AssemblySource"],
-            }
+            "linkml_meta": {"domain_of": ["TemplateSequence", "ManuallyTypedSequence", "AssemblySource"]}
         },
     )
     type: Literal["RestrictionAndLigationSource"] = Field(
@@ -2904,46 +2346,32 @@ class RestrictionAndLigationSource(AssemblySource):
         description="""Designates the class""",
         json_schema_extra={
             "linkml_meta": {
-                "alias": "type",
                 "designates_type": True,
-                "domain_of": [
-                    "Sequence",
-                    "SourceInput",
-                    "Source",
-                    "CollectionOptionInfo",
-                    "AnnotationReport",
-                    "AssociatedFile",
-                ],
+                "domain_of": ["Sequence", "SourceInput", "Source", "CollectionOptionInfo", "AssociatedFile"],
             }
         },
     )
     output_name: Optional[str] = Field(
         default=None,
         description="""Used to specify the name of the output sequence""",
-        json_schema_extra={"linkml_meta": {"alias": "output_name", "domain_of": ["Source"]}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["Source"]}},
     )
     database_id: Optional[int] = Field(
         default=None,
         description="""The id of an entity in a database""",
         json_schema_extra={
-            "linkml_meta": {
-                "alias": "database_id",
-                "domain_of": ["Primer", "Source", "DatabaseSource"],
-                "slot_uri": "schema:identifier",
-            }
+            "linkml_meta": {"domain_of": ["Primer", "Source", "DatabaseSource"], "slot_uri": "schema:identifier"}
         },
     )
     input: Optional[list[Union[SourceInput, AssemblyFragment]]] = Field(
         default_factory=list,
         description="""The inputs to this source. If the source represents external import of a sequence, it's empty.""",
-        json_schema_extra={"linkml_meta": {"alias": "input", "domain_of": ["Source"], "slot_uri": "schema:object"}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["Source"], "slot_uri": "schema:object"}},
     )
     id: int = Field(
         default=...,
         description="""A unique identifier for a thing""",
-        json_schema_extra={
-            "linkml_meta": {"alias": "id", "domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}
-        },
+        json_schema_extra={"linkml_meta": {"domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}},
     )
 
 
@@ -2955,23 +2383,18 @@ class GatewaySource(AssemblySource):
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({"from_schema": "https://opencloning.github.io/OpenCloning_LinkML"})
 
     reaction_type: GatewayReactionType = Field(
-        default=..., json_schema_extra={"linkml_meta": {"alias": "reaction_type", "domain_of": ["GatewaySource"]}}
+        default=..., json_schema_extra={"linkml_meta": {"domain_of": ["GatewaySource"]}}
     )
     greedy: Optional[bool] = Field(
         default=False,
         description="""Whether to use a greedy consensus sequence for att sites (see https://github.com/manulera/GateWayMine)""",
-        json_schema_extra={
-            "linkml_meta": {"alias": "greedy", "domain_of": ["GatewaySource"], "ifabsent": "boolean(false)"}
-        },
+        json_schema_extra={"linkml_meta": {"domain_of": ["GatewaySource"], "ifabsent": "boolean(false)"}},
     )
     circular: Optional[bool] = Field(
         default=None,
         description="""Whether the assembly is circular or not""",
         json_schema_extra={
-            "linkml_meta": {
-                "alias": "circular",
-                "domain_of": ["TemplateSequence", "ManuallyTypedSequence", "AssemblySource"],
-            }
+            "linkml_meta": {"domain_of": ["TemplateSequence", "ManuallyTypedSequence", "AssemblySource"]}
         },
     )
     type: Literal["GatewaySource"] = Field(
@@ -2979,46 +2402,32 @@ class GatewaySource(AssemblySource):
         description="""Designates the class""",
         json_schema_extra={
             "linkml_meta": {
-                "alias": "type",
                 "designates_type": True,
-                "domain_of": [
-                    "Sequence",
-                    "SourceInput",
-                    "Source",
-                    "CollectionOptionInfo",
-                    "AnnotationReport",
-                    "AssociatedFile",
-                ],
+                "domain_of": ["Sequence", "SourceInput", "Source", "CollectionOptionInfo", "AssociatedFile"],
             }
         },
     )
     output_name: Optional[str] = Field(
         default=None,
         description="""Used to specify the name of the output sequence""",
-        json_schema_extra={"linkml_meta": {"alias": "output_name", "domain_of": ["Source"]}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["Source"]}},
     )
     database_id: Optional[int] = Field(
         default=None,
         description="""The id of an entity in a database""",
         json_schema_extra={
-            "linkml_meta": {
-                "alias": "database_id",
-                "domain_of": ["Primer", "Source", "DatabaseSource"],
-                "slot_uri": "schema:identifier",
-            }
+            "linkml_meta": {"domain_of": ["Primer", "Source", "DatabaseSource"], "slot_uri": "schema:identifier"}
         },
     )
     input: Optional[list[Union[SourceInput, AssemblyFragment]]] = Field(
         default_factory=list,
         description="""The inputs to this source. If the source represents external import of a sequence, it's empty.""",
-        json_schema_extra={"linkml_meta": {"alias": "input", "domain_of": ["Source"], "slot_uri": "schema:object"}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["Source"], "slot_uri": "schema:object"}},
     )
     id: int = Field(
         default=...,
         description="""A unique identifier for a thing""",
-        json_schema_extra={
-            "linkml_meta": {"alias": "id", "domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}
-        },
+        json_schema_extra={"linkml_meta": {"domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}},
     )
 
 
@@ -3033,10 +2442,7 @@ class CreLoxRecombinationSource(AssemblySource):
         default=None,
         description="""Whether the assembly is circular or not""",
         json_schema_extra={
-            "linkml_meta": {
-                "alias": "circular",
-                "domain_of": ["TemplateSequence", "ManuallyTypedSequence", "AssemblySource"],
-            }
+            "linkml_meta": {"domain_of": ["TemplateSequence", "ManuallyTypedSequence", "AssemblySource"]}
         },
     )
     type: Literal["CreLoxRecombinationSource"] = Field(
@@ -3044,46 +2450,32 @@ class CreLoxRecombinationSource(AssemblySource):
         description="""Designates the class""",
         json_schema_extra={
             "linkml_meta": {
-                "alias": "type",
                 "designates_type": True,
-                "domain_of": [
-                    "Sequence",
-                    "SourceInput",
-                    "Source",
-                    "CollectionOptionInfo",
-                    "AnnotationReport",
-                    "AssociatedFile",
-                ],
+                "domain_of": ["Sequence", "SourceInput", "Source", "CollectionOptionInfo", "AssociatedFile"],
             }
         },
     )
     output_name: Optional[str] = Field(
         default=None,
         description="""Used to specify the name of the output sequence""",
-        json_schema_extra={"linkml_meta": {"alias": "output_name", "domain_of": ["Source"]}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["Source"]}},
     )
     database_id: Optional[int] = Field(
         default=None,
         description="""The id of an entity in a database""",
         json_schema_extra={
-            "linkml_meta": {
-                "alias": "database_id",
-                "domain_of": ["Primer", "Source", "DatabaseSource"],
-                "slot_uri": "schema:identifier",
-            }
+            "linkml_meta": {"domain_of": ["Primer", "Source", "DatabaseSource"], "slot_uri": "schema:identifier"}
         },
     )
     input: Optional[list[Union[SourceInput, AssemblyFragment]]] = Field(
         default_factory=list,
         description="""The inputs to this source. If the source represents external import of a sequence, it's empty.""",
-        json_schema_extra={"linkml_meta": {"alias": "input", "domain_of": ["Source"], "slot_uri": "schema:object"}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["Source"], "slot_uri": "schema:object"}},
     )
     id: int = Field(
         default=...,
         description="""A unique identifier for a thing""",
-        json_schema_extra={
-            "linkml_meta": {"alias": "id", "domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}
-        },
+        json_schema_extra={"linkml_meta": {"domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}},
     )
 
 
@@ -3098,10 +2490,7 @@ class CRISPRSource(HomologousRecombinationSource):
         default=None,
         description="""Whether the assembly is circular or not""",
         json_schema_extra={
-            "linkml_meta": {
-                "alias": "circular",
-                "domain_of": ["TemplateSequence", "ManuallyTypedSequence", "AssemblySource"],
-            }
+            "linkml_meta": {"domain_of": ["TemplateSequence", "ManuallyTypedSequence", "AssemblySource"]}
         },
     )
     type: Literal["CRISPRSource"] = Field(
@@ -3109,46 +2498,32 @@ class CRISPRSource(HomologousRecombinationSource):
         description="""Designates the class""",
         json_schema_extra={
             "linkml_meta": {
-                "alias": "type",
                 "designates_type": True,
-                "domain_of": [
-                    "Sequence",
-                    "SourceInput",
-                    "Source",
-                    "CollectionOptionInfo",
-                    "AnnotationReport",
-                    "AssociatedFile",
-                ],
+                "domain_of": ["Sequence", "SourceInput", "Source", "CollectionOptionInfo", "AssociatedFile"],
             }
         },
     )
     output_name: Optional[str] = Field(
         default=None,
         description="""Used to specify the name of the output sequence""",
-        json_schema_extra={"linkml_meta": {"alias": "output_name", "domain_of": ["Source"]}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["Source"]}},
     )
     database_id: Optional[int] = Field(
         default=None,
         description="""The id of an entity in a database""",
         json_schema_extra={
-            "linkml_meta": {
-                "alias": "database_id",
-                "domain_of": ["Primer", "Source", "DatabaseSource"],
-                "slot_uri": "schema:identifier",
-            }
+            "linkml_meta": {"domain_of": ["Primer", "Source", "DatabaseSource"], "slot_uri": "schema:identifier"}
         },
     )
     input: Optional[list[Union[SourceInput, AssemblyFragment]]] = Field(
         default_factory=list,
         description="""The inputs to this source. If the source represents external import of a sequence, it's empty.""",
-        json_schema_extra={"linkml_meta": {"alias": "input", "domain_of": ["Source"], "slot_uri": "schema:object"}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["Source"], "slot_uri": "schema:object"}},
     )
     id: int = Field(
         default=...,
         description="""A unique identifier for a thing""",
-        json_schema_extra={
-            "linkml_meta": {"alias": "id", "domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}
-        },
+        json_schema_extra={"linkml_meta": {"domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}},
     )
 
 
@@ -3163,10 +2538,7 @@ class OligoHybridizationSource(Source):
         default=None,
         description="""Taken from pydna's `dseq::ovhg`An integer describing the length of the crick strand overhang in the 5' of the molecule, or 3' of the crick strand""",
         json_schema_extra={
-            "linkml_meta": {
-                "alias": "overhang_crick_3prime",
-                "domain_of": ["TextFileSequence", "ManuallyTypedSequence", "OligoHybridizationSource"],
-            }
+            "linkml_meta": {"domain_of": ["TextFileSequence", "ManuallyTypedSequence", "OligoHybridizationSource"]}
         },
     )
     type: Literal["OligoHybridizationSource"] = Field(
@@ -3174,46 +2546,32 @@ class OligoHybridizationSource(Source):
         description="""Designates the class""",
         json_schema_extra={
             "linkml_meta": {
-                "alias": "type",
                 "designates_type": True,
-                "domain_of": [
-                    "Sequence",
-                    "SourceInput",
-                    "Source",
-                    "CollectionOptionInfo",
-                    "AnnotationReport",
-                    "AssociatedFile",
-                ],
+                "domain_of": ["Sequence", "SourceInput", "Source", "CollectionOptionInfo", "AssociatedFile"],
             }
         },
     )
     output_name: Optional[str] = Field(
         default=None,
         description="""Used to specify the name of the output sequence""",
-        json_schema_extra={"linkml_meta": {"alias": "output_name", "domain_of": ["Source"]}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["Source"]}},
     )
     database_id: Optional[int] = Field(
         default=None,
         description="""The id of an entity in a database""",
         json_schema_extra={
-            "linkml_meta": {
-                "alias": "database_id",
-                "domain_of": ["Primer", "Source", "DatabaseSource"],
-                "slot_uri": "schema:identifier",
-            }
+            "linkml_meta": {"domain_of": ["Primer", "Source", "DatabaseSource"], "slot_uri": "schema:identifier"}
         },
     )
     input: Optional[list[Union[SourceInput, AssemblyFragment]]] = Field(
         default_factory=list,
         description="""The inputs to this source. If the source represents external import of a sequence, it's empty.""",
-        json_schema_extra={"linkml_meta": {"alias": "input", "domain_of": ["Source"], "slot_uri": "schema:object"}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["Source"], "slot_uri": "schema:object"}},
     )
     id: int = Field(
         default=...,
         description="""A unique identifier for a thing""",
-        json_schema_extra={
-            "linkml_meta": {"alias": "id", "domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}
-        },
+        json_schema_extra={"linkml_meta": {"domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}},
     )
 
 
@@ -3229,46 +2587,32 @@ class PolymeraseExtensionSource(Source):
         description="""Designates the class""",
         json_schema_extra={
             "linkml_meta": {
-                "alias": "type",
                 "designates_type": True,
-                "domain_of": [
-                    "Sequence",
-                    "SourceInput",
-                    "Source",
-                    "CollectionOptionInfo",
-                    "AnnotationReport",
-                    "AssociatedFile",
-                ],
+                "domain_of": ["Sequence", "SourceInput", "Source", "CollectionOptionInfo", "AssociatedFile"],
             }
         },
     )
     output_name: Optional[str] = Field(
         default=None,
         description="""Used to specify the name of the output sequence""",
-        json_schema_extra={"linkml_meta": {"alias": "output_name", "domain_of": ["Source"]}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["Source"]}},
     )
     database_id: Optional[int] = Field(
         default=None,
         description="""The id of an entity in a database""",
         json_schema_extra={
-            "linkml_meta": {
-                "alias": "database_id",
-                "domain_of": ["Primer", "Source", "DatabaseSource"],
-                "slot_uri": "schema:identifier",
-            }
+            "linkml_meta": {"domain_of": ["Primer", "Source", "DatabaseSource"], "slot_uri": "schema:identifier"}
         },
     )
     input: Optional[list[Union[SourceInput, AssemblyFragment]]] = Field(
         default_factory=list,
         description="""The inputs to this source. If the source represents external import of a sequence, it's empty.""",
-        json_schema_extra={"linkml_meta": {"alias": "input", "domain_of": ["Source"], "slot_uri": "schema:object"}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["Source"], "slot_uri": "schema:object"}},
     )
     id: int = Field(
         default=...,
         description="""A unique identifier for a thing""",
-        json_schema_extra={
-            "linkml_meta": {"alias": "id", "domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}
-        },
+        json_schema_extra={"linkml_meta": {"domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}},
     )
 
 
@@ -3280,29 +2624,20 @@ class Recombinase(ConfiguredBaseModel):
         description="""A human-readable name for a thing""",
         json_schema_extra={
             "linkml_meta": {
-                "alias": "name",
                 "domain_of": ["Primer", "CollectionOption", "CollectionOptionInfo", "Recombinase"],
                 "slot_uri": "schema:name",
             }
         },
     )
-    site1: str = Field(
-        default=..., json_schema_extra={"linkml_meta": {"alias": "site1", "domain_of": ["Recombinase"]}}
-    )
-    site2: str = Field(
-        default=..., json_schema_extra={"linkml_meta": {"alias": "site2", "domain_of": ["Recombinase"]}}
-    )
+    site1: str = Field(default=..., json_schema_extra={"linkml_meta": {"domain_of": ["Recombinase"]}})
+    site2: str = Field(default=..., json_schema_extra={"linkml_meta": {"domain_of": ["Recombinase"]}})
     site1_name: Optional[str] = Field(
         default="site1",
-        json_schema_extra={
-            "linkml_meta": {"alias": "site1_name", "domain_of": ["Recombinase"], "ifabsent": 'string("site1")'}
-        },
+        json_schema_extra={"linkml_meta": {"domain_of": ["Recombinase"], "ifabsent": 'string("site1")'}},
     )
     site2_name: Optional[str] = Field(
         default="site2",
-        json_schema_extra={
-            "linkml_meta": {"alias": "site2_name", "domain_of": ["Recombinase"], "ifabsent": 'string("site2")'}
-        },
+        json_schema_extra={"linkml_meta": {"domain_of": ["Recombinase"], "ifabsent": 'string("site2")'}},
     )
 
     @field_validator("site1")
@@ -3310,10 +2645,10 @@ class Recombinase(ConfiguredBaseModel):
         pattern = re.compile(r"^[A-Z]+[a-z]+[A-Z]+$")
         if isinstance(v, list):
             for element in v:
-                if isinstance(element, str) and not pattern.match(element):
+                if isinstance(element, str) and not pattern.search(element):
                     err_msg = f"Invalid site1 format: {element}"
                     raise ValueError(err_msg)
-        elif isinstance(v, str) and not pattern.match(v):
+        elif isinstance(v, str) and not pattern.search(v):
             err_msg = f"Invalid site1 format: {v}"
             raise ValueError(err_msg)
         return v
@@ -3323,10 +2658,10 @@ class Recombinase(ConfiguredBaseModel):
         pattern = re.compile(r"^[A-Z]+[a-z]+[A-Z]+$")
         if isinstance(v, list):
             for element in v:
-                if isinstance(element, str) and not pattern.match(element):
+                if isinstance(element, str) and not pattern.search(element):
                     err_msg = f"Invalid site2 format: {element}"
                     raise ValueError(err_msg)
-        elif isinstance(v, str) and not pattern.match(v):
+        elif isinstance(v, str) and not pattern.search(v):
             err_msg = f"Invalid site2 format: {v}"
             raise ValueError(err_msg)
         return v
@@ -3340,16 +2675,13 @@ class RecombinaseSource(AssemblySource):
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({"from_schema": "https://opencloning.github.io/OpenCloning_LinkML"})
 
     recombinases: list[Recombinase] = Field(
-        default=..., json_schema_extra={"linkml_meta": {"alias": "recombinases", "domain_of": ["RecombinaseSource"]}}
+        default=..., json_schema_extra={"linkml_meta": {"domain_of": ["RecombinaseSource"]}}
     )
     circular: Optional[bool] = Field(
         default=None,
         description="""Whether the assembly is circular or not""",
         json_schema_extra={
-            "linkml_meta": {
-                "alias": "circular",
-                "domain_of": ["TemplateSequence", "ManuallyTypedSequence", "AssemblySource"],
-            }
+            "linkml_meta": {"domain_of": ["TemplateSequence", "ManuallyTypedSequence", "AssemblySource"]}
         },
     )
     type: Literal["RecombinaseSource"] = Field(
@@ -3357,46 +2689,32 @@ class RecombinaseSource(AssemblySource):
         description="""Designates the class""",
         json_schema_extra={
             "linkml_meta": {
-                "alias": "type",
                 "designates_type": True,
-                "domain_of": [
-                    "Sequence",
-                    "SourceInput",
-                    "Source",
-                    "CollectionOptionInfo",
-                    "AnnotationReport",
-                    "AssociatedFile",
-                ],
+                "domain_of": ["Sequence", "SourceInput", "Source", "CollectionOptionInfo", "AssociatedFile"],
             }
         },
     )
     output_name: Optional[str] = Field(
         default=None,
         description="""Used to specify the name of the output sequence""",
-        json_schema_extra={"linkml_meta": {"alias": "output_name", "domain_of": ["Source"]}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["Source"]}},
     )
     database_id: Optional[int] = Field(
         default=None,
         description="""The id of an entity in a database""",
         json_schema_extra={
-            "linkml_meta": {
-                "alias": "database_id",
-                "domain_of": ["Primer", "Source", "DatabaseSource"],
-                "slot_uri": "schema:identifier",
-            }
+            "linkml_meta": {"domain_of": ["Primer", "Source", "DatabaseSource"], "slot_uri": "schema:identifier"}
         },
     )
     input: Optional[list[Union[SourceInput, AssemblyFragment]]] = Field(
         default_factory=list,
         description="""The inputs to this source. If the source represents external import of a sequence, it's empty.""",
-        json_schema_extra={"linkml_meta": {"alias": "input", "domain_of": ["Source"], "slot_uri": "schema:object"}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["Source"], "slot_uri": "schema:object"}},
     )
     id: int = Field(
         default=...,
         description="""A unique identifier for a thing""",
-        json_schema_extra={
-            "linkml_meta": {"alias": "id", "domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}
-        },
+        json_schema_extra={"linkml_meta": {"domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}},
     )
 
 
@@ -3407,14 +2725,13 @@ class CloningStrategy(ConfiguredBaseModel):
 
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({"from_schema": "https://opencloning.github.io/OpenCloning_LinkML"})
 
-    sequences: list[Union[Sequence, TemplateSequence, TextFileSequence, ManuallyTypedSequence, Primer]] = Field(
+    sequences: list[Union[TemplateSequence, TextFileSequence, ManuallyTypedSequence, Primer]] = Field(
         default=...,
         description="""The sequences that are used in the cloning strategy""",
-        json_schema_extra={"linkml_meta": {"alias": "sequences", "domain_of": ["CloningStrategy"]}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["CloningStrategy"]}},
     )
     sources: list[
         Union[
-            Source,
             DatabaseSource,
             CollectionSource,
             ManuallyTypedSource,
@@ -3424,7 +2741,6 @@ class CloningStrategy(ConfiguredBaseModel):
             AssemblySource,
             OligoHybridizationSource,
             PolymeraseExtensionSource,
-            AnnotationSource,
             ReverseComplementSource,
             PCRSource,
             LigationSource,
@@ -3453,229 +2769,39 @@ class CloningStrategy(ConfiguredBaseModel):
     ] = Field(
         default=...,
         description="""The sources of the sequences that are used in the cloning strategy""",
-        json_schema_extra={"linkml_meta": {"alias": "sources", "domain_of": ["CloningStrategy"]}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["CloningStrategy"]}},
     )
     primers: Optional[list[Primer]] = Field(
         default=None,
         description="""The primers that are used in the cloning strategy""",
-        json_schema_extra={"linkml_meta": {"alias": "primers", "domain_of": ["CloningStrategy"]}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["CloningStrategy"]}},
     )
     description: Optional[str] = Field(
         default=None,
         description="""A description of the cloning strategy""",
         json_schema_extra={
-            "linkml_meta": {
-                "alias": "description",
-                "domain_of": ["CollectionSource", "CollectionOptionInfo", "CloningStrategy"],
-            }
+            "linkml_meta": {"domain_of": ["CollectionSource", "CollectionOptionInfo", "CloningStrategy"]}
         },
     )
     files: Optional[list[Union[AssociatedFile, SequencingFile]]] = Field(
         default=None,
         description="""Files associated with this cloning strategy""",
-        json_schema_extra={"linkml_meta": {"alias": "files", "domain_of": ["CloningStrategy"]}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["CloningStrategy"]}},
     )
     schema_version: Optional[str] = Field(
         default=None,
         description="""The version of the schema that was used to generate this cloning strategy""",
-        json_schema_extra={"linkml_meta": {"alias": "schema_version", "domain_of": ["CloningStrategy"]}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["CloningStrategy"]}},
     )
     backend_version: Optional[str] = Field(
         default=None,
         description="""The version of the backend that was used to generate this cloning strategy""",
-        json_schema_extra={"linkml_meta": {"alias": "backend_version", "domain_of": ["CloningStrategy"]}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["CloningStrategy"]}},
     )
     frontend_version: Optional[str] = Field(
         default=None,
         description="""The version of the frontend that was used to generate this cloning strategy""",
-        json_schema_extra={"linkml_meta": {"alias": "frontend_version", "domain_of": ["CloningStrategy"]}},
-    )
-
-
-class AnnotationReport(ConfiguredBaseModel):
-    """
-    Represents a report of an annotation step
-    """
-
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({"from_schema": "https://opencloning.github.io/OpenCloning_LinkML"})
-
-    type: Literal["AnnotationReport"] = Field(
-        default="AnnotationReport",
-        description="""Designates the class""",
-        json_schema_extra={
-            "linkml_meta": {
-                "alias": "type",
-                "designates_type": True,
-                "domain_of": [
-                    "Sequence",
-                    "SourceInput",
-                    "Source",
-                    "CollectionOptionInfo",
-                    "AnnotationReport",
-                    "AssociatedFile",
-                ],
-            }
-        },
-    )
-
-
-class PlannotateAnnotationReport(AnnotationReport):
-    """
-    Represents a report of an annotation step using Plannotate
-    """
-
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({"from_schema": "https://opencloning.github.io/OpenCloning_LinkML"})
-
-    sseqid: Optional[str] = Field(
-        default=None,
-        json_schema_extra={"linkml_meta": {"alias": "sseqid", "domain_of": ["PlannotateAnnotationReport"]}},
-    )
-    start_location: Optional[int] = Field(
-        default=None,
-        json_schema_extra={"linkml_meta": {"alias": "start_location", "domain_of": ["PlannotateAnnotationReport"]}},
-    )
-    end_location: Optional[int] = Field(
-        default=None,
-        json_schema_extra={"linkml_meta": {"alias": "end_location", "domain_of": ["PlannotateAnnotationReport"]}},
-    )
-    strand: Optional[int] = Field(
-        default=None,
-        json_schema_extra={"linkml_meta": {"alias": "strand", "domain_of": ["PlannotateAnnotationReport"]}},
-    )
-    percent_identity: Optional[float] = Field(
-        default=None,
-        json_schema_extra={"linkml_meta": {"alias": "percent_identity", "domain_of": ["PlannotateAnnotationReport"]}},
-    )
-    full_length_of_feature_in_db: Optional[int] = Field(
-        default=None,
-        json_schema_extra={
-            "linkml_meta": {"alias": "full_length_of_feature_in_db", "domain_of": ["PlannotateAnnotationReport"]}
-        },
-    )
-    length_of_found_feature: Optional[int] = Field(
-        default=None,
-        json_schema_extra={
-            "linkml_meta": {"alias": "length_of_found_feature", "domain_of": ["PlannotateAnnotationReport"]}
-        },
-    )
-    percent_match_length: Optional[float] = Field(
-        default=None,
-        json_schema_extra={
-            "linkml_meta": {"alias": "percent_match_length", "domain_of": ["PlannotateAnnotationReport"]}
-        },
-    )
-    fragment: Optional[bool] = Field(
-        default=None,
-        json_schema_extra={"linkml_meta": {"alias": "fragment", "domain_of": ["PlannotateAnnotationReport"]}},
-    )
-    database: Optional[str] = Field(
-        default=None,
-        json_schema_extra={"linkml_meta": {"alias": "database", "domain_of": ["PlannotateAnnotationReport"]}},
-    )
-    Feature: Optional[str] = Field(
-        default=None,
-        json_schema_extra={"linkml_meta": {"alias": "Feature", "domain_of": ["PlannotateAnnotationReport"]}},
-    )
-    Type: Optional[str] = Field(
-        default=None, json_schema_extra={"linkml_meta": {"alias": "Type", "domain_of": ["PlannotateAnnotationReport"]}}
-    )
-    Description: Optional[str] = Field(
-        default=None,
-        json_schema_extra={"linkml_meta": {"alias": "Description", "domain_of": ["PlannotateAnnotationReport"]}},
-    )
-    sequence: Optional[str] = Field(
-        default=None,
-        json_schema_extra={
-            "linkml_meta": {
-                "alias": "sequence",
-                "domain_of": ["ManuallyTypedSequence", "Primer", "SourceInput", "PlannotateAnnotationReport"],
-            }
-        },
-    )
-    type: Literal["PlannotateAnnotationReport"] = Field(
-        default="PlannotateAnnotationReport",
-        description="""Designates the class""",
-        json_schema_extra={
-            "linkml_meta": {
-                "alias": "type",
-                "designates_type": True,
-                "domain_of": [
-                    "Sequence",
-                    "SourceInput",
-                    "Source",
-                    "CollectionOptionInfo",
-                    "AnnotationReport",
-                    "AssociatedFile",
-                ],
-            }
-        },
-    )
-
-
-class AnnotationSource(Source):
-    """
-    Represents a computational step in which sequence features are annotated in a sequence
-    """
-
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({"from_schema": "https://opencloning.github.io/OpenCloning_LinkML"})
-
-    annotation_tool: AnnotationTool = Field(
-        default=..., json_schema_extra={"linkml_meta": {"alias": "annotation_tool", "domain_of": ["AnnotationSource"]}}
-    )
-    annotation_tool_version: Optional[str] = Field(
-        default=None,
-        description="""The version of the annotation tool""",
-        json_schema_extra={"linkml_meta": {"alias": "annotation_tool_version", "domain_of": ["AnnotationSource"]}},
-    )
-    annotation_report: Optional[list[Union[AnnotationReport, PlannotateAnnotationReport]]] = Field(
-        default=None,
-        json_schema_extra={"linkml_meta": {"alias": "annotation_report", "domain_of": ["AnnotationSource"]}},
-    )
-    type: Literal["AnnotationSource"] = Field(
-        default="AnnotationSource",
-        description="""Designates the class""",
-        json_schema_extra={
-            "linkml_meta": {
-                "alias": "type",
-                "designates_type": True,
-                "domain_of": [
-                    "Sequence",
-                    "SourceInput",
-                    "Source",
-                    "CollectionOptionInfo",
-                    "AnnotationReport",
-                    "AssociatedFile",
-                ],
-            }
-        },
-    )
-    output_name: Optional[str] = Field(
-        default=None,
-        description="""Used to specify the name of the output sequence""",
-        json_schema_extra={"linkml_meta": {"alias": "output_name", "domain_of": ["Source"]}},
-    )
-    database_id: Optional[int] = Field(
-        default=None,
-        description="""The id of an entity in a database""",
-        json_schema_extra={
-            "linkml_meta": {
-                "alias": "database_id",
-                "domain_of": ["Primer", "Source", "DatabaseSource"],
-                "slot_uri": "schema:identifier",
-            }
-        },
-    )
-    input: Optional[list[Union[SourceInput, AssemblyFragment]]] = Field(
-        default_factory=list,
-        description="""The inputs to this source. If the source represents external import of a sequence, it's empty.""",
-        json_schema_extra={"linkml_meta": {"alias": "input", "domain_of": ["Source"], "slot_uri": "schema:object"}},
-    )
-    id: int = Field(
-        default=...,
-        description="""A unique identifier for a thing""",
-        json_schema_extra={
-            "linkml_meta": {"alias": "id", "domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}
-        },
+        json_schema_extra={"linkml_meta": {"domain_of": ["CloningStrategy"]}},
     )
 
 
@@ -3691,46 +2817,32 @@ class ReverseComplementSource(Source):
         description="""Designates the class""",
         json_schema_extra={
             "linkml_meta": {
-                "alias": "type",
                 "designates_type": True,
-                "domain_of": [
-                    "Sequence",
-                    "SourceInput",
-                    "Source",
-                    "CollectionOptionInfo",
-                    "AnnotationReport",
-                    "AssociatedFile",
-                ],
+                "domain_of": ["Sequence", "SourceInput", "Source", "CollectionOptionInfo", "AssociatedFile"],
             }
         },
     )
     output_name: Optional[str] = Field(
         default=None,
         description="""Used to specify the name of the output sequence""",
-        json_schema_extra={"linkml_meta": {"alias": "output_name", "domain_of": ["Source"]}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["Source"]}},
     )
     database_id: Optional[int] = Field(
         default=None,
         description="""The id of an entity in a database""",
         json_schema_extra={
-            "linkml_meta": {
-                "alias": "database_id",
-                "domain_of": ["Primer", "Source", "DatabaseSource"],
-                "slot_uri": "schema:identifier",
-            }
+            "linkml_meta": {"domain_of": ["Primer", "Source", "DatabaseSource"], "slot_uri": "schema:identifier"}
         },
     )
     input: Optional[list[Union[SourceInput, AssemblyFragment]]] = Field(
         default_factory=list,
         description="""The inputs to this source. If the source represents external import of a sequence, it's empty.""",
-        json_schema_extra={"linkml_meta": {"alias": "input", "domain_of": ["Source"], "slot_uri": "schema:object"}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["Source"], "slot_uri": "schema:object"}},
     )
     id: int = Field(
         default=...,
         description="""A unique identifier for a thing""",
-        json_schema_extra={
-            "linkml_meta": {"alias": "id", "domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}
-        },
+        json_schema_extra={"linkml_meta": {"domain_of": ["NamedThing", "Sequence"], "slot_uri": "schema:identifier"}},
     )
 
 
@@ -3746,35 +2858,25 @@ class AssociatedFile(ConfiguredBaseModel):
         description="""Designates the class""",
         json_schema_extra={
             "linkml_meta": {
-                "alias": "type",
                 "designates_type": True,
-                "domain_of": [
-                    "Sequence",
-                    "SourceInput",
-                    "Source",
-                    "CollectionOptionInfo",
-                    "AnnotationReport",
-                    "AssociatedFile",
-                ],
+                "domain_of": ["Sequence", "SourceInput", "Source", "CollectionOptionInfo", "AssociatedFile"],
             }
         },
     )
     sequence_id: int = Field(
         default=...,
         description="""The sequence this file is associated with""",
-        json_schema_extra={"linkml_meta": {"alias": "sequence_id", "domain_of": ["AssociatedFile"]}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["AssociatedFile"]}},
     )
     file_name: str = Field(
         default=...,
         description="""The name of the file""",
-        json_schema_extra={
-            "linkml_meta": {"alias": "file_name", "domain_of": ["UploadedFileSource", "AssociatedFile"]}
-        },
+        json_schema_extra={"linkml_meta": {"domain_of": ["UploadedFileSource", "AssociatedFile"]}},
     )
     file_type: AssociatedFileType = Field(
         default=...,
         description="""The type of file""",
-        json_schema_extra={"linkml_meta": {"alias": "file_type", "domain_of": ["AssociatedFile"]}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["AssociatedFile"]}},
     )
 
 
@@ -3788,42 +2890,32 @@ class SequencingFile(AssociatedFile):
     alignment: list[str] = Field(
         default=...,
         description="""The alignment of the sequencing read to the sequence. List of strings representing aligned sequences.""",
-        json_schema_extra={"linkml_meta": {"alias": "alignment", "domain_of": ["SequencingFile"]}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["SequencingFile"]}},
     )
     type: Literal["SequencingFile"] = Field(
         default="SequencingFile",
         description="""Designates the class""",
         json_schema_extra={
             "linkml_meta": {
-                "alias": "type",
                 "designates_type": True,
-                "domain_of": [
-                    "Sequence",
-                    "SourceInput",
-                    "Source",
-                    "CollectionOptionInfo",
-                    "AnnotationReport",
-                    "AssociatedFile",
-                ],
+                "domain_of": ["Sequence", "SourceInput", "Source", "CollectionOptionInfo", "AssociatedFile"],
             }
         },
     )
     sequence_id: int = Field(
         default=...,
         description="""The sequence this file is associated with""",
-        json_schema_extra={"linkml_meta": {"alias": "sequence_id", "domain_of": ["AssociatedFile"]}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["AssociatedFile"]}},
     )
     file_name: str = Field(
         default=...,
         description="""The name of the file""",
-        json_schema_extra={
-            "linkml_meta": {"alias": "file_name", "domain_of": ["UploadedFileSource", "AssociatedFile"]}
-        },
+        json_schema_extra={"linkml_meta": {"domain_of": ["UploadedFileSource", "AssociatedFile"]}},
     )
     file_type: AssociatedFileType = Field(
         default=...,
         description="""The type of file""",
-        json_schema_extra={"linkml_meta": {"alias": "file_type", "domain_of": ["AssociatedFile"]}},
+        json_schema_extra={"linkml_meta": {"domain_of": ["AssociatedFile"]}},
     )
 
 
@@ -3876,9 +2968,6 @@ PolymeraseExtensionSource.model_rebuild()
 Recombinase.model_rebuild()
 RecombinaseSource.model_rebuild()
 CloningStrategy.model_rebuild()
-AnnotationReport.model_rebuild()
-PlannotateAnnotationReport.model_rebuild()
-AnnotationSource.model_rebuild()
 ReverseComplementSource.model_rebuild()
 AssociatedFile.model_rebuild()
 SequencingFile.model_rebuild()

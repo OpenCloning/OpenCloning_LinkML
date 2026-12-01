@@ -1,4 +1,4 @@
-# metamodel_version: 1.7.0
+# metamodel_version: 1.12.0
 BASE <https://opencloning.github.io/OpenCloning_LinkML/>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
@@ -59,25 +59,6 @@ linkml:Sparqlpath xsd:string
              <https://opencloning.github.io/OpenCloning_LinkML/AddgeneSequenceType#addgene-full> ] ?
        ) ;
        rdf:type [ <AddgeneIdSource> ]
-    )
-}
-
-<AnnotationReport>  (
-    CLOSED {
-       (  $<AnnotationReport_tes> <type> @linkml:String ? ;
-          rdf:type [ <AnnotationReport> ] ?
-       )
-    } OR @<PlannotateAnnotationReport>
-)
-
-<AnnotationSource> CLOSED {
-    (  $<AnnotationSource_tes> (  &<Source_tes> ;
-          rdf:type [ schema1:CreateAction ] ? ;
-          <annotation_tool> [ <https://opencloning.github.io/OpenCloning_LinkML/AnnotationTool#plannotate> ] ;
-          <annotation_tool_version> @linkml:String ? ;
-          <annotation_report> @<AnnotationReport> *
-       ) ;
-       rdf:type [ <AnnotationSource> ]
     )
 }
 
@@ -359,28 +340,6 @@ linkml:Sparqlpath xsd:string
     )
 }
 
-<PlannotateAnnotationReport> CLOSED {
-    (  $<PlannotateAnnotationReport_tes> (  &<AnnotationReport_tes> ;
-          rdf:type [ <AnnotationReport> ] ? ;
-          <sseqid> @linkml:String ? ;
-          <start_location> @linkml:Integer ? ;
-          <end_location> @linkml:Integer ? ;
-          <strand> @linkml:Integer ? ;
-          <percent_identity> @linkml:Float ? ;
-          <full_length_of_feature_in_db> @linkml:Integer ? ;
-          <length_of_found_feature> @linkml:Integer ? ;
-          <percent_match_length> @linkml:Float ? ;
-          <fragment> @linkml:Boolean ? ;
-          <database> @linkml:String ? ;
-          <Feature> @linkml:String ? ;
-          <Type> @linkml:String ? ;
-          <Description> @linkml:String ? ;
-          <sequence> @linkml:String ?
-       ) ;
-       rdf:type [ <PlannotateAnnotationReport> ] ?
-    )
-}
-
 <PolymeraseExtensionSource> CLOSED {
     (  $<PolymeraseExtensionSource_tes> (  &<Source_tes> ;
           rdf:type [ schema1:CreateAction ] ?
@@ -532,9 +491,9 @@ linkml:Sparqlpath xsd:string
 }
 
 <Source>  (
-    @<AnnotationSource> OR @<AssemblySource> OR @<CollectionSource> OR @<DatabaseSource> OR @<ManuallyTypedSource> OR
-    @<OligoHybridizationSource> OR @<PolymeraseExtensionSource> OR @<RepositoryIdSource> OR @<ReverseComplementSource> OR
-    @<SequenceCutSource> OR @<UploadedFileSource>
+    @<AssemblySource> OR @<CollectionSource> OR @<DatabaseSource> OR @<ManuallyTypedSource> OR @<OligoHybridizationSource> OR
+    @<PolymeraseExtensionSource> OR @<RepositoryIdSource> OR @<ReverseComplementSource> OR @<SequenceCutSource> OR
+    @<UploadedFileSource>
 )
 
 <Source_struct> {

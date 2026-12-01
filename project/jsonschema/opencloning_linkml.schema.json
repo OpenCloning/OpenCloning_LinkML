@@ -5,7 +5,14 @@
             "description": "Represents the source of a sequence that is identified by an Addgene id",
             "properties": {
                 "addgene_sequence_type": {
-                    "$ref": "#/$defs/AddgeneSequenceType"
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/AddgeneSequenceType"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
                 },
                 "database_id": {
                     "description": "The id of an entity in a database",
@@ -79,115 +86,6 @@
                 "addgene-full"
             ],
             "title": "AddgeneSequenceType",
-            "type": "string"
-        },
-        "AnnotationReport": {
-            "additionalProperties": false,
-            "description": "Represents a report of an annotation step",
-            "properties": {
-                "type": {
-                    "description": "Designates the class",
-                    "enum": [
-                        "AnnotationReport"
-                    ],
-                    "type": [
-                        "string",
-                        "null"
-                    ]
-                }
-            },
-            "title": "AnnotationReport",
-            "type": "object"
-        },
-        "AnnotationSource": {
-            "additionalProperties": false,
-            "description": "Represents a computational step in which sequence features are annotated in a sequence",
-            "properties": {
-                "annotation_report": {
-                    "items": {
-                        "anyOf": [
-                            {
-                                "$ref": "#/$defs/AnnotationReport"
-                            },
-                            {
-                                "$ref": "#/$defs/PlannotateAnnotationReport"
-                            }
-                        ]
-                    },
-                    "type": [
-                        "array",
-                        "null"
-                    ]
-                },
-                "annotation_tool": {
-                    "$ref": "#/$defs/AnnotationTool"
-                },
-                "annotation_tool_version": {
-                    "description": "The version of the annotation tool",
-                    "type": [
-                        "string",
-                        "null"
-                    ]
-                },
-                "database_id": {
-                    "description": "The id of an entity in a database",
-                    "type": [
-                        "integer",
-                        "null"
-                    ]
-                },
-                "id": {
-                    "description": "A unique identifier for a thing",
-                    "type": "integer"
-                },
-                "input": {
-                    "description": "The inputs to this source. If the source represents external import of a sequence, it's empty.",
-                    "items": {
-                        "anyOf": [
-                            {
-                                "$ref": "#/$defs/SourceInput"
-                            },
-                            {
-                                "$ref": "#/$defs/AssemblyFragment"
-                            }
-                        ]
-                    },
-                    "type": [
-                        "array",
-                        "null"
-                    ]
-                },
-                "output_name": {
-                    "description": "Used to specify the name of the output sequence",
-                    "type": [
-                        "string",
-                        "null"
-                    ]
-                },
-                "type": {
-                    "description": "Designates the class",
-                    "enum": [
-                        "AnnotationSource"
-                    ],
-                    "type": [
-                        "string",
-                        "null"
-                    ]
-                }
-            },
-            "required": [
-                "annotation_tool",
-                "id"
-            ],
-            "title": "AnnotationSource",
-            "type": "object"
-        },
-        "AnnotationTool": {
-            "description": "",
-            "enum": [
-                "plannotate"
-            ],
-            "title": "AnnotationTool",
             "type": "string"
         },
         "AssemblyFragment": {
@@ -576,9 +474,6 @@
                                 "$ref": "#/$defs/PolymeraseExtensionSource"
                             },
                             {
-                                "$ref": "#/$defs/AnnotationSource"
-                            },
-                            {
                                 "$ref": "#/$defs/ReverseComplementSource"
                             },
                             {
@@ -720,9 +615,6 @@
                             "$ref": "#/$defs/PolymeraseExtensionSource"
                         },
                         {
-                            "$ref": "#/$defs/AnnotationSource"
-                        },
-                        {
                             "$ref": "#/$defs/ReverseComplementSource"
                         },
                         {
@@ -831,7 +723,14 @@
                     ]
                 },
                 "type": {
-                    "$ref": "#/$defs/CollectionOptionType",
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/CollectionOptionType"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ],
                     "description": "The type of the option, this is redundant with the type of the source, and could be removed."
                 },
                 "well": {
@@ -1866,10 +1765,7 @@
             "properties": {
                 "id": {
                     "description": "A unique identifier for a thing",
-                    "type": [
-                        "integer",
-                        "null"
-                    ]
+                    "type": "integer"
                 }
             },
             "required": [
@@ -2142,108 +2038,6 @@
                 "id"
             ],
             "title": "PCRSource",
-            "type": "object"
-        },
-        "PlannotateAnnotationReport": {
-            "additionalProperties": false,
-            "description": "Represents a report of an annotation step using Plannotate",
-            "properties": {
-                "Description": {
-                    "type": [
-                        "string",
-                        "null"
-                    ]
-                },
-                "Feature": {
-                    "type": [
-                        "string",
-                        "null"
-                    ]
-                },
-                "Type": {
-                    "type": [
-                        "string",
-                        "null"
-                    ]
-                },
-                "database": {
-                    "type": [
-                        "string",
-                        "null"
-                    ]
-                },
-                "end_location": {
-                    "type": [
-                        "integer",
-                        "null"
-                    ]
-                },
-                "fragment": {
-                    "type": [
-                        "boolean",
-                        "null"
-                    ]
-                },
-                "full_length_of_feature_in_db": {
-                    "type": [
-                        "integer",
-                        "null"
-                    ]
-                },
-                "length_of_found_feature": {
-                    "type": [
-                        "integer",
-                        "null"
-                    ]
-                },
-                "percent_identity": {
-                    "type": [
-                        "number",
-                        "null"
-                    ]
-                },
-                "percent_match_length": {
-                    "type": [
-                        "number",
-                        "null"
-                    ]
-                },
-                "sequence": {
-                    "type": [
-                        "string",
-                        "null"
-                    ]
-                },
-                "sseqid": {
-                    "type": [
-                        "string",
-                        "null"
-                    ]
-                },
-                "start_location": {
-                    "type": [
-                        "integer",
-                        "null"
-                    ]
-                },
-                "strand": {
-                    "type": [
-                        "integer",
-                        "null"
-                    ]
-                },
-                "type": {
-                    "description": "Designates the class",
-                    "enum": [
-                        "PlannotateAnnotationReport"
-                    ],
-                    "type": [
-                        "string",
-                        "null"
-                    ]
-                }
-            },
-            "title": "PlannotateAnnotationReport",
             "type": "object"
         },
         "PolymeraseExtensionSource": {
@@ -2814,6 +2608,31 @@
             "title": "SEVASource",
             "type": "object"
         },
+        "Sequence": {
+            "additionalProperties": false,
+            "description": "Represents a sequence",
+            "properties": {
+                "id": {
+                    "description": "A unique identifier for a thing",
+                    "type": "integer"
+                },
+                "type": {
+                    "description": "Designates the class",
+                    "enum": [
+                        "Sequence"
+                    ],
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "id"
+            ],
+            "title": "Sequence",
+            "type": "object"
+        },
         "SequenceCut": {
             "additionalProperties": false,
             "description": "Represents a cut in a DNA sequence",
@@ -3024,6 +2843,62 @@
                 "id"
             ],
             "title": "SnapGenePlasmidSource",
+            "type": "object"
+        },
+        "Source": {
+            "additionalProperties": false,
+            "description": "Represents the source of a sequence",
+            "properties": {
+                "database_id": {
+                    "description": "The id of an entity in a database",
+                    "type": [
+                        "integer",
+                        "null"
+                    ]
+                },
+                "id": {
+                    "description": "A unique identifier for a thing",
+                    "type": "integer"
+                },
+                "input": {
+                    "description": "The inputs to this source. If the source represents external import of a sequence, it's empty.",
+                    "items": {
+                        "anyOf": [
+                            {
+                                "$ref": "#/$defs/SourceInput"
+                            },
+                            {
+                                "$ref": "#/$defs/AssemblyFragment"
+                            }
+                        ]
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "output_name": {
+                    "description": "Used to specify the name of the output sequence",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "type": {
+                    "description": "Designates the class",
+                    "enum": [
+                        "Source"
+                    ],
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "id"
+            ],
+            "title": "Source",
             "type": "object"
         },
         "SourceInput": {
@@ -3304,7 +3179,7 @@
     "$id": "https://opencloning.github.io/OpenCloning_LinkML",
     "$schema": "https://json-schema.org/draft/2019-09/schema",
     "additionalProperties": true,
-    "metamodel_version": "1.7.0",
+    "metamodel_version": "1.12.0",
     "title": "OpenCloning_LinkML",
     "type": "object",
     "version": null
