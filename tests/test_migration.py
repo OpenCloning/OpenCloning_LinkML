@@ -537,6 +537,8 @@ class TestMigration(unittest.TestCase):
     def test_0_4_9_to_1_1_0_files(self):
         # Files of the annotated sequence (10) are moved to the PCR product (3), keeping their order.
         # A file with the same name as one of sequence 3 gets a suffix.
+        from opencloning_linkml.migrations.verification_files import verification_file_renames
+
         with open(os.path.join(test_folder, "migration/v1.0.0/plannotate_pcr.json"), "r") as f:
             data = json.load(f)
 
@@ -567,3 +569,117 @@ class TestMigration(unittest.TestCase):
                 (3, "pcr_product_2.ab1"),
             ],
         )
+        # So the files of a zip get distinct names
+        self.assertEqual(
+            verification_file_renames(data, migrated_data),
+            {
+                "verification-10-annotated.ab1": "verification-3-annotated.ab1",
+                "verification-10-same_name.ab1": "verification-3-same_name_2.ab1",
+                "verification-10-pcr_product.ab1": "verification-3-pcr_product_2.ab1",
+            },
+        )
+
+    def test_migrations_keep_files(self):
+        """Migrations never add, remove or reorder associated files (see verification_files.py)."""
+        from opencloning_linkml.migrations.verification_files import verification_file_renames
+
+        for file in glob.glob(os.path.join(test_folder, "migration/**/*.json"), recursive=True):
+            with self.subTest(file=os.path.relpath(file, test_folder)):
+                with open(file, "r") as f:
+                    data = json.load(f)
+                migrated_data = migrate(data)
+                # Raises if the number of files changed
+                verification_file_renames(data, migrated_data)
+                old_files = data.get("files") or []
+                new_files = migrated_data.get("files") or []
+                for old_file, new_file in zip(old_files, new_files):
+                    self.assertEqual(old_file.get("alignment"), new_file.get("alignment"))
+
+    def test_verification_file_renames_different_number_of_files(self):
+        from opencloning_linkml.migrations.verification_files import verification_file_renames
+
+        file = {"sequence_id": 1, "file_name": "a.ab1"}
+        with self.assertRaises(ValueError):
+            verification_file_renames({"files": [file]}, {"files": []})
+
+    def test_migration_script_zip(self):
+        """Zip files from OpenCloning: the cloning strategy is migrated and the verification files renamed."""
+        import zipfile
+
+        from opencloning_linkml._version import __version__
+
+        def read_zip(path):
+            with zipfile.ZipFile(path) as zip_file:
+                return {name: zip_file.read(name) for name in zip_file.namelist()}
+
+        examples = {
+            # 0.3.0a0: the sequence with the files gets id 1 instead of 2
+            "cloning_strategy_with_sequencing_v0.3.zip": {
+                "verification-2-BZO902_13409020_13409020.ab1": "verification-1-BZO902_13409020_13409020.ab1",
+                "verification-2-BZO903_13409037_13409037.ab1": "verification-1-BZO903_13409037_13409037.ab1",
+                "verification-2-BZO904_13409044_13409044.ab1": "verification-1-BZO904_13409044_13409044.ab1",
+            },
+            # 0.4.4: the ids do not change
+            "3seqs_with_sequencing_v0.4.4.zip": {},
+        }
+        for example, expected_renames in examples.items():
+            with self.subTest(example=example), tempfile.TemporaryDirectory() as tmp_dir:
+                zip_path = os.path.join(tmp_dir, "strategy.zip")
+                shutil.copy(os.path.join(test_folder, "migration/zip", example), zip_path)
+                # Entries in subfolders (e.g. added by Mac) are copied as they are
+                with zipfile.ZipFile(zip_path, "a") as zip_file:
+                    zip_file.writestr("__MACOSX/._cloning_strategy.json", b"mac metadata")
+                original_entries = read_zip(zip_path)
+                json_name = next(name for name in original_entries if name.endswith(".json"))
+
+                with patch("builtins.print") as mock_print:
+                    migrate_script_main(zip_path, backup=True, target_version=None)
+                    mock_print.assert_any_call(f"Migrated {zip_path} to version {__version__}")
+
+                # The backup is the original zip, and no temporary files are left
+                self.assertEqual(read_zip(os.path.join(tmp_dir, "strategy_backup.zip")), original_entries)
+                self.assertEqual(sorted(os.listdir(tmp_dir)), ["strategy.zip", "strategy_backup.zip"])
+
+                migrated_entries = read_zip(zip_path)
+                migrated_data = json.loads(migrated_entries.pop(json_name))
+                self.assertEqual(migrated_data["schema_version"], __version__)
+                # The verification files match the migrated cloning strategy, with the same content
+                expected_entries = {
+                    expected_renames.get(name, name): content
+                    for name, content in original_entries.items()
+                    if name != json_name
+                }
+                self.assertEqual(migrated_entries, expected_entries)
+                self.assertEqual(
+                    sorted(f"verification-{f['sequence_id']}-{f['file_name']}" for f in migrated_data["files"]),
+                    sorted(name for name in migrated_entries if name.startswith("verification-")),
+                )
+
+                # Migrating again does nothing, and backups are skipped
+                backup_path = os.path.join(tmp_dir, "strategy_backup.zip")
+                with patch("builtins.print") as mock_print:
+                    migrate_script_main(zip_path, backup=True, target_version=None)
+                    mock_print.assert_any_call(f"No migration needed for {zip_path}")
+                    migrate_script_main(backup_path, backup=True, target_version=None)
+                    mock_print.assert_any_call(f"Skipping {backup_path} because it is a backup file")
+
+    def test_migration_script_invalid_zip(self):
+        """Zip files that OpenCloning would not load are not migrated, and are left untouched."""
+        examples = {
+            "zip_no_json.zip": "exactly one .json file",
+            "zip_missing_files.zip": "File verification-2-BZO904_13409044_13409044.ab1 not found in zip.",
+            "zip_extra_files.zip": "File verification-2-BZO902_13409020_13409020.ab1 found in zip but not in cloning strategy.",
+        }
+        for example, message in examples.items():
+            with self.subTest(example=example), tempfile.TemporaryDirectory() as tmp_dir:
+                zip_path = os.path.join(tmp_dir, "strategy.zip")
+                shutil.copy(os.path.join(test_folder, "migration/zip", example), zip_path)
+                with open(zip_path, "rb") as f:
+                    original_bytes = f.read()
+                with self.assertRaises(ValueError) as context:
+                    migrate_script_main(zip_path, backup=True, target_version=None)
+                self.assertIn(message, str(context.exception))
+                # The original is untouched, and no backup or temporary file is written
+                with open(zip_path, "rb") as f:
+                    self.assertEqual(f.read(), original_bytes)
+                self.assertEqual(os.listdir(tmp_dir), ["strategy.zip"])
