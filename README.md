@@ -47,6 +47,8 @@ just testdoc      # build the docs and serve them locally
 just              # list all recipes
 ```
 
+Pre-commit hooks (ruff, yamllint, ...) can be enabled with `uv run pre-commit install`.
+
 ### Creating a migration
 
 To add a migration from version `X.Y.Z` to a new version `A.B.C`, follow these steps:
