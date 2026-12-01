@@ -11,6 +11,21 @@ from unittest.mock import patch
 test_folder = os.path.dirname(__file__)
 
 
+def added_db_xrefs(original: str, migrated: str) -> dict[str, str]:
+    """The db_xref lines added by the migration, as {feature header: db_xref}. Fails if anything else changed."""
+    migrated_lines = migrated.split("\n")
+    added = {}
+    kept = []
+    for i, line in enumerate(migrated_lines):
+        if line.strip().startswith("/db_xref=") and line not in original.split("\n"):
+            header = next(migrated_lines[j] for j in range(i, -1, -1) if not migrated_lines[j].startswith(" " * 21))
+            added[" ".join(header.split())] = line.strip()
+        else:
+            kept.append(line)
+    assert "\n".join(kept) == original, "The migration changed more than adding db_xref lines"
+    return added
+
+
 class TestMigration(unittest.TestCase):
     def test_0_2_6_1_to_0_2_8(self):
         from opencloning_linkml.migrations.model_archive.v0_2_6_1 import CloningStrategy as old_CloningStrategy
@@ -280,7 +295,14 @@ class TestMigration(unittest.TestCase):
         self.assertEqual(sources[1]["file_name"], "pFA6a-kanMX6.fasta")
 
         # Its output is now the annotated sequence
-        self.assertEqual(sequences[1]["file_content"], annotated_file_content)
+        # with the ids of the hits as db_xrefs
+        self.assertEqual(
+            added_db_xrefs(annotated_file_content, sequences[1]["file_content"]),
+            {
+                "ncRNA 649..753": '/db_xref="RFAM:RF00106"',
+                "CDS 2374..2463": '/db_xref="UniProtKB/Swiss-Prot:Q75BD5"',
+            },
+        )
 
         # Sources that used the annotated sequence now point to the original id
         self.assertEqual(sources[5]["type"], "ReverseComplementSource")
@@ -365,7 +387,70 @@ class TestMigration(unittest.TestCase):
 
         # The output of the PCR is now the annotated sequence
         self.assertEqual(sequences[2]["file_content"], old_sequences[2]["file_content"])
-        self.assertEqual(sequences[3]["file_content"], old_sequences[10]["file_content"])
+        self.assertEqual(
+            added_db_xrefs(old_sequences[10]["file_content"], sequences[3]["file_content"]),
+            {
+                "CDS 489..2258": '/db_xref="UniProtKB/Swiss-Prot:Q9HDY1"',
+                "CDS 19..447": '/db_xref="UniProtKB/Swiss-Prot:Q9HDY1"',
+            },
+        )
+
+    def test_0_4_9_to_1_1_0_add_db_xrefs(self):
+        from opencloning_linkml.migrations.transformations.v0_4_9_to_v1_1_0 import add_db_xrefs
+
+        genbank = "\n".join(
+            [
+                "LOCUS       test                      10 bp    DNA     circular SYN 01-DEC-2026",
+                "FEATURES             Location/Qualifiers",
+                "     CDS             complement(join(9..10,1..2))",
+                '                     /note="pLannotate"',
+                '                     /label="X (fragment)"',
+                '                     /database="swissprot"',
+                "     CDS             3..5",
+                '                     /label="Y"',
+                '                     /database="snapgene"',
+                "ORIGIN",
+                "        1 acgtacgtac",
+                "//",
+            ]
+        )
+        report = {
+            "sseqid": "P12345",
+            "start_location": 8,
+            "end_location": 2,
+            "strand": -1,
+            "database": "swissprot",
+            "Feature": "X",
+            "Description": "",
+        }
+        # Spans the origin on the minus strand
+        result = add_db_xrefs(genbank, [report])
+        self.assertEqual(
+            added_db_xrefs(genbank, result),
+            {"CDS complement(join(9..10,1..2))": '/db_xref="UniProtKB/Swiss-Prot:P12345"'},
+        )
+        # Applying it again does not duplicate it
+        self.assertEqual(add_db_xrefs(result, [report]), result)
+        # No db_xref without a matching feature (strand, location, database or label)
+        for change in [
+            {"strand": 1},
+            {"start_location": 7},
+            {"database": "Rfam", "Description": "Accession: RF00001 - 5S rRNA"},
+            {"Feature": "Z"},
+        ]:
+            self.assertEqual(add_db_xrefs(genbank, [{**report, **change}]), genbank)
+        # Hits from databases without public accessions are skipped
+        snapgene_report = {
+            **report,
+            "start_location": 2,
+            "end_location": 5,
+            "strand": 1,
+            "database": "snapgene",
+            "Feature": "Y",
+        }
+        self.assertEqual(add_db_xrefs(genbank, [snapgene_report]), genbank)
+        # Content that is not GenBank is returned as is
+        self.assertEqual(add_db_xrefs(">seq\nACGT", [report]), ">seq\nACGT")
 
     def test_migration_script(self):
 
