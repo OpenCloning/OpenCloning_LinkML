@@ -34,7 +34,7 @@ See the README for the steps to add one. Things that are not obvious:
 
 - `MIGRATIONS` in `migrations/__init__.py` lists steps `(start, end, function)`. A step applies to data whose version is
   in `[start, end)`. Releases that did not need a migration have no step, so a new step must start at the end of the
-  previous one (e.g. `0.4.9 -> 1.1.0`, since 1.0.0 only added classes), not at the previous release.
+  previous one (e.g. `0.4.9 -> 2.0.0`, since 1.0.0 only added classes), not at the previous release.
 - `migrate(data)` without a target version (what the backend calls, in
   `python/packages/opencloning/src/opencloning/utils.py`) applies every step, so that development builds (version
   `X.Y.Z.postN.devM`, older than the last step) also migrate.
@@ -58,7 +58,7 @@ See the README for the steps to add one. Things that are not obvious:
 
 ## Annotations (pLannotate)
 
-- `AnnotationSource` was removed (1.1.0): pLannotate writes its results as features of the annotated sequence, so the
+- `AnnotationSource` was removed (2.0.0): pLannotate writes its results as features of the annotated sequence, so the
   annotated sequence takes the place of its input. Its output only has pLannotate's features (those that the input
   already had are not kept); this is accepted, and a frontend option to keep them is planned.
 - pLannotate's GenBank features have `label`, `database`, `identity`, `match_length`, `fragment` and `other`, but not

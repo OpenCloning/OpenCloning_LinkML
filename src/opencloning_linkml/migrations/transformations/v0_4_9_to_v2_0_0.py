@@ -1,5 +1,5 @@
 """
-Migrate data from version 0.4.9 to 1.1.0: AnnotationSource is removed from the model.
+Migrate data from version 0.4.9 to 2.0.0: AnnotationSource is removed from the model.
 
 Version 1.0.0 only added classes to 0.4.9, so data from both versions is validated with the
 1.0.0 model.
@@ -27,7 +27,7 @@ if TYPE_CHECKING:
     from Bio.SeqFeature import SeqFeature
 
 from ..model_archive.v1_0_0 import CloningStrategy as old_CloningStrategy
-from ..model_archive.v1_1_0 import CloningStrategy as new_CloningStrategy
+from ..model_archive.v2_0_0 import CloningStrategy as new_CloningStrategy
 
 
 def report_db_xref(report: dict) -> str | None:
@@ -103,7 +103,7 @@ def unique_file_name(file: dict, files: list[dict]) -> str:
     return name
 
 
-def migrate_0_4_9_to_1_1_0(data: dict) -> dict:
+def migrate_0_4_9_to_2_0_0(data: dict) -> dict:
     data = old_CloningStrategy.model_validate(data).model_dump()
     sources = {s["id"]: s for s in data["sources"]}
     sequences = {s["id"]: s for s in data["sequences"]}

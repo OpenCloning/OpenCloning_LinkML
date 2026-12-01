@@ -277,22 +277,22 @@ class TestMigration(unittest.TestCase):
         with self.assertRaises(ValidationError):
             CloningStrategy.model_validate(data)
 
-    def test_0_4_9_to_1_1_0_AnnotationSource(self):
+    def test_0_4_9_to_2_0_0_AnnotationSource(self):
         # File: sequence 1 (UploadedFileSource 1) -> AnnotationSource 2 -> sequence 2 -> ReverseComplementSource 5
         # After migration: the annotated sequence becomes the output of UploadedFileSource 1 (so it takes id 1),
         # the unannotated sequence 1 and AnnotationSource 2 are dropped, and ReverseComplementSource 5 takes
         # sequence 1 as input.
-        from opencloning_linkml.migrations.model_archive.v1_1_0 import CloningStrategy as new_CloningStrategy
+        from opencloning_linkml.migrations.model_archive.v2_0_0 import CloningStrategy as new_CloningStrategy
 
         with open(os.path.join(test_folder, "migration/v1.0.0/plannotate_uploaded_file.json"), "r") as f:
             data = json.load(f)
         annotated_file_content = next(s["file_content"] for s in data["sequences"] if s["id"] == 2)
         reverse_complement_file_content = next(s["file_content"] for s in data["sequences"] if s["id"] == 5)
 
-        migrated_data = migrate(data, "1.1.0")
+        migrated_data = migrate(data, "2.0.0")
         # Passes the validation
         new_CloningStrategy.model_validate(migrated_data)
-        self.assertEqual(migrated_data["schema_version"], "1.1.0")
+        self.assertEqual(migrated_data["schema_version"], "2.0.0")
 
         sources = {s["id"]: s for s in migrated_data["sources"]}
         sequences = {s["id"]: s for s in migrated_data["sequences"]}
@@ -322,13 +322,13 @@ class TestMigration(unittest.TestCase):
 
         # Data from 0.4.9 (no 0.4.9 -> 1.0.0 step) also goes through this migration
         data["schema_version"] = "0.4.9"
-        self.assertEqual(migrate(data, "1.1.0"), migrated_data)
+        self.assertEqual(migrate(data, "2.0.0"), migrated_data)
 
-    def test_0_4_9_to_1_1_0_chained_AnnotationSource(self):
+    def test_0_4_9_to_2_0_0_chained_AnnotationSource(self):
         # Sequence 1 annotated twice (2, then 3). Sequence 2 is used by source 4, sequence 3 has a file
         # and the last annotation has an output_name. Everything should point to sequence 1, which has
         # the content of sequence 3.
-        from opencloning_linkml.migrations.model_archive.v1_1_0 import CloningStrategy as new_CloningStrategy
+        from opencloning_linkml.migrations.model_archive.v2_0_0 import CloningStrategy as new_CloningStrategy
 
         with open(os.path.join(test_folder, "migration/v1.0.0/plannotate_uploaded_file.json"), "r") as f:
             example = json.load(f)
@@ -357,7 +357,7 @@ class TestMigration(unittest.TestCase):
             ],
         }
 
-        migrated_data = migrate(data, "1.1.0")
+        migrated_data = migrate(data, "2.0.0")
         new_CloningStrategy.model_validate(migrated_data)
         sources = {s["id"]: s for s in migrated_data["sources"]}
         sequences = {s["id"]: s for s in migrated_data["sequences"]}
@@ -369,19 +369,19 @@ class TestMigration(unittest.TestCase):
         self.assertEqual(sources[4]["input"], [{"type": "SourceInput", "sequence": 1}])
         self.assertEqual(migrated_data["files"][0]["sequence_id"], 1)
 
-    def test_0_4_9_to_1_1_0_AnnotationSource_on_cloning_output(self):
+    def test_0_4_9_to_2_0_0_AnnotationSource_on_cloning_output(self):
         # The annotated sequence is the output of a cloning step, not an imported sequence:
         # GenomeCoordinatesSource 2 -> PCRSource 3 (primers 8 and 9) -> AnnotationSource 10 (last step).
         # The annotation source is listed first, and the ids are not consecutive.
         # After migration, sequence 3 (output of the PCR) is the annotated sequence.
-        from opencloning_linkml.migrations.model_archive.v1_1_0 import CloningStrategy as new_CloningStrategy
+        from opencloning_linkml.migrations.model_archive.v2_0_0 import CloningStrategy as new_CloningStrategy
 
         with open(os.path.join(test_folder, "migration/v1.0.0/plannotate_pcr.json"), "r") as f:
             data = json.load(f)
         old_sources = {s["id"]: s for s in data["sources"]}
         old_sequences = {s["id"]: s for s in data["sequences"]}
 
-        migrated_data = migrate(data, "1.1.0")
+        migrated_data = migrate(data, "2.0.0")
         new_CloningStrategy.model_validate(migrated_data)
 
         sources = {s["id"]: s for s in migrated_data["sources"]}
@@ -406,8 +406,8 @@ class TestMigration(unittest.TestCase):
             },
         )
 
-    def test_0_4_9_to_1_1_0_add_db_xrefs(self):
-        from opencloning_linkml.migrations.transformations.v0_4_9_to_v1_1_0 import add_db_xrefs
+    def test_0_4_9_to_2_0_0_add_db_xrefs(self):
+        from opencloning_linkml.migrations.transformations.v0_4_9_to_v2_0_0 import add_db_xrefs
 
         genbank = "\n".join(
             [
@@ -463,8 +463,8 @@ class TestMigration(unittest.TestCase):
         # Content that is not GenBank is returned as is
         self.assertEqual(add_db_xrefs(">seq\nACGT", [report]), ">seq\nACGT")
 
-    def test_0_4_9_to_1_1_0_without_biopython(self):
-        from opencloning_linkml.migrations.transformations.v0_4_9_to_v1_1_0 import add_db_xrefs
+    def test_0_4_9_to_2_0_0_without_biopython(self):
+        from opencloning_linkml.migrations.transformations.v0_4_9_to_v2_0_0 import add_db_xrefs
 
         report = {"database": "snapgene", "sseqid": "KanR_(4)", "Description": ""}
         with patch.dict("sys.modules", {"Bio": None}):
@@ -534,7 +534,7 @@ class TestMigration(unittest.TestCase):
             self.assertEqual(data["backend_version"], None)
             self.assertEqual(data["frontend_version"], None)
 
-    def test_0_4_9_to_1_1_0_files(self):
+    def test_0_4_9_to_2_0_0_files(self):
         # Files of the annotated sequence (10) are moved to the PCR product (3), keeping their order.
         # A file with the same name as one of sequence 3 gets a suffix.
         from opencloning_linkml.migrations.verification_files import verification_file_renames
@@ -558,7 +558,7 @@ class TestMigration(unittest.TestCase):
             sequencing_file(10, "same_name.ab1"),
             sequencing_file(10, "pcr_product.ab1"),
         ]
-        migrated_data = migrate(data, "1.1.0")
+        migrated_data = migrate(data, "2.0.0")
         self.assertEqual(
             [(f["sequence_id"], f["file_name"]) for f in migrated_data["files"]],
             [

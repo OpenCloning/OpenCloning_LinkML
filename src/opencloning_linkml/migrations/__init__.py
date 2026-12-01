@@ -11,7 +11,7 @@ from .transformations.v0_2_8_to_v0_2_9 import migrate_0_2_8_to_0_2_9
 from .transformations.v0_2_9_to_v_0_4_0 import migrate_0_2_9_to_0_4_0
 from .transformations.v0_4_0_to_v0_4_6 import migrate_0_4_0_to_0_4_6
 from .transformations.v0_4_6_to_v0_4_9 import migrate_0_4_6_to_0_4_9
-from .transformations.v0_4_9_to_v1_1_0 import migrate_0_4_9_to_1_1_0
+from .transformations.v0_4_9_to_v2_0_0 import migrate_0_4_9_to_2_0_0
 
 # Version assumed for data without a "schema_version" field (it was added in 0.2.8)
 DEFAULT_SCHEMA_VERSION = "0.2.6.1"
@@ -27,7 +27,7 @@ MIGRATIONS: list[MigrationStep] = [
     ("0.2.9", "0.4.0", migrate_0_2_9_to_0_4_0),
     ("0.4.0", "0.4.6", migrate_0_4_0_to_0_4_6),
     ("0.4.6", "0.4.9", migrate_0_4_6_to_0_4_9),
-    ("0.4.9", "1.1.0", migrate_0_4_9_to_1_1_0),
+    ("0.4.9", "2.0.0", migrate_0_4_9_to_2_0_0),
 ]
 
 
@@ -64,7 +64,7 @@ def migrate(data: dict[str, Any], target_version: str | None = None) -> dict[str
     result = copy.deepcopy(data)
     for start_version, end_version, migration_func in MIGRATIONS:
         # When migrating to the latest version, all steps apply, also when the package version
-        # is a development version older than the last step (e.g. 1.0.0.post5.dev0 before 1.1.0 is released)
+        # is a development version older than the last step (e.g. 1.0.0.post5.dev0 before 2.0.0 is released)
         if not use_latest and Version(end_version) > Version(target_version):
             break
         if Version(start_version) <= Version(current_version) < Version(end_version):
