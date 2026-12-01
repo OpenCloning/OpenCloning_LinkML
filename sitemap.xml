@@ -1,803 +1,647 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/AddgeneIdSource/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/about/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/AddgeneSequenceType/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/AnnotationReport/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/AddgeneIdSource/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/AnnotationSource/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/AddgeneSequenceType/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/AnnotationTool/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/AnnotationReport/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/AssemblyFragment/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/AnnotationSource/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/AssemblySource/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/AnnotationTool/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/AssociatedFile/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/AssemblyFragment/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/AssociatedFileType/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/AssemblySource/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/BenchlingUrlSource/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/AssociatedFile/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/Boolean/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/AssociatedFileType/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/CRISPRSource/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/BenchlingUrlSource/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/CloningStrategy/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/Boolean/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/Collection/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/CRISPRSource/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/CollectionOption/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/CloningStrategy/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/CollectionOptionInfo/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/Collection/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/CollectionOptionType/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/CollectionOption/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/CollectionSource/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/CollectionOptionInfo/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/CreLoxRecombinationSource/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/CollectionOptionType/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/Curie/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/CollectionSource/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/DatabaseSource/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/CreLoxRecombinationSource/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/Date/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/Curie/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/DateOrDatetime/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/DatabaseSource/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/Datetime/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/Date/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/Decimal/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/DateOrDatetime/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/Description/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/Datetime/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/Double/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/Decimal/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/EuroscarfSource/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/Description/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/Feature/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/Double/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/Float/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/EuroscarfSource/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/GatewayReactionType/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/Feature/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/GatewaySource/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/Float/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/GenomeCoordinatesSource/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/GatewayReactionType/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/GibsonAssemblySource/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/GatewaySource/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/HomologousRecombinationSource/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/GenomeCoordinatesSource/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/IGEMSource/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/GibsonAssemblySource/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/InFusionSource/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/HomologousRecombinationSource/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/InVivoAssemblySource/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/IGEMSource/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/Integer/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/InFusionSource/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/Jsonpath/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/InVivoAssemblySource/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/Jsonpointer/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/Integer/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/LigationSource/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/Jsonpath/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/ManuallyTypedSequence/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/Jsonpointer/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/ManuallyTypedSource/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/LigationSource/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/NCBISequenceSource/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/ManuallyTypedSequence/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/NamedThing/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/ManuallyTypedSource/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/Ncname/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/NCBISequenceSource/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/Nodeidentifier/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/NamedThing/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/Objectidentifier/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/Ncname/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/OligoHybridizationSource/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/Nodeidentifier/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/OpenCloning_LinkML/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/Objectidentifier/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/OpenDNACollectionsSource/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/OligoHybridizationSource/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/OverlapExtensionPCRLigationSource/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/OpenCloning_LinkML/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/PCRSource/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/OpenDNACollectionsSource/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/PlannotateAnnotationReport/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/OverlapExtensionPCRLigationSource/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/PolymeraseExtensionSource/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/PCRSource/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/Primer/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/PlannotateAnnotationReport/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/Recombinase/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/PolymeraseExtensionSource/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/RecombinaseSource/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/Primer/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/RepositoryIdSource/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/Recombinase/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/RestrictionAndLigationSource/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/RecombinaseSource/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/RestrictionEnzymeDigestionSource/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/RepositoryIdSource/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/RestrictionSequenceCut/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/RestrictionAndLigationSource/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/ReverseComplementSource/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/RestrictionEnzymeDigestionSource/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/SEVASource/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/RestrictionSequenceCut/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/Sequence/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/ReverseComplementSource/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/SequenceCut/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/SEVASource/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/SequenceCutSource/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/Sequence/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/SequenceFileFormat/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/SequenceCut/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/SequenceRange/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/SequenceCutSource/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/SequencingFile/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/SequenceFileFormat/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/SimpleSequenceLocation/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/SequenceRange/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/SnapGenePlasmidSource/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/SequencingFile/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/Source/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/SimpleSequenceLocation/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/SourceInput/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/SnapGenePlasmidSource/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/Sparqlpath/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/Source/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/String/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/SourceInput/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/TemplateSequence/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/Sparqlpath/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/TextFileSequence/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/String/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/Time/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/TemplateSequence/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/Type/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/TextFileSequence/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/UploadedFileSource/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/Time/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/Uri/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/Type/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/Uriorcurie/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/UploadedFileSource/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/VersionNumber/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/Uri/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/WekWikGeneIdSource/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/Uriorcurie/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/about/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/VersionNumber/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/add_primer_features/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/WekWikGeneIdSource/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/addgene_sequence_type/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/add_primer_features/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/alignment/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/addgene_sequence_type/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/annotation_report/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/alignment/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/annotation_tool/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/annotation_report/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/annotation_tool_version/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/annotation_tool/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/assembly_accession/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/annotation_tool_version/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/backend_version/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/assembly_accession/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/category_id/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/backend_version/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/circular/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/category_id/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/circularize/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/circular/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/coordinates/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/circularize/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/cut_watson/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/coordinates/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/database/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/cut_watson/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/database_id/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/database/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/description/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/database_id/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/end_location/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/description/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/file_content/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/end_location/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/file_name/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/file_content/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/file_type/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/file_name/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/files/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/file_type/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/fragment/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/files/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/frontend_version/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/fragment/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/full_length_of_feature_in_db/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/frontend_version/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/gene_id/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/full_length_of_feature_in_db/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/greedy/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/gene_id/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/id/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/greedy/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/image/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/id/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/index_in_file/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/image/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/info/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/index_in_file/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/input/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/info/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/left_edge/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/input/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/left_location/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/left_edge/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/length_of_found_feature/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/left_location/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/locus_tag/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/length_of_found_feature/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/name/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/locus_tag/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/options/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/name/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/output_name/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/options/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/overhang/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/output_name/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/overhang_crick_3prime/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/overhang/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/overhang_watson_3prime/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/overhang_crick_3prime/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/percent_identity/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/overhang_watson_3prime/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/percent_match_length/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/percent_identity/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/primer_design/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/percent_match_length/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/primers/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/primer_design/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/reaction_type/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/primers/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/recombinases/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/reaction_type/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/repository_id/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/recombinases/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/resistance/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/repository_id/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/restriction_enzyme/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/resistance/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/restriction_enzymes/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/restriction_enzyme/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/reverse_complemented/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/restriction_enzymes/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/right_edge/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/reverse_complemented/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/right_location/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/right_edge/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/schema_version/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/right_location/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/sequence/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/schema_version/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/sequence_file_format/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/sequence/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/sequence_file_url/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/sequence_file_format/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/sequence_id/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/sequence_file_url/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/sequences/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/sequence_id/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/site1/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/sequences/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/site1_name/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/site1/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/site2/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/site1_name/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/site2_name/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/site2/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/source/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/site2_name/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/sources/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/source/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/sseqid/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/sources/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/start_location/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/sseqid/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/strand/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/start_location/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/title/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/strand/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/type/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/title/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
     <url>
-         <loc>https://genestorian.github.io/OpenCloning_LinkML/well/</loc>
-         <lastmod>2026-03-05</lastmod>
-         <changefreq>daily</changefreq>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/type/</loc>
+         <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
+         <loc>https://opencloning.github.io/OpenCloning_LinkML/elements/well/</loc>
+         <lastmod>2026-12-01</lastmod>
     </url>
 </urlset>
