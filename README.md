@@ -53,7 +53,7 @@ Pre-commit hooks (ruff, yamllint, ...) can be enabled with `uv run pre-commit in
 
 To add a migration from version `X.Y.Z` to a new version `A.B.C`, follow these steps:
 
-1. **Archive the current model**: Save a copy of the current Pydantic model to `src/opencloning_linkml/migrations/model_archive/vA_B_C.py`. This file should contain the complete model classes for version `A.B.C` (typically copied from `src/opencloning_linkml/datamodel/_models.py` after generating the new version).
+1. **Archive the current model**: After generating the model for the new version (`just gen-project`), run `just archive-model A.B.C`. This saves a copy of `src/opencloning_linkml/datamodel/_models.py` to `src/opencloning_linkml/migrations/model_archive/vA_B_C.py`, without the LinkML metadata (which the migrations don't need).
 
 2. **Create the transformation file**: Create a new file `src/opencloning_linkml/migrations/transformations/vX_Y_Z_to_vA_B_C.py` with a migration function
 

@@ -21,3 +21,9 @@ get-test-data:
 gen-merged-schema:
   mkdir -p {{dest}}/linkml
   uv run gen-linkml --mergeimports -o {{dest}}/linkml/{{schema_name}}.merged.linkml.yaml {{source_schema_path}}
+
+# Archive the current pydantic model (without LinkML metadata) for migrations, e.g. `just archive-model 0.5.0`
+[group('opencloning')]
+archive-model version:
+  uv run python strip_model_metadata.py {{pymodel}}/_models.py src/{{schema_name}}/migrations/model_archive/v{{replace(version, ".", "_")}}.py
+  uv run ruff format src/{{schema_name}}/migrations/model_archive/v{{replace(version, ".", "_")}}.py
