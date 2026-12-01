@@ -43,5 +43,4 @@ if __name__ == "__main__":
     args = parser.parse_args()
 
     for input_file in args.input_files:
-
         main(input_file, not args.no_backup, args.target_version)
