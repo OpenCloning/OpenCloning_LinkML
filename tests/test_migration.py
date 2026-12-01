@@ -215,6 +215,14 @@ class TestMigration(unittest.TestCase):
             self.assertEqual(migrated_data["sources"][0]["options"][i]["source"]["type"], "AddgeneIdSource")
             self.assertNotIn("repository_name", migrated_data["sources"][0]["options"][i]["source"])
 
+    def test_newer_version_than_target(self):
+        with open(os.path.join(test_folder, "migration/v0.4.9/collection.json"), "r") as f:
+            data = json.load(f)
+        data["schema_version"] = "0.4.9"
+        with self.assertRaises(ValueError) as context:
+            migrate(data, "0.4.6")
+        self.assertIn("newer than the target version", str(context.exception))
+
     def test_migration_script(self):
 
         with tempfile.TemporaryDirectory() as tmp_dir:

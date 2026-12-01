@@ -59,7 +59,7 @@ To add a migration from version `X.Y.Z` to a new version `A.B.C`, follow these s
 
 3. **Register the migration**: Add the migration to `src/opencloning_linkml/migrations/__init__.py`:
    - Import the migration function: `from .transformations.vX_Y_Z_to_vA_B_C import migrate_X_Y_Z_to_A_B_C`
-   - Add it to the `load_migrations()` return dictionary: `("X.Y.Z", "A.B.C"): migrate_X_Y_Z_to_A_B_C`
+   - Append it to the end of the `MIGRATIONS` list: `("X.Y.Z", "A.B.C", migrate_X_Y_Z_to_A_B_C)`
 
 4. **Add a test**: Add a test to `tests/test_migration.py` to ensure the migration works as expected.
 
