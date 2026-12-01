@@ -11,18 +11,29 @@ from unittest.mock import patch
 test_folder = os.path.dirname(__file__)
 
 
-def added_db_xrefs(original: str, migrated: str) -> dict[str, str]:
-    """The db_xref lines added by the migration, as {feature header: db_xref}. Fails if anything else changed."""
-    migrated_lines = migrated.split("\n")
+def added_db_xrefs(original: str, migrated: str) -> dict[str, list[str]]:
+    """The db_xrefs added by the migration, as {"type location": db_xrefs}. Fails if anything else changed."""
+    from io import StringIO
+
+    from Bio import SeqIO
+
+    original_record = SeqIO.read(StringIO(original), "genbank")
+    migrated_record = SeqIO.read(StringIO(migrated), "genbank")
+    assert migrated_record.seq == original_record.seq
+    assert migrated_record.name == original_record.name
+    assert len(migrated_record.features) == len(original_record.features)
     added = {}
-    kept = []
-    for i, line in enumerate(migrated_lines):
-        if line.strip().startswith("/db_xref=") and line not in original.split("\n"):
-            header = next(migrated_lines[j] for j in range(i, -1, -1) if not migrated_lines[j].startswith(" " * 21))
-            added[" ".join(header.split())] = line.strip()
-        else:
-            kept.append(line)
-    assert "\n".join(kept) == original, "The migration changed more than adding db_xref lines"
+    for original_feature, migrated_feature in zip(original_record.features, migrated_record.features):
+        assert migrated_feature.type == original_feature.type
+        assert migrated_feature.location == original_feature.location
+        original_db_xrefs = original_feature.qualifiers.get("db_xref", [])
+        new_db_xrefs = [x for x in migrated_feature.qualifiers.get("db_xref", []) if x not in original_db_xrefs]
+        assert {**migrated_feature.qualifiers, "db_xref": original_db_xrefs} == {
+            **original_feature.qualifiers,
+            "db_xref": original_db_xrefs,
+        }
+        if new_db_xrefs:
+            added[f"{migrated_feature.type} {migrated_feature.location}"] = new_db_xrefs
     return added
 
 
@@ -299,8 +310,8 @@ class TestMigration(unittest.TestCase):
         self.assertEqual(
             added_db_xrefs(annotated_file_content, sequences[1]["file_content"]),
             {
-                "ncRNA 649..753": '/db_xref="RFAM:RF00106"',
-                "CDS 2374..2463": '/db_xref="UniProtKB/Swiss-Prot:Q75BD5"',
+                "ncRNA [648:753](+)": ["RFAM:RF00106"],
+                "CDS [2373:2463](+)": ["UniProtKB/Swiss-Prot:Q75BD5"],
             },
         )
 
@@ -390,8 +401,8 @@ class TestMigration(unittest.TestCase):
         self.assertEqual(
             added_db_xrefs(old_sequences[10]["file_content"], sequences[3]["file_content"]),
             {
-                "CDS 489..2258": '/db_xref="UniProtKB/Swiss-Prot:Q9HDY1"',
-                "CDS 19..447": '/db_xref="UniProtKB/Swiss-Prot:Q9HDY1"',
+                "CDS [488:2258](+)": ["UniProtKB/Swiss-Prot:Q9HDY1"],
+                "CDS [18:447](+)": ["UniProtKB/Swiss-Prot:Q9HDY1"],
             },
         )
 
@@ -427,7 +438,7 @@ class TestMigration(unittest.TestCase):
         result = add_db_xrefs(genbank, [report])
         self.assertEqual(
             added_db_xrefs(genbank, result),
-            {"CDS complement(join(9..10,1..2))": '/db_xref="UniProtKB/Swiss-Prot:P12345"'},
+            {"CDS join{[0:2](-), [8:10](-)}": ["UniProtKB/Swiss-Prot:P12345"]},
         )
         # Applying it again does not duplicate it
         self.assertEqual(add_db_xrefs(result, [report]), result)

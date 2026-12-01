@@ -28,6 +28,7 @@ classifiers = [
 dependencies = [
   "pydantic>=2.14.4",
   "packaging>=24.0",
+  "biopython>=1.88",
 ]
 
 [project.urls]

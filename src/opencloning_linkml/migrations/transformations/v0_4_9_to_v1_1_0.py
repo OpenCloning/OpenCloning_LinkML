@@ -13,11 +13,14 @@ is the id of the hit. For swissprot and Rfam hits, it is added to the feature as
 """
 
 import re
+import warnings
+from io import StringIO
+
+from Bio import BiopythonWarning, SeqIO
+from Bio.SeqFeature import SeqFeature
 
 from ..model_archive.v1_0_0 import CloningStrategy as old_CloningStrategy
 from ..model_archive.v1_1_0 import CloningStrategy as new_CloningStrategy
-
-QUALIFIER_INDENT = " " * 21
 
 
 def report_db_xref(report: dict) -> str | None:
@@ -32,63 +35,45 @@ def report_db_xref(report: dict) -> str | None:
     return None
 
 
-def parse_features(lines: list[str]) -> list[dict]:
-    """Features of a GenBank file: location, qualifiers and index of their last line."""
-    start = next(i for i, line in enumerate(lines) if line.startswith("FEATURES"))
-    end = next(i for i, line in enumerate(lines) if i > start and not line.startswith(" "))
-    features = []
-    for i in range(start + 1, end):
-        line = lines[i]
-        if not line.startswith(QUALIFIER_INDENT):
-            features.append({"location": line[21:].strip(), "qualifiers": {}, "last_line": i})
-            qualifier = None
-            continue
-        content = line[21:].strip()
-        if content.startswith("/"):
-            qualifier, _, value = content[1:].partition("=")
-            features[-1]["qualifiers"].setdefault(qualifier, []).append(value)
-        elif qualifier is None:
-            features[-1]["location"] += content
-        else:
-            features[-1]["qualifiers"][qualifier][-1] += content
-        features[-1]["last_line"] = i
-    return features
+def is_report_feature(feature: SeqFeature, report: dict, sequence_length: int) -> bool:
+    """Whether the feature is the one pLannotate created for this hit (same location, database and label)."""
+    # start_location is 0-based, end_location is 1-based. If start > end, the feature spans the origin.
+    start, end = report["start_location"], report["end_location"]
+    ranges = {(start, end)} if start < end else {(start, sequence_length), (0, end)}
+    labels = {report["Feature"], f"{report['Feature']} (fragment)"}
+    return (
+        {(int(part.start), int(part.end)) for part in feature.location.parts} == ranges
+        and feature.location.strand == report["strand"]
+        and feature.qualifiers.get("database") == [report["database"]]
+        and any(label in labels for label in feature.qualifiers.get("label", []))
+    )
 
 
 def add_db_xrefs(genbank: str, reports: list[dict]) -> str:
-    """Add a db_xref to the feature of each pLannotate hit that has one."""
-    lines = genbank.split("\n")
-    length_match = re.search(r"(\d+) bp", lines[0])
-    if not lines[0].startswith("LOCUS") or not length_match or not any(line.startswith("FEATURES") for line in lines):
+    """Add a db_xref to the feature of each pLannotate hit that has one. Returns the input if nothing is added."""
+    try:
+        record = SeqIO.read(StringIO(genbank), "genbank")
+    except ValueError:
         return genbank
-    length = int(length_match.group(1))
-    features = parse_features(lines)
 
-    insertions = []
+    added = False
     for report in reports:
         db_xref = report_db_xref(report)
         if db_xref is None:
             continue
-        # start_location is 0-based, end_location is 1-based. If start > end, the feature spans the origin.
-        start, end = report["start_location"], report["end_location"]
-        ranges = {(start + 1, end)} if start < end else {(start + 1, length), (1, end)}
-        strand_is_complement = report["strand"] == -1
-        labels = {report["Feature"], f"{report['Feature']} (fragment)"}
-        for feature in features:
-            qualifiers = feature["qualifiers"]
-            if (
-                {(int(a), int(b)) for a, b in re.findall(r"(\d+)\.\.(\d+)", feature["location"])} == ranges
-                and ("complement" in feature["location"]) == strand_is_complement
-                and qualifiers.get("database") == [f'"{report["database"]}"']
-                and any(label.strip('"') in labels for label in qualifiers.get("label", []))
-                and f'"{db_xref}"' not in qualifiers.get("db_xref", [])
-            ):
-                insertions.append((feature["last_line"] + 1, f'{QUALIFIER_INDENT}/db_xref="{db_xref}"'))
-                break
+        feature = next((f for f in record.features if is_report_feature(f, report, len(record))), None)
+        if feature is not None and db_xref not in feature.qualifiers.get("db_xref", []):
+            feature.qualifiers.setdefault("db_xref", []).append(db_xref)
+            added = True
 
-    for index, line in sorted(insertions, reverse=True):
-        lines.insert(index, line)
-    return "\n".join(lines)
+    if not added:
+        return genbank
+    output = StringIO()
+    with warnings.catch_warnings():
+        # Names longer than the 16 characters of the LOCUS field are common (OpenCloning writes them too)
+        warnings.filterwarnings("ignore", message="Increasing length of locus line", category=BiopythonWarning)
+        SeqIO.write(record, output, "genbank")
+    return output.getvalue()
 
 
 def migrate_0_4_9_to_1_1_0(data: dict) -> dict:
