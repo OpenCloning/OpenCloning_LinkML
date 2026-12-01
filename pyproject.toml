@@ -1,57 +1,81 @@
-[tool.poetry]
-authors = ["Manuel Lera-Ramirez <manuel.lera-ramirez@ucl.ac.uk>"]
-description = "A LinkML data model for OpenCloning"
-include = ["README.md", "src/opencloning_linkml/schema", "project"]
-license = "MIT"
+[build-system]
+requires = ["hatchling", "uv-dynamic-versioning"]
+build-backend = "hatchling.build"
+
+[project]
 name = "opencloning-linkml"
+description = "A LinkML data model for OpenCloning"
+authors = [
+  {name = "Manuel Lera-Ramirez", email = "manuel.lera-ramirez@ucl.ac.uk"},
+]
+license = "MIT"
+license-files = ["LICENSE"]
 readme = "README.md"
-version = "0.1.0"
-package-mode = true
-
-homepage = "https://github.com/genestorian/OpenCloning_LinkML"
-repository = "https://github.com/genestorian/OpenCloning_LinkML"
-documentation = "https://genestorian.github.io/OpenCloning_LinkML"
-
+requires-python = ">=3.11"
+dynamic = ["version"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
-    "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.9",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
 ]
 
-[tool.poetry.dependencies]
-python = "^3.10"
-pydantic = "^2.14.4"
+# Only what the package imports at runtime. LinkML itself is only needed to
+# generate the model and run the tests, so it lives in the dev group.
+dependencies = [
+  "pydantic>=2.14.4",
+  "packaging>=24.0",
+]
 
-linkml = "^1.12.1"
+[project.urls]
+Homepage = "https://github.com/OpenCloning/OpenCloning_LinkML"
+Repository = "https://github.com/OpenCloning/OpenCloning_LinkML"
+Documentation = "https://opencloning.github.io/OpenCloning_LinkML"
 
-[tool.poetry-dynamic-versioning]
-enable = true
-style = "pep440"
+[dependency-groups]
+dev = [
+    "linkml>=1.12.1",
+    "linkml-runtime>=1.12.1",
+    "mkdocs-material>=9.7.7",
+    "mkdocs-mermaid2-plugin>=1.2.3",
+    "mkdocs-pymdownx-material-extras>=2.5.6",
+    "pytest>=8.0",
+    "ruff>=0.15",
+    "pre-commit>=4.6.2",
+    "pygithub>=2.10.0",
+]
+
+# See https://hatch.pypa.io/latest/config/build/#file-selection for how to
+# explicitly include files other than default into the build distributions.
+
+[tool.hatch.version]
+source = "uv-dynamic-versioning"
+
+# Ref.: https://github.com/ninoseki/uv-dynamic-versioning/
+[tool.uv-dynamic-versioning]
 vcs = "git"
+style = "pep440"
+fallback-version = "0.0.0"
 
-[tool.poetry.group.dev.dependencies]
-linkml = "^1.12.1"
-linkml-runtime = "^1.12.1"
-mkdocs-material = "^9.7.7"
-mkdocs-mermaid2-plugin = "^1.2.3"
-schemasheets = "^0.4.0"
-autopep8 = "^2.3.2"
-flake8-bugbear = "^26.10.27"
-black = "26.10.1"
-pre-commit = "^4.6.2"
+# Ref.: https://docs.pytest.org/en/stable/reference/reference.html#configuration-options
+[tool.pytest.ini_options]
+testpaths = ["tests"]
 
-pygithub = "^2.10.0"
-[tool.poetry.extras]
-docs = ["linkml", "mkdocs-material"]
-
-[build-system]
-build-backend = "poetry_dynamic_versioning.backend"
-requires = ["poetry-core>=1.0.0", "poetry-dynamic-versioning"]
-
-[tool.black]
+# https://docs.astral.sh/ruff/configuration/
+[tool.ruff]
 line-length = 119
+# Set oldest supported Python version
+target-version = "py311"
+extend-exclude = [
+    "project",
+    "src/opencloning_linkml/_version.py",
+    "src/opencloning_linkml/datamodel/_models.py",
+    "src/opencloning_linkml/migrations/model_archive",
+]
+
+[tool.ruff.lint]
+# E203: whitespace before ':' (conflicts with formatter)
+ignore = ["E203"]
