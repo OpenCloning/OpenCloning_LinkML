@@ -9,15 +9,17 @@ each AnnotationSource is spliced out of the tree: its input sequence takes the a
 and whatever used the annotated sequence now uses the input sequence.
 
 The only information of the annotation report that pLannotate does not write in the GenBank file
-is the id of the hit. For swissprot and Rfam hits, it is added to the feature as a db_xref.
+is the id of the hit. For swissprot and Rfam hits, it is added to the feature as a db_xref. This
+needs Biopython (the `migration` extra), which is only imported when there is a db_xref to add.
 """
 
 import re
 import warnings
 from io import StringIO
+from typing import TYPE_CHECKING
 
-from Bio import BiopythonWarning, SeqIO
-from Bio.SeqFeature import SeqFeature
+if TYPE_CHECKING:
+    from Bio.SeqFeature import SeqFeature
 
 from ..model_archive.v1_0_0 import CloningStrategy as old_CloningStrategy
 from ..model_archive.v1_1_0 import CloningStrategy as new_CloningStrategy
@@ -35,7 +37,7 @@ def report_db_xref(report: dict) -> str | None:
     return None
 
 
-def is_report_feature(feature: SeqFeature, report: dict, sequence_length: int) -> bool:
+def is_report_feature(feature: "SeqFeature", report: dict, sequence_length: int) -> bool:
     """Whether the feature is the one pLannotate created for this hit (same location, database and label)."""
     # start_location is 0-based, end_location is 1-based. If start > end, the feature spans the origin.
     start, end = report["start_location"], report["end_location"]
@@ -51,16 +53,25 @@ def is_report_feature(feature: SeqFeature, report: dict, sequence_length: int) -
 
 def add_db_xrefs(genbank: str, reports: list[dict]) -> str:
     """Add a db_xref to the feature of each pLannotate hit that has one. Returns the input if nothing is added."""
+    db_xrefs = [(report, db_xref) for report in reports if (db_xref := report_db_xref(report))]
+    if not db_xrefs:
+        return genbank
+
+    try:
+        from Bio import BiopythonWarning, SeqIO
+    except ImportError as e:
+        raise ImportError(
+            "Migrating annotations made with pLannotate requires Biopython, "
+            "install it with: pip install 'opencloning-linkml[migration]'"
+        ) from e
+
     try:
         record = SeqIO.read(StringIO(genbank), "genbank")
     except ValueError:
         return genbank
 
     added = False
-    for report in reports:
-        db_xref = report_db_xref(report)
-        if db_xref is None:
-            continue
+    for report, db_xref in db_xrefs:
         feature = next((f for f in record.features if is_report_feature(f, report, len(record))), None)
         if feature is not None and db_xref not in feature.qualifiers.get("db_xref", []):
             feature.qualifiers.setdefault("db_xref", []).append(db_xref)

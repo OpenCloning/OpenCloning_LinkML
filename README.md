@@ -8,7 +8,12 @@ You can access the model documentation at https://opencloning.github.io/OpenClon
 
 ## Migration from previous versions of the schema
 
-If you have json files in older formats, you can migrate them to the latest version using the migrate command:
+If you have json files in older formats, you can migrate them to the latest version using the migrate command.
+Some migrations edit the GenBank files of the sequences (e.g. those of sequences annotated with pLannotate), which requires Biopython, installed with the `migration` extra:
+
+```bash
+pip install 'opencloning-linkml[migration]'
+```
 
 ```bash
 python -m opencloning_linkml.migrations.migrate file.json

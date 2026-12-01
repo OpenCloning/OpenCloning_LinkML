@@ -1457,9 +1457,13 @@ wheels = [
 name = "opencloning-linkml"
 source = { editable = "." }
 dependencies = [
-    { name = "biopython" },
     { name = "packaging" },
     { name = "pydantic" },
+]
+
+[package.optional-dependencies]
+migration = [
+    { name = "biopython" },
 ]
 
 [package.dev-dependencies]
@@ -1469,6 +1473,7 @@ dev = [
     { name = "mkdocs-material" },
     { name = "mkdocs-mermaid2-plugin" },
     { name = "mkdocs-pymdownx-material-extras" },
+    { name = "opencloning-linkml", extra = ["migration"] },
     { name = "pre-commit" },
     { name = "pygithub" },
     { name = "pytest" },
@@ -1477,10 +1482,11 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "biopython", specifier = ">=1.88" },
+    { name = "biopython", marker = "extra == 'migration'", specifier = ">=1.88" },
     { name = "packaging", specifier = ">=24.0" },
     { name = "pydantic", specifier = ">=2.14.4" },
 ]
+provides-extras = ["migration"]
 
 [package.metadata.requires-dev]
 dev = [
@@ -1489,6 +1495,7 @@ dev = [
     { name = "mkdocs-material", specifier = ">=9.7.7" },
     { name = "mkdocs-mermaid2-plugin", specifier = ">=1.2.3" },
     { name = "mkdocs-pymdownx-material-extras", specifier = ">=2.5.6" },
+    { name = "opencloning-linkml", extras = ["migration"] },
     { name = "pre-commit", specifier = ">=4.6.2" },
     { name = "pygithub", specifier = ">=2.10.0" },
     { name = "pytest", specifier = ">=8.0" },

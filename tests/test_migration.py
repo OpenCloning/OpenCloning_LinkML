@@ -463,6 +463,17 @@ class TestMigration(unittest.TestCase):
         # Content that is not GenBank is returned as is
         self.assertEqual(add_db_xrefs(">seq\nACGT", [report]), ">seq\nACGT")
 
+    def test_0_4_9_to_1_1_0_without_biopython(self):
+        from opencloning_linkml.migrations.transformations.v0_4_9_to_v1_1_0 import add_db_xrefs
+
+        report = {"database": "snapgene", "sseqid": "KanR_(4)", "Description": ""}
+        with patch.dict("sys.modules", {"Bio": None}):
+            # Not needed when there is no db_xref to add
+            self.assertEqual(add_db_xrefs("not used", [report]), "not used")
+            with self.assertRaises(ImportError) as context:
+                add_db_xrefs("not used", [{**report, "database": "swissprot", "sseqid": "P12345"}])
+        self.assertIn("opencloning-linkml[migration]", str(context.exception))
+
     def test_migration_script(self):
 
         with tempfile.TemporaryDirectory() as tmp_dir:
