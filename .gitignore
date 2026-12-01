@@ -1,6 +1,8 @@
 /docs/
 /project/docs/
 /tmp/
+# linkml-run-examples output
+/examples/output/
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
