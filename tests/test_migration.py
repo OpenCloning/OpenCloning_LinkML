@@ -215,6 +215,23 @@ class TestMigration(unittest.TestCase):
             self.assertEqual(migrated_data["sources"][0]["options"][i]["source"]["type"], "AddgeneIdSource")
             self.assertNotIn("repository_name", migrated_data["sources"][0]["options"][i]["source"])
 
+    def test_migrate_to_latest(self):
+        """Every example file migrates to the current model when no target version is given."""
+        from opencloning_linkml.datamodel import CloningStrategy
+        from opencloning_linkml._version import __version__
+
+        files = glob.glob(os.path.join(test_folder, "migration/**/*.json"), recursive=True)
+        self.assertGreater(len(files), 0)
+        for file in files:
+            with self.subTest(file=os.path.relpath(file, test_folder)):
+                with open(file, "r") as f:
+                    data = json.load(f)
+                migrated_data = migrate(data)
+                CloningStrategy.model_validate(migrated_data)
+                self.assertEqual(migrated_data["schema_version"], __version__)
+                # Migrating again is a no-op
+                self.assertIsNone(migrate(migrated_data))
+
     def test_newer_version_than_target(self):
         with open(os.path.join(test_folder, "migration/v0.4.9/collection.json"), "r") as f:
             data = json.load(f)
