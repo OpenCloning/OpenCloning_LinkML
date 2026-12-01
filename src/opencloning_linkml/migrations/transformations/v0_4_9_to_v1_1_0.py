@@ -11,8 +11,13 @@ and whatever used the annotated sequence now uses the input sequence.
 The only information of the annotation report that pLannotate does not write in the GenBank file
 is the id of the hit. For swissprot and Rfam hits, it is added to the feature as a db_xref. This
 needs Biopython (the `migration` extra), which is only imported when there is a db_xref to add.
+
+Files associated with the annotated sequence are moved to its input sequence. If a file with the
+same name is already associated with it, the moved file gets a suffix (a.ab1 -> a_2.ab1), so that
+both files are kept.
 """
 
+import os
 import re
 import warnings
 from io import StringIO
@@ -87,6 +92,17 @@ def add_db_xrefs(genbank: str, reports: list[dict]) -> str:
     return output.getvalue()
 
 
+def unique_file_name(file: dict, files: list[dict]) -> str:
+    """The name of the file, with a suffix if another file of the same sequence has the same name (a.ab1 -> a_2.ab1)."""
+    taken = {f["file_name"] for f in files if f is not file and f["sequence_id"] == file["sequence_id"]}
+    stem, extension = os.path.splitext(file["file_name"])
+    name, i = file["file_name"], 1
+    while name in taken:
+        i += 1
+        name = f"{stem}_{i}{extension}"
+    return name
+
+
 def migrate_0_4_9_to_1_1_0(data: dict) -> dict:
     data = old_CloningStrategy.model_validate(data).model_dump()
     sources = {s["id"]: s for s in data["sources"]}
@@ -113,9 +129,13 @@ def migrate_0_4_9_to_1_1_0(data: dict) -> dict:
             for source_input in source["input"]:
                 if source_input["sequence"] == annotated_id:
                     source_input["sequence"] = parent_id
-        for file in data["files"] or []:
+        # Files are moved, never removed or reordered: the OpenCloning frontend matches the files of a zip
+        # to the files of the migrated cloning strategy by their position
+        files = data["files"] or []
+        for file in files:
             if file["sequence_id"] == annotated_id:
                 file["sequence_id"] = parent_id
+                file["file_name"] = unique_file_name(file, files)
 
     data["sources"] = list(sources.values())
     data["sequences"] = list(sequences.values())

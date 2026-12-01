@@ -533,3 +533,37 @@ class TestMigration(unittest.TestCase):
             self.assertEqual(data["schema_version"], "0.2.9")
             self.assertEqual(data["backend_version"], None)
             self.assertEqual(data["frontend_version"], None)
+
+    def test_0_4_9_to_1_1_0_files(self):
+        # Files of the annotated sequence (10) are moved to the PCR product (3), keeping their order.
+        # A file with the same name as one of sequence 3 gets a suffix.
+        with open(os.path.join(test_folder, "migration/v1.0.0/plannotate_pcr.json"), "r") as f:
+            data = json.load(f)
+
+        def sequencing_file(sequence_id, file_name):
+            return {
+                "type": "SequencingFile",
+                "sequence_id": sequence_id,
+                "file_name": file_name,
+                "file_type": "Sequencing file",
+                "alignment": ["ACGT", "ACGT"],
+            }
+
+        data["files"] = [
+            sequencing_file(3, "pcr_product.ab1"),
+            sequencing_file(10, "annotated.ab1"),
+            sequencing_file(3, "same_name.ab1"),
+            sequencing_file(10, "same_name.ab1"),
+            sequencing_file(10, "pcr_product.ab1"),
+        ]
+        migrated_data = migrate(data, "1.1.0")
+        self.assertEqual(
+            [(f["sequence_id"], f["file_name"]) for f in migrated_data["files"]],
+            [
+                (3, "pcr_product.ab1"),
+                (3, "annotated.ab1"),
+                (3, "same_name.ab1"),
+                (3, "same_name_2.ab1"),
+                (3, "pcr_product_2.ab1"),
+            ],
+        )
