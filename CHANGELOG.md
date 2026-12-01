@@ -4,7 +4,7 @@ Changes to the OpenCloning LinkML model (`opencloning-linkml` on PyPI). The vers
 the schema. Cloning strategies saved with an older version can be migrated to the latest one (see the README).
 Releases are git tags; the format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [2.0.0] - Unreleased
+## [2.0.0] - 2026-12-01
 
 ### Removed
 
