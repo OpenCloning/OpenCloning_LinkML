@@ -15,6 +15,8 @@ monorepo (`python/` and `js/`). When a change here affects how they read or migr
 - The output of a source has the same id as the source (sequence `n` is made by source `n`). Primers share the id space
   and are referenced as source inputs too (e.g. the primers of a `PCRSource`).
 
+- Add an entry to `CHANGELOG.md` for every change to the model or the migrations (mark breaking changes).
+
 ## Tooling
 
 - `uv` and `just` (`uv tool install rust-just`): an old system `just` fails to parse the justfile. If it does, run the
