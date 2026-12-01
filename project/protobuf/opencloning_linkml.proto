@@ -1,514 +1,749 @@
- syntax="proto3";
- package
-// metamodel_version: 1.7.0
+syntax = "proto3";
+package opencloning_linkml;
+// metamodel_version: 1.12.0
 // Represents the source of a sequence that is identified by an Addgene id
-message AddgeneIdSource
- {
-  integer id = 0
-  string type = 0
-  string outputName = 0
-  integer databaseId = 0
- repeated  sourceInput input = 0
-  string repositoryId = 0
-  string sequenceFileUrl = 0
-  addgeneSequenceType addgeneSequenceType = 0
- }
-// Represents a report of an annotation step
-message AnnotationReport
- {
-  string type = 0
- }
-// Represents a computational step in which sequence features are annotated in a sequence
-message AnnotationSource
- {
-  integer id = 0
-  string type = 0
-  string outputName = 0
-  integer databaseId = 0
- repeated  sourceInput input = 0
-  annotationTool annotationTool = 0
-  string annotationToolVersion = 0
- repeated  annotationReport annotationReport = 0
- }
+message AddgeneIdSource {
+  // A unique identifier for a thing
+  int32 id = 1;
+  // Designates the class
+  string type = 2;
+  // Used to specify the name of the output sequence
+  string output_name = 3;
+  // The id of an entity in a database
+  int32 database_id = 4;
+  // The inputs to this source. If the source represents external import of a sequence, it's empty.
+  repeated SourceInput input = 5;
+  // The id of the sequence in the repository
+  string repository_id = 6;
+  // The URL of a sequence file
+  string sequence_file_url = 7;
+  AddgeneSequenceType addgene_sequence_type = 8;
+}
 // Represents a fragment in an assembly
-message AssemblyFragment
- {
-  string type = 0
-  sequence sequence = 0
-  sequenceRange leftLocation = 0
-  sequenceRange rightLocation = 0
-  boolean reverseComplemented = 0
- }
+message AssemblyFragment {
+  // Designates the class
+  string type = 1;
+  // The input sequence
+  Sequence sequence = 2;
+  string left_location = 3;
+  string right_location = 4;
+  // Whether the sequence is reverse complemented in the assembly
+  bool reverse_complemented = 5;
+}
 // Represents the source of a sequence that is an assembly of other sequences
-message AssemblySource
- {
-  integer id = 0
-  string type = 0
-  string outputName = 0
-  integer databaseId = 0
- repeated  sourceInput input = 0
-  boolean circular = 0
- }
+message AssemblySource {
+  // A unique identifier for a thing
+  int32 id = 1;
+  // Designates the class
+  string type = 2;
+  // Used to specify the name of the output sequence
+  string output_name = 3;
+  // The id of an entity in a database
+  int32 database_id = 4;
+  // The inputs to this source. If the source represents external import of a sequence, it's empty.
+  repeated SourceInput input = 5;
+  // Whether the assembly is circular or not
+  bool circular = 6;
+}
 // Represents a file associated with a sequence
-message AssociatedFile
- {
-  string type = 0
-  sequence sequenceId = 0
-  string fileName = 0
-  associatedFileType fileType = 0
- }
+message AssociatedFile {
+  // Designates the class
+  string type = 1;
+  // The sequence this file is associated with
+  Sequence sequence_id = 2;
+  // The name of the file
+  string file_name = 3;
+  // The type of file
+  AssociatedFileType file_type = 4;
+}
 // Represents the source of a sequence that is identified by a Benchling URL
-message BenchlingUrlSource
- {
-  integer id = 0
-  string type = 0
-  string outputName = 0
-  integer databaseId = 0
- repeated  sourceInput input = 0
-  string repositoryId = 0
- }
+message BenchlingUrlSource {
+  // A unique identifier for a thing
+  int32 id = 1;
+  // Designates the class
+  string type = 2;
+  // Used to specify the name of the output sequence
+  string output_name = 3;
+  // The id of an entity in a database
+  int32 database_id = 4;
+  // The inputs to this source. If the source represents external import of a sequence, it's empty.
+  repeated SourceInput input = 5;
+  // The url of the gb file associated with the sequence
+  string repository_id = 6;
+}
 // Represents a cloning strategy
-message CloningStrategy
- {
- repeated  sequence sequences = 0
- repeated  source sources = 0
- repeated  primer primers = 0
-  string description = 0
- repeated  associatedFile files = 0
-  versionNumber schemaVersion = 0
-  versionNumber backendVersion = 0
-  versionNumber frontendVersion = 0
- }
+message CloningStrategy {
+  // The sequences that are used in the cloning strategy
+  repeated Sequence sequences = 1;
+  // The sources of the sequences that are used in the cloning strategy
+  repeated Source sources = 2;
+  // The primers that are used in the cloning strategy
+  repeated Primer primers = 3;
+  // A description of the cloning strategy
+  string description = 4;
+  // Files associated with this cloning strategy
+  repeated AssociatedFile files = 5;
+  // The version of the schema that was used to generate this cloning strategy
+  string schema_version = 6;
+  // The version of the backend that was used to generate this cloning strategy
+  string backend_version = 7;
+  // The version of the frontend that was used to generate this cloning strategy
+  string frontend_version = 8;
+}
 // Represents an option in a collection
-message CollectionOption
- {
-  string name = 0
-  source source = 0
-  collectionOptionInfo info = 0
- }
+message CollectionOption {
+  // A human-readable name for a thing
+  string name = 1;
+  // The source of the sequence for this option
+  Source source = 2;
+  // Additional information about this option
+  CollectionOptionInfo info = 3;
+}
 // Additional information about a collection option
-message CollectionOptionInfo
- {
-  string name = 0
-  string description = 0
-  collectionOptionType type = 0
-  string resistance = 0
-  string well = 0
- }
+message CollectionOptionInfo {
+  // A human-readable name for a thing
+  string name = 1;
+  // A description of the option
+  string description = 2;
+  // The type of the option, this is redundant with the type of the source, and could be removed.
+  CollectionOptionType type = 3;
+  // The antibiotic resistance of the plasmid
+  string resistance = 4;
+  // The well position in the kit plate
+  string well = 5;
+}
 // Represents a collection of possible sources in a template
-message CollectionSource
- {
-  integer id = 0
-  string type = 0
-  string outputName = 0
-  integer databaseId = 0
- repeated  sourceInput input = 0
-  string categoryId = 0
-  string title = 0
-  string description = 0
- repeated  string image = 0
- repeated  collectionOption options = 0
- }
+message CollectionSource {
+  // A unique identifier for a thing
+  int32 id = 1;
+  // Designates the class
+  string type = 2;
+  // Used to specify the name of the output sequence
+  string output_name = 3;
+  // The id of an entity in a database
+  int32 database_id = 4;
+  // The inputs to this source. If the source represents external import of a sequence, it's empty.
+  repeated SourceInput input = 5;
+  // The identifier of the category of the part in the template
+  string category_id = 6;
+  // The title of the category
+  string title = 7;
+  // A description of the category
+  string description = 8;
+  // URL and size of the image representing this category. For images with size specification, this is a list with two elements: [url, size].
+  repeated string image = 9;
+  // The options available in this category.
+  repeated CollectionOption options = 10;
+}
 // Represents the source of a sequence that is generated by Cre - Lox recombination
-message CreLoxRecombinationSource
- {
-  integer id = 0
-  string type = 0
-  string outputName = 0
-  integer databaseId = 0
- repeated  sourceInput input = 0
-  boolean circular = 0
- }
+message CreLoxRecombinationSource {
+  // A unique identifier for a thing
+  int32 id = 1;
+  // Designates the class
+  string type = 2;
+  // Used to specify the name of the output sequence
+  string output_name = 3;
+  // The id of an entity in a database
+  int32 database_id = 4;
+  // The inputs to this source. If the source represents external import of a sequence, it's empty.
+  repeated SourceInput input = 5;
+  // Whether the assembly is circular or not
+  bool circular = 6;
+}
 // Represents the source of a sequence that is generated by CRISPR
-message CRISPRSource
- {
-  integer id = 0
-  string type = 0
-  string outputName = 0
-  integer databaseId = 0
- repeated  sourceInput input = 0
-  boolean circular = 0
- }
+message CRISPRSource {
+  // A unique identifier for a thing
+  int32 id = 1;
+  // Designates the class
+  string type = 2;
+  // Used to specify the name of the output sequence
+  string output_name = 3;
+  // The id of an entity in a database
+  int32 database_id = 4;
+  // The inputs to this source. If the source represents external import of a sequence, it's empty.
+  repeated SourceInput input = 5;
+  // Whether the assembly is circular or not
+  bool circular = 6;
+}
 // Represents the source of a sequence that is identified by a database id
-message DatabaseSource
- {
-  integer id = 0
-  string type = 0
-  string outputName = 0
- repeated  sourceInput input = 0
-  integer databaseId = 0
- }
+message DatabaseSource {
+  // A unique identifier for a thing
+  int32 id = 1;
+  // Designates the class
+  string type = 2;
+  // Used to specify the name of the output sequence
+  string output_name = 3;
+  // The inputs to this source. If the source represents external import of a sequence, it's empty.
+  repeated SourceInput input = 4;
+  // The id of an entity in a database
+  int32 database_id = 5;
+}
 // Represents the source of a sequence from the Euroscarf plasmid library
-message EuroscarfSource
- {
-  integer id = 0
-  string type = 0
-  string outputName = 0
-  integer databaseId = 0
- repeated  sourceInput input = 0
-  string repositoryId = 0
- }
+message EuroscarfSource {
+  // A unique identifier for a thing
+  int32 id = 1;
+  // Designates the class
+  string type = 2;
+  // Used to specify the name of the output sequence
+  string output_name = 3;
+  // The id of an entity in a database
+  int32 database_id = 4;
+  // The inputs to this source. If the source represents external import of a sequence, it's empty.
+  repeated SourceInput input = 5;
+  // The id of the plasmid in the Euroscarf plasmid library
+  string repository_id = 6;
+}
 // Represents the source of a sequence that is generated by Gateway cloning
-message GatewaySource
- {
-  integer id = 0
-  string type = 0
-  string outputName = 0
-  integer databaseId = 0
- repeated  sourceInput input = 0
-  boolean circular = 0
-  gatewayReactionType reactionType = 0
-  boolean greedy = 0
- }
+message GatewaySource {
+  // A unique identifier for a thing
+  int32 id = 1;
+  // Designates the class
+  string type = 2;
+  // Used to specify the name of the output sequence
+  string output_name = 3;
+  // The id of an entity in a database
+  int32 database_id = 4;
+  // The inputs to this source. If the source represents external import of a sequence, it's empty.
+  repeated SourceInput input = 5;
+  // Whether the assembly is circular or not
+  bool circular = 6;
+  GatewayReactionType reaction_type = 7;
+  // Whether to use a greedy consensus sequence for att sites (see https://github.com/manulera/GateWayMine)
+  bool greedy = 8;
+}
 // Represents the source of a sequence that is identified by genome coordinates, requested from NCBI
-message GenomeCoordinatesSource
- {
-  integer id = 0
-  string type = 0
-  string outputName = 0
-  integer databaseId = 0
- repeated  sourceInput input = 0
-  simpleSequenceLocation coordinates = 0
-  string repositoryId = 0
-  string assemblyAccession = 0
-  string locusTag = 0
-  integer geneId = 0
-  string location = 0
- }
+message GenomeCoordinatesSource {
+  // A unique identifier for a thing
+  int32 id = 1;
+  // Designates the class
+  string type = 2;
+  // Used to specify the name of the output sequence
+  string output_name = 3;
+  // The id of an entity in a database
+  int32 database_id = 4;
+  // The inputs to this source. If the source represents external import of a sequence, it's empty.
+  repeated SourceInput input = 5;
+  // If provided, represents the location of a subsequence within the sequence identified by the sequence accession.
+  string coordinates = 6;
+  // The sequence accession (e.g. X60065.1)
+  string repository_id = 7;
+  // The accession of the assembly
+  string assembly_accession = 8;
+  // The locus tag of the sequence
+  string locus_tag = 9;
+  // The gene id of the sequence
+  int32 gene_id = 10;
+  string location = 11;
+}
 // Represents the source of a sequence that is generated by Gibson assembly
-message GibsonAssemblySource
- {
-  integer id = 0
-  string type = 0
-  string outputName = 0
-  integer databaseId = 0
- repeated  sourceInput input = 0
-  boolean circular = 0
- }
+message GibsonAssemblySource {
+  // A unique identifier for a thing
+  int32 id = 1;
+  // Designates the class
+  string type = 2;
+  // Used to specify the name of the output sequence
+  string output_name = 3;
+  // The id of an entity in a database
+  int32 database_id = 4;
+  // The inputs to this source. If the source represents external import of a sequence, it's empty.
+  repeated SourceInput input = 5;
+  // Whether the assembly is circular or not
+  bool circular = 6;
+}
 // Represents the source of a sequence that is generated by homologous recombination
-message HomologousRecombinationSource
- {
-  integer id = 0
-  string type = 0
-  string outputName = 0
-  integer databaseId = 0
- repeated  sourceInput input = 0
-  boolean circular = 0
- }
+message HomologousRecombinationSource {
+  // A unique identifier for a thing
+  int32 id = 1;
+  // Designates the class
+  string type = 2;
+  // Used to specify the name of the output sequence
+  string output_name = 3;
+  // The id of an entity in a database
+  int32 database_id = 4;
+  // The inputs to this source. If the source represents external import of a sequence, it's empty.
+  repeated SourceInput input = 5;
+  // Whether the assembly is circular or not
+  bool circular = 6;
+}
 // Represents the source of a sequence from an iGEM collection
-message IGEMSource
- {
-  integer id = 0
-  string type = 0
-  string outputName = 0
-  integer databaseId = 0
- repeated  sourceInput input = 0
-  string sequenceFileUrl = 0
-  string repositoryId = 0
- }
+message IGEMSource {
+  // A unique identifier for a thing
+  int32 id = 1;
+  // Designates the class
+  string type = 2;
+  // Used to specify the name of the output sequence
+  string output_name = 3;
+  // The id of an entity in a database
+  int32 database_id = 4;
+  // The inputs to this source. If the source represents external import of a sequence, it's empty.
+  repeated SourceInput input = 5;
+  // The URL of the sequence file, for now github repository
+  string sequence_file_url = 6;
+  // The unique identifier of the sequence in the iGEM collection (for now, {part_id}-{plasmid_backbone}) pattern: ^[^-]+-[^-]+$
+  string repository_id = 7;
+}
 // Represents the source of a sequence that is generated by In-Fusion cloning by Takara Bio
-message InFusionSource
- {
-  integer id = 0
-  string type = 0
-  string outputName = 0
-  integer databaseId = 0
- repeated  sourceInput input = 0
-  boolean circular = 0
- }
+message InFusionSource {
+  // A unique identifier for a thing
+  int32 id = 1;
+  // Designates the class
+  string type = 2;
+  // Used to specify the name of the output sequence
+  string output_name = 3;
+  // The id of an entity in a database
+  int32 database_id = 4;
+  // The inputs to this source. If the source represents external import of a sequence, it's empty.
+  repeated SourceInput input = 5;
+  // Whether the assembly is circular or not
+  bool circular = 6;
+}
 // Represents the source of a sequence that is generated by in vivo assembly. Algorithmically equivalent to Gibson assembly.
-message InVivoAssemblySource
- {
-  integer id = 0
-  string type = 0
-  string outputName = 0
-  integer databaseId = 0
- repeated  sourceInput input = 0
-  boolean circular = 0
- }
+message InVivoAssemblySource {
+  // A unique identifier for a thing
+  int32 id = 1;
+  // Designates the class
+  string type = 2;
+  // Used to specify the name of the output sequence
+  string output_name = 3;
+  // The id of an entity in a database
+  int32 database_id = 4;
+  // The inputs to this source. If the source represents external import of a sequence, it's empty.
+  repeated SourceInput input = 5;
+  // Whether the assembly is circular or not
+  bool circular = 6;
+}
 // Represents the source of a sequence that is generated by ligation with sticky or blunt ends.
-message LigationSource
- {
-  integer id = 0
-  string type = 0
-  string outputName = 0
-  integer databaseId = 0
- repeated  sourceInput input = 0
-  boolean circular = 0
- }
+message LigationSource {
+  // A unique identifier for a thing
+  int32 id = 1;
+  // Designates the class
+  string type = 2;
+  // Used to specify the name of the output sequence
+  string output_name = 3;
+  // The id of an entity in a database
+  int32 database_id = 4;
+  // The inputs to this source. If the source represents external import of a sequence, it's empty.
+  repeated SourceInput input = 5;
+  // Whether the assembly is circular or not
+  bool circular = 6;
+}
 // Represents a sequence that is manually typed by the user
-message ManuallyTypedSequence
- {
-  integer id = 0
-  string type = 0
-  integer overhangCrick3prime = 0
-  integer overhangWatson3prime = 0
-  string sequence = 0
-  boolean circular = 0
- }
+message ManuallyTypedSequence {
+  // A unique identifier for a thing
+  int32 id = 1;
+  // Designates the class
+  string type = 2;
+  // Taken from pydna's `dseq::ovhg`An integer describing the length of the crick strand overhang in the 5' of the molecule, or 3' of the crick strand
+  int32 overhang_crick_N3prime = 3;
+  // The equivalent of `overhang_crick_3prime` but for the watson strand
+  int32 overhang_watson_N3prime = 4;
+  // The sequence of the manually typed sequence
+  string sequence = 5;
+  // Whether the sequence is circular or linear
+  bool circular = 6;
+}
 // Represents the source of a sequence that is manually typed by the user
-message ManuallyTypedSource
- {
-  integer id = 0
-  string type = 0
-  string outputName = 0
-  integer databaseId = 0
- repeated  sourceInput input = 0
- }
-message NamedThing
- {
-  integer id = 0
- }
+message ManuallyTypedSource {
+  // A unique identifier for a thing
+  int32 id = 1;
+  // Designates the class
+  string type = 2;
+  // Used to specify the name of the output sequence
+  string output_name = 3;
+  // The id of an entity in a database
+  int32 database_id = 4;
+  // The inputs to this source. If the source represents external import of a sequence, it's empty.
+  repeated SourceInput input = 5;
+}
+message NamedThing {
+  // A unique identifier for a thing
+  int32 id = 1;
+}
 // Represents the source of a sequence that is identified by an NCBI sequence accession
-message NCBISequenceSource
- {
-  integer id = 0
-  string type = 0
-  string outputName = 0
-  integer databaseId = 0
- repeated  sourceInput input = 0
-  simpleSequenceLocation coordinates = 0
-  string repositoryId = 0
- }
+message NCBISequenceSource {
+  // A unique identifier for a thing
+  int32 id = 1;
+  // Designates the class
+  string type = 2;
+  // Used to specify the name of the output sequence
+  string output_name = 3;
+  // The id of an entity in a database
+  int32 database_id = 4;
+  // The inputs to this source. If the source represents external import of a sequence, it's empty.
+  repeated SourceInput input = 5;
+  // If provided, represents the location of a subsequence within the sequence identified by the sequence accession.
+  string coordinates = 6;
+  // The sequence accession (e.g. X60065.1)
+  string repository_id = 7;
+}
 // Represents the source of a sequence that is generated by oligo hybridization
-message OligoHybridizationSource
- {
-  integer id = 0
-  string type = 0
-  string outputName = 0
-  integer databaseId = 0
- repeated  sourceInput input = 0
-  integer overhangCrick3prime = 0
- }
+message OligoHybridizationSource {
+  // A unique identifier for a thing
+  int32 id = 1;
+  // Designates the class
+  string type = 2;
+  // Used to specify the name of the output sequence
+  string output_name = 3;
+  // The id of an entity in a database
+  int32 database_id = 4;
+  // The inputs to this source. If the source represents external import of a sequence, it's empty.
+  repeated SourceInput input = 5;
+  // Taken from pydna's `dseq::ovhg`An integer describing the length of the crick strand overhang in the 5' of the molecule, or 3' of the crick strand
+  int32 overhang_crick_N3prime = 6;
+}
 // Represents the source of a sequence from the Open DNA collections
-message OpenDNACollectionsSource
- {
-  integer id = 0
-  string type = 0
-  string outputName = 0
-  integer databaseId = 0
- repeated  sourceInput input = 0
-  string sequenceFileUrl = 0
-  string repositoryId = 0
- }
+message OpenDNACollectionsSource {
+  // A unique identifier for a thing
+  int32 id = 1;
+  // Designates the class
+  string type = 2;
+  // Used to specify the name of the output sequence
+  string output_name = 3;
+  // The id of an entity in a database
+  int32 database_id = 4;
+  // The inputs to this source. If the source represents external import of a sequence, it's empty.
+  repeated SourceInput input = 5;
+  // The URL of a sequence file
+  string sequence_file_url = 6;
+  // Subpath of the sequence in the Open DNA collections repository
+  string repository_id = 7;
+}
 // Represents the source of a sequence that is generated by ligation of PCR products as part of overlap extension PCR. Algorithmically equivalent to Gibson assembly.
-message OverlapExtensionPCRLigationSource
- {
-  integer id = 0
-  string type = 0
-  string outputName = 0
-  integer databaseId = 0
- repeated  sourceInput input = 0
-  boolean circular = 0
- }
+message OverlapExtensionPCRLigationSource {
+  // A unique identifier for a thing
+  int32 id = 1;
+  // Designates the class
+  string type = 2;
+  // Used to specify the name of the output sequence
+  string output_name = 3;
+  // The id of an entity in a database
+  int32 database_id = 4;
+  // The inputs to this source. If the source represents external import of a sequence, it's empty.
+  repeated SourceInput input = 5;
+  // Whether the assembly is circular or not
+  bool circular = 6;
+}
 // Represents the source of a sequence that is generated by PCR
-message PCRSource
- {
-  integer id = 0
-  string type = 0
-  string outputName = 0
-  integer databaseId = 0
- repeated  sourceInput input = 0
-  boolean circular = 0
-  boolean addPrimerFeatures = 0
- }
-// Represents a report of an annotation step using Plannotate
-message PlannotateAnnotationReport
- {
-  string type = 0
-  string sseqid = 0
-  integer startLocation = 0
-  integer endLocation = 0
-  integer strand = 0
-  float percentIdentity = 0
-  integer fullLengthOfFeatureInDb = 0
-  integer lengthOfFoundFeature = 0
-  float percentMatchLength = 0
-  boolean fragment = 0
-  string database = 0
-  string feature = 0
-  string type = 0
-  string description = 0
-  string sequence = 0
- }
+message PCRSource {
+  // A unique identifier for a thing
+  int32 id = 1;
+  // Designates the class
+  string type = 2;
+  // Used to specify the name of the output sequence
+  string output_name = 3;
+  // The id of an entity in a database
+  int32 database_id = 4;
+  // The inputs to this source. If the source represents external import of a sequence, it's empty.
+  repeated SourceInput input = 5;
+  // Whether the assembly is circular or not
+  bool circular = 6;
+  // Whether to add primer features to the PCR product
+  bool add_primer_features = 7;
+}
 // Represents the source of a sequence that is generated by polymerase extension
-message PolymeraseExtensionSource
- {
-  integer id = 0
-  string type = 0
-  string outputName = 0
-  integer databaseId = 0
- repeated  sourceInput input = 0
- }
+message PolymeraseExtensionSource {
+  // A unique identifier for a thing
+  int32 id = 1;
+  // Designates the class
+  string type = 2;
+  // Used to specify the name of the output sequence
+  string output_name = 3;
+  // The id of an entity in a database
+  int32 database_id = 4;
+  // The inputs to this source. If the source represents external import of a sequence, it's empty.
+  repeated SourceInput input = 5;
+}
 // An oligonucleotide or primer
-message Primer
- {
-  integer id = 0
-  string type = 0
-  string name = 0
-  integer databaseId = 0
-  string sequence = 0
- }
-message Recombinase
- {
-  string name = 0
-  string site1 = 0
-  string site2 = 0
-  string site1Name = 0
-  string site2Name = 0
- }
+message Primer {
+  // A unique identifier for a thing
+  int32 id = 1;
+  // Designates the class
+  string type = 2;
+  // A human-readable name for a thing
+  string name = 3;
+  // The id of an entity in a database
+  int32 database_id = 4;
+  string sequence = 5;
+}
+message Recombinase {
+  // A human-readable name for a thing
+  string name = 1;
+  string site1 = 2;
+  string site2 = 3;
+  string site1_name = 4;
+  string site2_name = 5;
+}
 // Represents the source of a sequence that is generated by recombination using one or more recombinases
-message RecombinaseSource
- {
-  integer id = 0
-  string type = 0
-  string outputName = 0
-  integer databaseId = 0
- repeated  sourceInput input = 0
-  boolean circular = 0
- repeated  recombinase recombinases = 0
- }
+message RecombinaseSource {
+  // A unique identifier for a thing
+  int32 id = 1;
+  // Designates the class
+  string type = 2;
+  // Used to specify the name of the output sequence
+  string output_name = 3;
+  // The id of an entity in a database
+  int32 database_id = 4;
+  // The inputs to this source. If the source represents external import of a sequence, it's empty.
+  repeated SourceInput input = 5;
+  // Whether the assembly is circular or not
+  bool circular = 6;
+  repeated Recombinase recombinases = 7;
+}
 // Represents the source of a sequence that is identified by a repository id
-message RepositoryIdSource
- {
-  integer id = 0
-  string type = 0
-  string outputName = 0
-  integer databaseId = 0
- repeated  sourceInput input = 0
-  string repositoryId = 0
- }
+message RepositoryIdSource {
+  // A unique identifier for a thing
+  int32 id = 1;
+  // Designates the class
+  string type = 2;
+  // Used to specify the name of the output sequence
+  string output_name = 3;
+  // The id of an entity in a database
+  int32 database_id = 4;
+  // The inputs to this source. If the source represents external import of a sequence, it's empty.
+  repeated SourceInput input = 5;
+  // The id of the sequence in the repository
+  string repository_id = 6;
+}
 // Represents the source of a sequence that is generated by restriction and ligation
-message RestrictionAndLigationSource
- {
-  integer id = 0
-  string type = 0
-  string outputName = 0
-  integer databaseId = 0
- repeated  sourceInput input = 0
-  boolean circular = 0
- repeated  string restrictionEnzymes = 0
- }
+message RestrictionAndLigationSource {
+  // A unique identifier for a thing
+  int32 id = 1;
+  // Designates the class
+  string type = 2;
+  // Used to specify the name of the output sequence
+  string output_name = 3;
+  // The id of an entity in a database
+  int32 database_id = 4;
+  // The inputs to this source. If the source represents external import of a sequence, it's empty.
+  repeated SourceInput input = 5;
+  // Whether the assembly is circular or not
+  bool circular = 6;
+  repeated string restriction_enzymes = 7;
+}
 // Represents the source of a sequence that is a subfragment of another sequence, generated by sequence cutting using restriction enzymes.
-message RestrictionEnzymeDigestionSource
- {
-  integer id = 0
-  string type = 0
-  string outputName = 0
-  integer databaseId = 0
- repeated  sourceInput input = 0
-  restrictionSequenceCut leftEdge = 0
-  restrictionSequenceCut rightEdge = 0
- }
+message RestrictionEnzymeDigestionSource {
+  // A unique identifier for a thing
+  int32 id = 1;
+  // Designates the class
+  string type = 2;
+  // Used to specify the name of the output sequence
+  string output_name = 3;
+  // The id of an entity in a database
+  int32 database_id = 4;
+  // The inputs to this source. If the source represents external import of a sequence, it's empty.
+  repeated SourceInput input = 5;
+  RestrictionSequenceCut left_edge = 6;
+  RestrictionSequenceCut right_edge = 7;
+}
 // Represents a cut in a DNA sequence that is made by a restriction enzyme
-message RestrictionSequenceCut
- {
-  integer cutWatson = 0
-  integer overhang = 0
-  string restrictionEnzyme = 0
- }
+message RestrictionSequenceCut {
+  // The position of the cut in the watson strand. The cut is made before the base at this position (zero-based), so that cut position 1 cuts after the first base.
+  int32 cut_watson = 1;
+  // The length of the overhang that is left after the cut. It can be negative, same meaning as in pydna's `dseq::ovhg` and biopython's `Bio.Restriction.RestrictionType.ovhg`.
+  int32 overhang = 2;
+  string restriction_enzyme = 3;
+}
 // Represents the in-silico transformation of a sequence into its reverse complement
-message ReverseComplementSource
- {
-  integer id = 0
-  string type = 0
-  string outputName = 0
-  integer databaseId = 0
- repeated  sourceInput input = 0
- }
+message ReverseComplementSource {
+  // A unique identifier for a thing
+  int32 id = 1;
+  // Designates the class
+  string type = 2;
+  // Used to specify the name of the output sequence
+  string output_name = 3;
+  // The id of an entity in a database
+  int32 database_id = 4;
+  // The inputs to this source. If the source represents external import of a sequence, it's empty.
+  repeated SourceInput input = 5;
+}
+// Represents a sequence
+message Sequence {
+  // A unique identifier for a thing
+  int32 id = 1;
+  // Designates the class
+  string type = 2;
+}
 // Represents a cut in a DNA sequence
-message SequenceCut
- {
-  integer cutWatson = 0
-  integer overhang = 0
- }
+message SequenceCut {
+  // The position of the cut in the watson strand. The cut is made before the base at this position (zero-based), so that cut position 1 cuts after the first base.
+  int32 cut_watson = 1;
+  // The length of the overhang that is left after the cut. It can be negative, same meaning as in pydna's `dseq::ovhg` and biopython's `Bio.Restriction.RestrictionType.ovhg`.
+  int32 overhang = 2;
+}
 // Represents the source of a sequence that is a subfragment of another sequence, generated by sequence cutting.
-message SequenceCutSource
- {
-  integer id = 0
-  string type = 0
-  string outputName = 0
-  integer databaseId = 0
- repeated  sourceInput input = 0
-  sequenceCut leftEdge = 0
-  sequenceCut rightEdge = 0
- }
+message SequenceCutSource {
+  // A unique identifier for a thing
+  int32 id = 1;
+  // Designates the class
+  string type = 2;
+  // Used to specify the name of the output sequence
+  string output_name = 3;
+  // The id of an entity in a database
+  int32 database_id = 4;
+  // The inputs to this source. If the source represents external import of a sequence, it's empty.
+  repeated SourceInput input = 5;
+  SequenceCut left_edge = 6;
+  SequenceCut right_edge = 7;
+}
 // Represents a sequencing file and its alignment to a sequence
-message SequencingFile
- {
-  string type = 0
-  sequence sequenceId = 0
-  string fileName = 0
-  associatedFileType fileType = 0
- repeated  string alignment = 0
- }
+message SequencingFile {
+  // Designates the class
+  string type = 1;
+  // The sequence this file is associated with
+  Sequence sequence_id = 2;
+  // The name of the file
+  string file_name = 3;
+  // The type of file
+  AssociatedFileType file_type = 4;
+  // The alignment of the sequencing read to the sequence. List of strings representing aligned sequences.
+  repeated string alignment = 5;
+}
 // Represents the source of a sequence that is identified by a SEVA id
-message SEVASource
- {
-  integer id = 0
-  string type = 0
-  string outputName = 0
-  integer databaseId = 0
- repeated  sourceInput input = 0
-  string sequenceFileUrl = 0
-  string repositoryId = 0
- }
+message SEVASource {
+  // A unique identifier for a thing
+  int32 id = 1;
+  // Designates the class
+  string type = 2;
+  // Used to specify the name of the output sequence
+  string output_name = 3;
+  // The id of an entity in a database
+  int32 database_id = 4;
+  // The inputs to this source. If the source represents external import of a sequence, it's empty.
+  repeated SourceInput input = 5;
+  // The URL of the sequence file, which can refer to a a gb file hosted on the SEVA website or an entry in the NCBI.
+  string sequence_file_url = 6;
+  // The SEVA plasmid name
+  string repository_id = 7;
+}
 // Represents the source of a sequence from the SnapGene plasmid library identified by a SnapGene subpath of https://www.snapgene.com/plasmids/
-message SnapGenePlasmidSource
- {
-  integer id = 0
-  string type = 0
-  string outputName = 0
-  integer databaseId = 0
- repeated  sourceInput input = 0
-  string repositoryId = 0
- }
+message SnapGenePlasmidSource {
+  // A unique identifier for a thing
+  int32 id = 1;
+  // Designates the class
+  string type = 2;
+  // Used to specify the name of the output sequence
+  string output_name = 3;
+  // The id of an entity in a database
+  int32 database_id = 4;
+  // The inputs to this source. If the source represents external import of a sequence, it's empty.
+  repeated SourceInput input = 5;
+  // The subpath of the plasmid in the SnapGene plasmid library. Requesting the plasmid is possible with https://www.snapgene.com/local/fetch.php?set={category_path}&plasmid={plasmid['subpath']} where category_path is the left part of the subpath before the first / and plasmid is the subpath after the /.
+  string repository_id = 6;
+}
+// Represents the source of a sequence
+message Source {
+  // A unique identifier for a thing
+  int32 id = 1;
+  // Designates the class
+  string type = 2;
+  // Used to specify the name of the output sequence
+  string output_name = 3;
+  // The id of an entity in a database
+  int32 database_id = 4;
+  // The inputs to this source. If the source represents external import of a sequence, it's empty.
+  repeated SourceInput input = 5;
+}
 // Represents an input to a source
-message SourceInput
- {
-  string type = 0
-  sequence sequence = 0
- }
+message SourceInput {
+  // Designates the class
+  string type = 1;
+  // The input sequence
+  Sequence sequence = 2;
+}
 // Represents a sequence that is part of a template, where the actual sequence content will be determined by the user's actions
-message TemplateSequence
- {
-  integer id = 0
-  string type = 0
-  boolean circular = 0
-  string primerDesign = 0
- }
+message TemplateSequence {
+  // A unique identifier for a thing
+  int32 id = 1;
+  // Designates the class
+  string type = 2;
+  // Whether the sequence is circular or linear
+  bool circular = 3;
+  // Can be used to indicate the intended primer design for this sequence in the template
+  string primer_design = 4;
+}
 // A sequence (may have features) defined by the content of a text file
-message TextFileSequence
- {
-  integer id = 0
-  string type = 0
-  sequenceFileFormat sequenceFileFormat = 0
-  integer overhangCrick3prime = 0
-  integer overhangWatson3prime = 0
-  string fileContent = 0
- }
+message TextFileSequence {
+  // A unique identifier for a thing
+  int32 id = 1;
+  // Designates the class
+  string type = 2;
+  // The format of a sequence file
+  SequenceFileFormat sequence_file_format = 3;
+  // Taken from pydna's `dseq::ovhg`An integer describing the length of the crick strand overhang in the 5' of the molecule, or 3' of the crick strand
+  int32 overhang_crick_N3prime = 4;
+  // The equivalent of `overhang_crick_3prime` but for the watson strand
+  int32 overhang_watson_N3prime = 5;
+  string file_content = 6;
+}
 // Represents the source of a sequence that is uploaded as a file
-message UploadedFileSource
- {
-  integer id = 0
-  string type = 0
-  string outputName = 0
-  integer databaseId = 0
- repeated  sourceInput input = 0
-  sequenceFileFormat sequenceFileFormat = 0
-  string fileName = 0
-  integer indexInFile = 0
-  boolean circularize = 0
-  sequenceRange coordinates = 0
- }
+message UploadedFileSource {
+  // A unique identifier for a thing
+  int32 id = 1;
+  // Designates the class
+  string type = 2;
+  // Used to specify the name of the output sequence
+  string output_name = 3;
+  // The id of an entity in a database
+  int32 database_id = 4;
+  // The inputs to this source. If the source represents external import of a sequence, it's empty.
+  repeated SourceInput input = 5;
+  // The format of a sequence file
+  SequenceFileFormat sequence_file_format = 6;
+  // The name of the file
+  string file_name = 7;
+  // The index of the sequence in the file
+  int32 index_in_file = 8;
+  // Whether the sequence should be circularized (FASTA only)
+  bool circularize = 9;
+  // If provided, coordinates within the sequence of the file to extract a subsequence
+  string coordinates = 10;
+}
 // Represents the source of a sequence that is identified by a WeKwikGene id
-message WekWikGeneIdSource
- {
-  integer id = 0
-  string type = 0
-  string outputName = 0
-  integer databaseId = 0
- repeated  sourceInput input = 0
-  string sequenceFileUrl = 0
-  string repositoryId = 0
- }
+message WekWikGeneIdSource {
+  // A unique identifier for a thing
+  int32 id = 1;
+  // Designates the class
+  string type = 2;
+  // Used to specify the name of the output sequence
+  string output_name = 3;
+  // The id of an entity in a database
+  int32 database_id = 4;
+  // The inputs to this source. If the source represents external import of a sequence, it's empty.
+  repeated SourceInput input = 5;
+  // The URL of a sequence file
+  string sequence_file_url = 6;
+  // The id of the gene in the WeKwikGene database
+  string repository_id = 7;
+}
+
+enum AddgeneSequenceType {
+  ADDGENE_SEQUENCE_TYPE_UNSPECIFIED = 0;
+  ADDGENE_SEQUENCE_TYPE_DEPOSITOR_FULL = 1;
+  ADDGENE_SEQUENCE_TYPE_ADDGENE_FULL = 2;
+}
+enum AssociatedFileType {
+  ASSOCIATED_FILE_TYPE_UNSPECIFIED = 0;
+  ASSOCIATED_FILE_TYPE_SEQUENCING_FILE = 1;
+}
+enum Collection {
+  COLLECTION_UNSPECIFIED = 0;
+  COLLECTION_ADDGENE_PLASMID = 1;
+  COLLECTION_OLIGO_PAIR = 2;
+}
+enum CollectionOptionType {
+  COLLECTION_OPTION_TYPE_UNSPECIFIED = 0;
+  COLLECTION_OPTION_TYPE_OLIGO_PAIR = 1;
+  COLLECTION_OPTION_TYPE_ADDGENE_PLASMID = 2;
+}
+enum GatewayReactionType {
+  GATEWAY_REACTION_TYPE_UNSPECIFIED = 0;
+  GATEWAY_REACTION_TYPE_LR = 1;
+  GATEWAY_REACTION_TYPE_BP = 2;
+}
+enum SequenceFileFormat {
+  SEQUENCE_FILE_FORMAT_UNSPECIFIED = 0;
+  SEQUENCE_FILE_FORMAT_FASTA = 1;
+  SEQUENCE_FILE_FORMAT_GENBANK = 2;
+  SEQUENCE_FILE_FORMAT_SNAPGENE = 3;
+  SEQUENCE_FILE_FORMAT_EMBL = 4;
+}

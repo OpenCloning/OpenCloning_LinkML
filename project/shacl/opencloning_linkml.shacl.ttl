@@ -1,2218 +1,2350 @@
-@prefix NCIT: <http://purl.obolibrary.org/obo/NCIT_> .
-@prefix bioschemas: <https://bioschemas.org/> .
 @prefix opencloning_linkml: <https://opencloning.github.io/OpenCloning_LinkML/> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
-@prefix schema1: <http://schema.org/> .
-@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix NCIT: <http://purl.obolibrary.org/obo/NCIT_> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-
-schema1:Thing a sh:NodeShape ;
-    sh:closed true ;
-    sh:ignoredProperties ( opencloning_linkml:overhang_watson_3prime opencloning_linkml:options opencloning_linkml:file_content opencloning_linkml:primer_design opencloning_linkml:circular opencloning_linkml:image opencloning_linkml:add_primer_features opencloning_linkml:description opencloning_linkml:file_name opencloning_linkml:gene_id opencloning_linkml:locus_tag opencloning_linkml:annotation_tool opencloning_linkml:overhang_crick_3prime rdf:type opencloning_linkml:output_name opencloning_linkml:recombinases opencloning_linkml:title opencloning_linkml:coordinates opencloning_linkml:annotation_tool_version opencloning_linkml:restriction_enzymes schema1:object schema1:name opencloning_linkml:left_edge opencloning_linkml:category_id opencloning_linkml:annotation_report opencloning_linkml:addgene_sequence_type opencloning_linkml:repository_id opencloning_linkml:sequence_file_url opencloning_linkml:circularize opencloning_linkml:sequence_file_format opencloning_linkml:assembly_accession opencloning_linkml:right_edge opencloning_linkml:reaction_type opencloning_linkml:type opencloning_linkml:sequence opencloning_linkml:greedy opencloning_linkml:index_in_file ) ;
-    sh:property [ sh:datatype xsd:integer ;
-            sh:description "A unique identifier for a thing" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 0 ;
-            sh:path schema1:identifier ] ;
-    sh:targetClass schema1:Thing .
-
-opencloning_linkml:AddgeneIdSource a sh:NodeShape ;
-    sh:closed true ;
-    sh:description "Represents the source of a sequence that is identified by an Addgene id" ;
-    sh:ignoredProperties ( rdf:type ) ;
-    sh:property [ sh:in ( "depositor-full" "addgene-full" ) ;
-            sh:maxCount 1 ;
-            sh:order 1 ;
-            sh:path opencloning_linkml:addgene_sequence_type ],
-        [ sh:datatype xsd:integer ;
-            sh:description "The id of an entity in a database" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 5 ;
-            sh:path schema1:identifier ],
-        [ sh:datatype xsd:string ;
-            sh:description "Used to specify the name of the output sequence" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 4 ;
-            sh:path opencloning_linkml:output_name ],
-        [ sh:datatype xsd:string ;
-            sh:description "The id of the sequence in the repository" ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 2 ;
-            sh:path opencloning_linkml:repository_id ],
-        [ sh:class schema1:Role ;
-            sh:description "The inputs to this source. If the source represents external import of a sequence, it's empty." ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:order 6 ;
-            sh:path schema1:object ],
-        [ sh:datatype xsd:string ;
-            sh:description "Designates the class" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 3 ;
-            sh:path opencloning_linkml:type ],
-        [ sh:datatype xsd:string ;
-            sh:description "The URL of a sequence file" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 0 ;
-            sh:path opencloning_linkml:sequence_file_url ;
-            sh:pattern "^https?:\\/\\/(www\\.)?[-a-zA-Z0-9@:%._\\+~#=]{1,256}\\.[a-zA-Z0-9()]{1,6}\\b([-a-zA-Z0-9()@:%_\\+.~#?&//=]*)$" ],
-        [ sh:datatype xsd:integer ;
-            sh:description "A unique identifier for a thing" ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 7 ;
-            sh:path schema1:identifier ] ;
-    sh:targetClass opencloning_linkml:AddgeneIdSource .
-
-opencloning_linkml:AnnotationSource a sh:NodeShape ;
-    sh:closed true ;
-    sh:description "Represents a computational step in which sequence features are annotated in a sequence" ;
-    sh:ignoredProperties ( rdf:type ) ;
-    sh:property [ sh:datatype xsd:string ;
-            sh:description "Designates the class" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 3 ;
-            sh:path opencloning_linkml:type ],
-        [ sh:class opencloning_linkml:AnnotationReport ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:order 2 ;
-            sh:path opencloning_linkml:annotation_report ],
-        [ sh:datatype xsd:integer ;
-            sh:description "The id of an entity in a database" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 5 ;
-            sh:path schema1:identifier ],
-        [ sh:datatype xsd:string ;
-            sh:description "The version of the annotation tool" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 1 ;
-            sh:path opencloning_linkml:annotation_tool_version ],
-        [ sh:in ( "plannotate" ) ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:order 0 ;
-            sh:path opencloning_linkml:annotation_tool ],
-        [ sh:datatype xsd:integer ;
-            sh:description "A unique identifier for a thing" ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 7 ;
-            sh:path schema1:identifier ],
-        [ sh:datatype xsd:string ;
-            sh:description "Used to specify the name of the output sequence" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 4 ;
-            sh:path opencloning_linkml:output_name ],
-        [ sh:class schema1:Role ;
-            sh:description "The inputs to this source. If the source represents external import of a sequence, it's empty." ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:order 6 ;
-            sh:path schema1:object ] ;
-    sh:targetClass opencloning_linkml:AnnotationSource .
-
-opencloning_linkml:AssemblyFragment a sh:NodeShape ;
-    sh:closed true ;
-    sh:description "Represents a fragment in an assembly" ;
-    sh:ignoredProperties ( rdf:type ) ;
-    sh:property [ sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 1 ;
-            sh:path opencloning_linkml:right_location ],
-        [ sh:class bioschemas:DNA ;
-            sh:description "The input sequence" ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:IRI ;
-            sh:order 4 ;
-            sh:path opencloning_linkml:sequence ],
-        [ sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 0 ;
-            sh:path opencloning_linkml:left_location ],
-        [ sh:datatype xsd:boolean ;
-            sh:description "Whether the sequence is reverse complemented in the assembly" ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 2 ;
-            sh:path opencloning_linkml:reverse_complemented ],
-        [ sh:datatype xsd:string ;
-            sh:description "Designates the class" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 3 ;
-            sh:path opencloning_linkml:type ] ;
-    sh:targetClass opencloning_linkml:AssemblyFragment .
-
-opencloning_linkml:AssemblySource a sh:NodeShape ;
-    sh:closed true ;
-    sh:description "Represents the source of a sequence that is an assembly of other sequences" ;
-    sh:ignoredProperties ( opencloning_linkml:recombinases opencloning_linkml:add_primer_features opencloning_linkml:restriction_enzymes opencloning_linkml:reaction_type rdf:type opencloning_linkml:greedy ) ;
-    sh:property [ sh:class schema1:Role ;
-            sh:description "The inputs to this source. If the source represents external import of a sequence, it's empty." ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:order 4 ;
-            sh:path schema1:object ],
-        [ sh:datatype xsd:boolean ;
-            sh:description "Whether the assembly is circular or not" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 0 ;
-            sh:path opencloning_linkml:circular ],
-        [ sh:datatype xsd:integer ;
-            sh:description "A unique identifier for a thing" ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 5 ;
-            sh:path schema1:identifier ],
-        [ sh:datatype xsd:string ;
-            sh:description "Designates the class" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 1 ;
-            sh:path opencloning_linkml:type ],
-        [ sh:datatype xsd:integer ;
-            sh:description "The id of an entity in a database" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 3 ;
-            sh:path schema1:identifier ],
-        [ sh:datatype xsd:string ;
-            sh:description "Used to specify the name of the output sequence" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 2 ;
-            sh:path opencloning_linkml:output_name ] ;
-    sh:targetClass opencloning_linkml:AssemblySource .
-
-opencloning_linkml:BenchlingUrlSource a sh:NodeShape ;
-    sh:closed true ;
-    sh:description "Represents the source of a sequence that is identified by a Benchling URL" ;
-    sh:ignoredProperties ( rdf:type ) ;
-    sh:property [ sh:datatype xsd:integer ;
-            sh:description "The id of an entity in a database" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 3 ;
-            sh:path schema1:identifier ],
-        [ sh:datatype xsd:string ;
-            sh:description "The url of the gb file associated with the sequence" ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 0 ;
-            sh:path opencloning_linkml:repository_id ;
-            sh:pattern "^https:\\/\\/benchling\\.com\\/.+\\.gb$" ],
-        [ sh:class schema1:Role ;
-            sh:description "The inputs to this source. If the source represents external import of a sequence, it's empty." ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:order 4 ;
-            sh:path schema1:object ],
-        [ sh:datatype xsd:integer ;
-            sh:description "A unique identifier for a thing" ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 5 ;
-            sh:path schema1:identifier ],
-        [ sh:datatype xsd:string ;
-            sh:description "Used to specify the name of the output sequence" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 2 ;
-            sh:path opencloning_linkml:output_name ],
-        [ sh:datatype xsd:string ;
-            sh:description "Designates the class" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 1 ;
-            sh:path opencloning_linkml:type ] ;
-    sh:targetClass opencloning_linkml:BenchlingUrlSource .
-
-opencloning_linkml:CRISPRSource a sh:NodeShape ;
-    sh:closed true ;
-    sh:description "Represents the source of a sequence that is generated by CRISPR" ;
-    sh:ignoredProperties ( rdf:type ) ;
-    sh:property [ sh:class schema1:Role ;
-            sh:description "The inputs to this source. If the source represents external import of a sequence, it's empty." ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:order 4 ;
-            sh:path schema1:object ],
-        [ sh:datatype xsd:string ;
-            sh:description "Designates the class" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 1 ;
-            sh:path opencloning_linkml:type ],
-        [ sh:datatype xsd:integer ;
-            sh:description "A unique identifier for a thing" ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 5 ;
-            sh:path schema1:identifier ],
-        [ sh:datatype xsd:boolean ;
-            sh:description "Whether the assembly is circular or not" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 0 ;
-            sh:path opencloning_linkml:circular ],
-        [ sh:datatype xsd:integer ;
-            sh:description "The id of an entity in a database" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 3 ;
-            sh:path schema1:identifier ],
-        [ sh:datatype xsd:string ;
-            sh:description "Used to specify the name of the output sequence" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 2 ;
-            sh:path opencloning_linkml:output_name ] ;
-    sh:targetClass opencloning_linkml:CRISPRSource .
-
-opencloning_linkml:CloningStrategy a sh:NodeShape ;
-    sh:closed true ;
-    sh:description "Represents a cloning strategy" ;
-    sh:ignoredProperties ( rdf:type ) ;
-    sh:property [ sh:description "The version of the backend that was used to generate this cloning strategy" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 6 ;
-            sh:path opencloning_linkml:backend_version ],
-        [ sh:class opencloning_linkml:AssociatedFile ;
-            sh:description "Files associated with this cloning strategy" ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:order 4 ;
-            sh:path opencloning_linkml:files ],
-        [ sh:description "The version of the frontend that was used to generate this cloning strategy" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 7 ;
-            sh:path opencloning_linkml:frontend_version ],
-        [ sh:class schema1:CreateAction ;
-            sh:description "The sources of the sequences that are used in the cloning strategy" ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:IRI ;
-            sh:order 1 ;
-            sh:path opencloning_linkml:sources ],
-        [ sh:description "The version of the schema that was used to generate this cloning strategy" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 5 ;
-            sh:path opencloning_linkml:schema_version ],
-        [ sh:class bioschemas:DNA ;
-            sh:description "The sequences that are used in the cloning strategy" ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:IRI ;
-            sh:order 0 ;
-            sh:path opencloning_linkml:sequences ],
-        [ sh:datatype xsd:string ;
-            sh:description "A description of the cloning strategy" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 3 ;
-            sh:path opencloning_linkml:description ],
-        [ sh:class opencloning_linkml:Primer ;
-            sh:description "The primers that are used in the cloning strategy" ;
-            sh:nodeKind sh:IRI ;
-            sh:order 2 ;
-            sh:path opencloning_linkml:primers ] ;
-    sh:targetClass opencloning_linkml:CloningStrategy .
-
-opencloning_linkml:CollectionSource a sh:NodeShape ;
-    sh:closed true ;
-    sh:description "Represents a collection of possible sources in a template" ;
-    sh:ignoredProperties ( rdf:type ) ;
-    sh:property [ sh:datatype xsd:string ;
-            sh:description "URL and size of the image representing this category. For images with size specification, this is a list with two elements: [url, size]." ;
-            sh:nodeKind sh:Literal ;
-            sh:order 3 ;
-            sh:path opencloning_linkml:image ],
-        [ sh:datatype xsd:string ;
-            sh:description "Used to specify the name of the output sequence" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 6 ;
-            sh:path opencloning_linkml:output_name ],
-        [ sh:class opencloning_linkml:CollectionOption ;
-            sh:description "The options available in this category." ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:order 4 ;
-            sh:path opencloning_linkml:options ],
-        [ sh:datatype xsd:string ;
-            sh:description "Designates the class" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 5 ;
-            sh:path opencloning_linkml:type ],
-        [ sh:datatype xsd:string ;
-            sh:description "A description of the category" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 2 ;
-            sh:path opencloning_linkml:description ],
-        [ sh:datatype xsd:integer ;
-            sh:description "A unique identifier for a thing" ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 9 ;
-            sh:path schema1:identifier ],
-        [ sh:datatype xsd:string ;
-            sh:description "The identifier of the category of the part in the template" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 0 ;
-            sh:path opencloning_linkml:category_id ],
-        [ sh:class schema1:Role ;
-            sh:description "The inputs to this source. If the source represents external import of a sequence, it's empty." ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:order 8 ;
-            sh:path schema1:object ],
-        [ sh:datatype xsd:integer ;
-            sh:description "The id of an entity in a database" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 7 ;
-            sh:path schema1:identifier ],
-        [ sh:datatype xsd:string ;
-            sh:description "The title of the category" ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 1 ;
-            sh:path opencloning_linkml:title ] ;
-    sh:targetClass opencloning_linkml:CollectionSource .
-
-opencloning_linkml:CreLoxRecombinationSource a sh:NodeShape ;
-    sh:closed true ;
-    sh:description "Represents the source of a sequence that is generated by Cre - Lox recombination" ;
-    sh:ignoredProperties ( rdf:type ) ;
-    sh:property [ sh:datatype xsd:boolean ;
-            sh:description "Whether the assembly is circular or not" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 0 ;
-            sh:path opencloning_linkml:circular ],
-        [ sh:class schema1:Role ;
-            sh:description "The inputs to this source. If the source represents external import of a sequence, it's empty." ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:order 4 ;
-            sh:path schema1:object ],
-        [ sh:datatype xsd:integer ;
-            sh:description "The id of an entity in a database" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 3 ;
-            sh:path schema1:identifier ],
-        [ sh:datatype xsd:integer ;
-            sh:description "A unique identifier for a thing" ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 5 ;
-            sh:path schema1:identifier ],
-        [ sh:datatype xsd:string ;
-            sh:description "Designates the class" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 1 ;
-            sh:path opencloning_linkml:type ],
-        [ sh:datatype xsd:string ;
-            sh:description "Used to specify the name of the output sequence" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 2 ;
-            sh:path opencloning_linkml:output_name ] ;
-    sh:targetClass opencloning_linkml:CreLoxRecombinationSource .
-
-opencloning_linkml:DatabaseSource a sh:NodeShape ;
-    sh:closed true ;
-    sh:description "Represents the source of a sequence that is identified by a database id" ;
-    sh:ignoredProperties ( rdf:type ) ;
-    sh:property [ sh:class schema1:Role ;
-            sh:description "The inputs to this source. If the source represents external import of a sequence, it's empty." ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:order 3 ;
-            sh:path schema1:object ],
-        [ sh:datatype xsd:string ;
-            sh:description "Designates the class" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 1 ;
-            sh:path opencloning_linkml:type ],
-        [ sh:datatype xsd:integer ;
-            sh:description "The id of an entity in a database" ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 0 ;
-            sh:path schema1:identifier ],
-        [ sh:datatype xsd:integer ;
-            sh:description "A unique identifier for a thing" ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 4 ;
-            sh:path schema1:identifier ],
-        [ sh:datatype xsd:string ;
-            sh:description "Used to specify the name of the output sequence" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 2 ;
-            sh:path opencloning_linkml:output_name ] ;
-    sh:targetClass opencloning_linkml:DatabaseSource .
-
-opencloning_linkml:EuroscarfSource a sh:NodeShape ;
-    sh:closed true ;
-    sh:description "Represents the source of a sequence from the Euroscarf plasmid library" ;
-    sh:ignoredProperties ( rdf:type ) ;
-    sh:property [ sh:datatype xsd:integer ;
-            sh:description "A unique identifier for a thing" ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 5 ;
-            sh:path schema1:identifier ],
-        [ sh:datatype xsd:string ;
-            sh:description "The id of the plasmid in the Euroscarf plasmid library" ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 0 ;
-            sh:path opencloning_linkml:repository_id ;
-            sh:pattern "^P\\d+$" ],
-        [ sh:class schema1:Role ;
-            sh:description "The inputs to this source. If the source represents external import of a sequence, it's empty." ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:order 4 ;
-            sh:path schema1:object ],
-        [ sh:datatype xsd:string ;
-            sh:description "Used to specify the name of the output sequence" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 2 ;
-            sh:path opencloning_linkml:output_name ],
-        [ sh:datatype xsd:integer ;
-            sh:description "The id of an entity in a database" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 3 ;
-            sh:path schema1:identifier ],
-        [ sh:datatype xsd:string ;
-            sh:description "Designates the class" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 1 ;
-            sh:path opencloning_linkml:type ] ;
-    sh:targetClass opencloning_linkml:EuroscarfSource .
-
-opencloning_linkml:GatewaySource a sh:NodeShape ;
-    sh:closed true ;
-    sh:description "Represents the source of a sequence that is generated by Gateway cloning" ;
-    sh:ignoredProperties ( rdf:type ) ;
-    sh:property [ sh:datatype xsd:boolean ;
-            sh:description "Whether to use a greedy consensus sequence for att sites (see https://github.com/manulera/GateWayMine)" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 1 ;
-            sh:path opencloning_linkml:greedy ],
-        [ sh:datatype xsd:string ;
-            sh:description "Designates the class" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 3 ;
-            sh:path opencloning_linkml:type ],
-        [ sh:in ( "LR" "BP" ) ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:order 0 ;
-            sh:path opencloning_linkml:reaction_type ],
-        [ sh:datatype xsd:boolean ;
-            sh:description "Whether the assembly is circular or not" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 2 ;
-            sh:path opencloning_linkml:circular ],
-        [ sh:datatype xsd:integer ;
-            sh:description "The id of an entity in a database" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 5 ;
-            sh:path schema1:identifier ],
-        [ sh:datatype xsd:string ;
-            sh:description "Used to specify the name of the output sequence" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 4 ;
-            sh:path opencloning_linkml:output_name ],
-        [ sh:class schema1:Role ;
-            sh:description "The inputs to this source. If the source represents external import of a sequence, it's empty." ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:order 6 ;
-            sh:path schema1:object ],
-        [ sh:datatype xsd:integer ;
-            sh:description "A unique identifier for a thing" ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 7 ;
-            sh:path schema1:identifier ] ;
-    sh:targetClass opencloning_linkml:GatewaySource .
-
-opencloning_linkml:GenomeCoordinatesSource a sh:NodeShape ;
-    sh:closed true ;
-    sh:description "Represents the source of a sequence that is identified by genome coordinates, requested from NCBI" ;
-    sh:ignoredProperties ( rdf:type ) ;
-    sh:property [ sh:datatype xsd:integer ;
-            sh:description "A unique identifier for a thing" ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 9 ;
-            sh:path schema1:identifier ],
-        [ sh:datatype xsd:string ;
-            sh:description "The locus tag of the sequence" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 1 ;
-            sh:path opencloning_linkml:locus_tag ],
-        [ sh:datatype xsd:string ;
-            sh:description "The accession of the assembly" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 0 ;
-            sh:path opencloning_linkml:assembly_accession ],
-        [ sh:datatype xsd:string ;
-            sh:description "The sequence accession (e.g. X60065.1)" ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 4 ;
-            sh:path opencloning_linkml:repository_id ],
-        [ sh:datatype xsd:string ;
-            sh:description "Designates the class" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 5 ;
-            sh:path opencloning_linkml:type ],
-        [ sh:description "If provided, represents the location of a subsequence within the sequence identified by the sequence accession." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 3 ;
-            sh:path opencloning_linkml:coordinates ],
-        [ sh:datatype xsd:integer ;
-            sh:description "The gene id of the sequence" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 2 ;
-            sh:path opencloning_linkml:gene_id ],
-        [ sh:class schema1:Role ;
-            sh:description "The inputs to this source. If the source represents external import of a sequence, it's empty." ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:order 8 ;
-            sh:path schema1:object ],
-        [ sh:datatype xsd:string ;
-            sh:description "Used to specify the name of the output sequence" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 6 ;
-            sh:path opencloning_linkml:output_name ],
-        [ sh:datatype xsd:integer ;
-            sh:description "The id of an entity in a database" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 7 ;
-            sh:path schema1:identifier ] ;
-    sh:targetClass opencloning_linkml:GenomeCoordinatesSource .
-
-opencloning_linkml:GibsonAssemblySource a sh:NodeShape ;
-    sh:closed true ;
-    sh:description "Represents the source of a sequence that is generated by Gibson assembly" ;
-    sh:ignoredProperties ( rdf:type ) ;
-    sh:property [ sh:datatype xsd:string ;
-            sh:description "Used to specify the name of the output sequence" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 2 ;
-            sh:path opencloning_linkml:output_name ],
-        [ sh:datatype xsd:boolean ;
-            sh:description "Whether the assembly is circular or not" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 0 ;
-            sh:path opencloning_linkml:circular ],
-        [ sh:datatype xsd:string ;
-            sh:description "Designates the class" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 1 ;
-            sh:path opencloning_linkml:type ],
-        [ sh:datatype xsd:integer ;
-            sh:description "A unique identifier for a thing" ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 5 ;
-            sh:path schema1:identifier ],
-        [ sh:class schema1:Role ;
-            sh:description "The inputs to this source. If the source represents external import of a sequence, it's empty." ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:order 4 ;
-            sh:path schema1:object ],
-        [ sh:datatype xsd:integer ;
-            sh:description "The id of an entity in a database" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 3 ;
-            sh:path schema1:identifier ] ;
-    sh:targetClass opencloning_linkml:GibsonAssemblySource .
-
-opencloning_linkml:HomologousRecombinationSource a sh:NodeShape ;
-    sh:closed true ;
-    sh:description "Represents the source of a sequence that is generated by homologous recombination" ;
-    sh:ignoredProperties ( rdf:type ) ;
-    sh:property [ sh:datatype xsd:string ;
-            sh:description "Used to specify the name of the output sequence" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 2 ;
-            sh:path opencloning_linkml:output_name ],
-        [ sh:datatype xsd:boolean ;
-            sh:description "Whether the assembly is circular or not" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 0 ;
-            sh:path opencloning_linkml:circular ],
-        [ sh:datatype xsd:string ;
-            sh:description "Designates the class" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 1 ;
-            sh:path opencloning_linkml:type ],
-        [ sh:class schema1:Role ;
-            sh:description "The inputs to this source. If the source represents external import of a sequence, it's empty." ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:order 4 ;
-            sh:path schema1:object ],
-        [ sh:datatype xsd:integer ;
-            sh:description "The id of an entity in a database" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 3 ;
-            sh:path schema1:identifier ],
-        [ sh:datatype xsd:integer ;
-            sh:description "A unique identifier for a thing" ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 5 ;
-            sh:path schema1:identifier ] ;
-    sh:targetClass opencloning_linkml:HomologousRecombinationSource .
-
-opencloning_linkml:IGEMSource a sh:NodeShape ;
-    sh:closed true ;
-    sh:description "Represents the source of a sequence from an iGEM collection" ;
-    sh:ignoredProperties ( rdf:type ) ;
-    sh:property [ sh:datatype xsd:string ;
-            sh:description "The unique identifier of the sequence in the iGEM collection (for now, {part_id}-{plasmid_backbone}) pattern: ^[^-]+-[^-]+$" ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 1 ;
-            sh:path opencloning_linkml:repository_id ],
-        [ sh:datatype xsd:integer ;
-            sh:description "The id of an entity in a database" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 4 ;
-            sh:path schema1:identifier ],
-        [ sh:datatype xsd:string ;
-            sh:description "Designates the class" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 2 ;
-            sh:path opencloning_linkml:type ],
-        [ sh:datatype xsd:string ;
-            sh:description "Used to specify the name of the output sequence" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 3 ;
-            sh:path opencloning_linkml:output_name ],
-        [ sh:class schema1:Role ;
-            sh:description "The inputs to this source. If the source represents external import of a sequence, it's empty." ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:order 5 ;
-            sh:path schema1:object ],
-        [ sh:datatype xsd:string ;
-            sh:description "The URL of the sequence file, for now github repository" ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 0 ;
-            sh:path opencloning_linkml:sequence_file_url ;
-            sh:pattern "^.*.gb$" ],
-        [ sh:datatype xsd:integer ;
-            sh:description "A unique identifier for a thing" ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 6 ;
-            sh:path schema1:identifier ] ;
-    sh:targetClass opencloning_linkml:IGEMSource .
-
-opencloning_linkml:InFusionSource a sh:NodeShape ;
-    sh:closed true ;
-    sh:description "Represents the source of a sequence that is generated by In-Fusion cloning by Takara Bio" ;
-    sh:ignoredProperties ( rdf:type ) ;
-    sh:property [ sh:datatype xsd:boolean ;
-            sh:description "Whether the assembly is circular or not" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 0 ;
-            sh:path opencloning_linkml:circular ],
-        [ sh:class schema1:Role ;
-            sh:description "The inputs to this source. If the source represents external import of a sequence, it's empty." ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:order 4 ;
-            sh:path schema1:object ],
-        [ sh:datatype xsd:string ;
-            sh:description "Designates the class" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 1 ;
-            sh:path opencloning_linkml:type ],
-        [ sh:datatype xsd:integer ;
-            sh:description "The id of an entity in a database" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 3 ;
-            sh:path schema1:identifier ],
-        [ sh:datatype xsd:string ;
-            sh:description "Used to specify the name of the output sequence" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 2 ;
-            sh:path opencloning_linkml:output_name ],
-        [ sh:datatype xsd:integer ;
-            sh:description "A unique identifier for a thing" ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 5 ;
-            sh:path schema1:identifier ] ;
-    sh:targetClass opencloning_linkml:InFusionSource .
-
-opencloning_linkml:InVivoAssemblySource a sh:NodeShape ;
-    sh:closed true ;
-    sh:description "Represents the source of a sequence that is generated by in vivo assembly. Algorithmically equivalent to Gibson assembly." ;
-    sh:ignoredProperties ( rdf:type ) ;
-    sh:property [ sh:datatype xsd:integer ;
-            sh:description "A unique identifier for a thing" ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 5 ;
-            sh:path schema1:identifier ],
-        [ sh:datatype xsd:boolean ;
-            sh:description "Whether the assembly is circular or not" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 0 ;
-            sh:path opencloning_linkml:circular ],
-        [ sh:class schema1:Role ;
-            sh:description "The inputs to this source. If the source represents external import of a sequence, it's empty." ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:order 4 ;
-            sh:path schema1:object ],
-        [ sh:datatype xsd:integer ;
-            sh:description "The id of an entity in a database" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 3 ;
-            sh:path schema1:identifier ],
-        [ sh:datatype xsd:string ;
-            sh:description "Used to specify the name of the output sequence" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 2 ;
-            sh:path opencloning_linkml:output_name ],
-        [ sh:datatype xsd:string ;
-            sh:description "Designates the class" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 1 ;
-            sh:path opencloning_linkml:type ] ;
-    sh:targetClass opencloning_linkml:InVivoAssemblySource .
-
-opencloning_linkml:LigationSource a sh:NodeShape ;
-    sh:closed true ;
-    sh:description "Represents the source of a sequence that is generated by ligation with sticky or blunt ends." ;
-    sh:ignoredProperties ( rdf:type ) ;
-    sh:property [ sh:datatype xsd:integer ;
-            sh:description "The id of an entity in a database" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 3 ;
-            sh:path schema1:identifier ],
-        [ sh:datatype xsd:string ;
-            sh:description "Designates the class" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 1 ;
-            sh:path opencloning_linkml:type ],
-        [ sh:datatype xsd:integer ;
-            sh:description "A unique identifier for a thing" ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 5 ;
-            sh:path schema1:identifier ],
-        [ sh:datatype xsd:boolean ;
-            sh:description "Whether the assembly is circular or not" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 0 ;
-            sh:path opencloning_linkml:circular ],
-        [ sh:datatype xsd:string ;
-            sh:description "Used to specify the name of the output sequence" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 2 ;
-            sh:path opencloning_linkml:output_name ],
-        [ sh:class schema1:Role ;
-            sh:description "The inputs to this source. If the source represents external import of a sequence, it's empty." ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:order 4 ;
-            sh:path schema1:object ] ;
-    sh:targetClass opencloning_linkml:LigationSource .
-
-opencloning_linkml:ManuallyTypedSequence a sh:NodeShape ;
-    sh:closed true ;
-    sh:description "Represents a sequence that is manually typed by the user" ;
-    sh:ignoredProperties ( rdf:type ) ;
-    sh:property [ sh:datatype xsd:string ;
-            sh:description "Designates the class" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 5 ;
-            sh:path opencloning_linkml:type ],
-        [ sh:datatype xsd:integer ;
-            sh:description "The equivalent of `overhang_crick_3prime` but for the watson strand" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 1 ;
-            sh:path opencloning_linkml:overhang_watson_3prime ],
-        [ sh:datatype xsd:string ;
-            sh:description "The sequence of the manually typed sequence" ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 2 ;
-            sh:path opencloning_linkml:sequence ;
-            sh:pattern "^[acgtACGT]+$" ],
-        [ sh:datatype xsd:boolean ;
-            sh:description "Whether the sequence is circular or linear" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 3 ;
-            sh:path opencloning_linkml:circular ],
-        [ sh:datatype xsd:integer ;
-            sh:description "Taken from pydna's `dseq::ovhg`An integer describing the length of the crick strand overhang in the 5' of the molecule, or 3' of the crick strand" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 0 ;
-            sh:path opencloning_linkml:overhang_crick_3prime ],
-        [ sh:datatype xsd:integer ;
-            sh:description "A unique identifier for a thing" ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 4 ;
-            sh:path schema1:identifier ] ;
-    sh:targetClass opencloning_linkml:ManuallyTypedSequence .
-
-opencloning_linkml:ManuallyTypedSource a sh:NodeShape ;
-    sh:closed true ;
-    sh:description "Represents the source of a sequence that is manually typed by the user" ;
-    sh:ignoredProperties ( rdf:type ) ;
-    sh:property [ sh:datatype xsd:string ;
-            sh:description "Used to specify the name of the output sequence" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 1 ;
-            sh:path opencloning_linkml:output_name ],
-        [ sh:datatype xsd:integer ;
-            sh:description "The id of an entity in a database" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 2 ;
-            sh:path schema1:identifier ],
-        [ sh:datatype xsd:string ;
-            sh:description "Designates the class" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 0 ;
-            sh:path opencloning_linkml:type ],
-        [ sh:datatype xsd:integer ;
-            sh:description "A unique identifier for a thing" ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 4 ;
-            sh:path schema1:identifier ],
-        [ sh:class schema1:Role ;
-            sh:description "The inputs to this source. If the source represents external import of a sequence, it's empty." ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:order 3 ;
-            sh:path schema1:object ] ;
-    sh:targetClass opencloning_linkml:ManuallyTypedSource .
-
-opencloning_linkml:NCBISequenceSource a sh:NodeShape ;
-    sh:closed true ;
-    sh:description "Represents the source of a sequence that is identified by an NCBI sequence accession" ;
-    sh:ignoredProperties ( opencloning_linkml:locus_tag rdf:type opencloning_linkml:assembly_accession opencloning_linkml:gene_id ) ;
-    sh:property [ sh:datatype xsd:string ;
-            sh:description "Designates the class" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 2 ;
-            sh:path opencloning_linkml:type ],
-        [ sh:datatype xsd:integer ;
-            sh:description "A unique identifier for a thing" ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 6 ;
-            sh:path schema1:identifier ],
-        [ sh:datatype xsd:string ;
-            sh:description "Used to specify the name of the output sequence" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 3 ;
-            sh:path opencloning_linkml:output_name ],
-        [ sh:datatype xsd:string ;
-            sh:description "The sequence accession (e.g. X60065.1)" ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 1 ;
-            sh:path opencloning_linkml:repository_id ],
-        [ sh:datatype xsd:integer ;
-            sh:description "The id of an entity in a database" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 4 ;
-            sh:path schema1:identifier ],
-        [ sh:description "If provided, represents the location of a subsequence within the sequence identified by the sequence accession." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 0 ;
-            sh:path opencloning_linkml:coordinates ],
-        [ sh:class schema1:Role ;
-            sh:description "The inputs to this source. If the source represents external import of a sequence, it's empty." ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:order 5 ;
-            sh:path schema1:object ] ;
-    sh:targetClass opencloning_linkml:NCBISequenceSource .
-
-opencloning_linkml:OligoHybridizationSource a sh:NodeShape ;
-    sh:closed true ;
-    sh:description "Represents the source of a sequence that is generated by oligo hybridization" ;
-    sh:ignoredProperties ( rdf:type ) ;
-    sh:property [ sh:datatype xsd:integer ;
-            sh:description "The id of an entity in a database" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 3 ;
-            sh:path schema1:identifier ],
-        [ sh:class schema1:Role ;
-            sh:description "The inputs to this source. If the source represents external import of a sequence, it's empty." ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:order 4 ;
-            sh:path schema1:object ],
-        [ sh:datatype xsd:string ;
-            sh:description "Designates the class" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 1 ;
-            sh:path opencloning_linkml:type ],
-        [ sh:datatype xsd:integer ;
-            sh:description "Taken from pydna's `dseq::ovhg`An integer describing the length of the crick strand overhang in the 5' of the molecule, or 3' of the crick strand" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 0 ;
-            sh:path opencloning_linkml:overhang_crick_3prime ],
-        [ sh:datatype xsd:integer ;
-            sh:description "A unique identifier for a thing" ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 5 ;
-            sh:path schema1:identifier ],
-        [ sh:datatype xsd:string ;
-            sh:description "Used to specify the name of the output sequence" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 2 ;
-            sh:path opencloning_linkml:output_name ] ;
-    sh:targetClass opencloning_linkml:OligoHybridizationSource .
-
-opencloning_linkml:OpenDNACollectionsSource a sh:NodeShape ;
-    sh:closed true ;
-    sh:description "Represents the source of a sequence from the Open DNA collections" ;
-    sh:ignoredProperties ( rdf:type ) ;
-    sh:property [ sh:datatype xsd:string ;
-            sh:description "Subpath of the sequence in the Open DNA collections repository" ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 1 ;
-            sh:path opencloning_linkml:repository_id ;
-            sh:pattern "^[^\\/]+\\/[^\\/]+$" ],
-        [ sh:datatype xsd:string ;
-            sh:description "The URL of a sequence file" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 0 ;
-            sh:path opencloning_linkml:sequence_file_url ;
-            sh:pattern "^https?:\\/\\/(www\\.)?[-a-zA-Z0-9@:%._\\+~#=]{1,256}\\.[a-zA-Z0-9()]{1,6}\\b([-a-zA-Z0-9()@:%_\\+.~#?&//=]*)$" ],
-        [ sh:datatype xsd:integer ;
-            sh:description "The id of an entity in a database" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 4 ;
-            sh:path schema1:identifier ],
-        [ sh:datatype xsd:string ;
-            sh:description "Used to specify the name of the output sequence" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 3 ;
-            sh:path opencloning_linkml:output_name ],
-        [ sh:datatype xsd:integer ;
-            sh:description "A unique identifier for a thing" ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 6 ;
-            sh:path schema1:identifier ],
-        [ sh:datatype xsd:string ;
-            sh:description "Designates the class" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 2 ;
-            sh:path opencloning_linkml:type ],
-        [ sh:class schema1:Role ;
-            sh:description "The inputs to this source. If the source represents external import of a sequence, it's empty." ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:order 5 ;
-            sh:path schema1:object ] ;
-    sh:targetClass opencloning_linkml:OpenDNACollectionsSource .
-
-opencloning_linkml:OverlapExtensionPCRLigationSource a sh:NodeShape ;
-    sh:closed true ;
-    sh:description "Represents the source of a sequence that is generated by ligation of PCR products as part of overlap extension PCR. Algorithmically equivalent to Gibson assembly." ;
-    sh:ignoredProperties ( rdf:type ) ;
-    sh:property [ sh:datatype xsd:integer ;
-            sh:description "The id of an entity in a database" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 3 ;
-            sh:path schema1:identifier ],
-        [ sh:datatype xsd:integer ;
-            sh:description "A unique identifier for a thing" ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 5 ;
-            sh:path schema1:identifier ],
-        [ sh:datatype xsd:string ;
-            sh:description "Used to specify the name of the output sequence" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 2 ;
-            sh:path opencloning_linkml:output_name ],
-        [ sh:class schema1:Role ;
-            sh:description "The inputs to this source. If the source represents external import of a sequence, it's empty." ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:order 4 ;
-            sh:path schema1:object ],
-        [ sh:datatype xsd:string ;
-            sh:description "Designates the class" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 1 ;
-            sh:path opencloning_linkml:type ],
-        [ sh:datatype xsd:boolean ;
-            sh:description "Whether the assembly is circular or not" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 0 ;
-            sh:path opencloning_linkml:circular ] ;
-    sh:targetClass opencloning_linkml:OverlapExtensionPCRLigationSource .
-
-opencloning_linkml:PCRSource a sh:NodeShape ;
-    sh:closed true ;
-    sh:description "Represents the source of a sequence that is generated by PCR" ;
-    sh:ignoredProperties ( rdf:type ) ;
-    sh:property [ sh:datatype xsd:integer ;
-            sh:description "A unique identifier for a thing" ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 6 ;
-            sh:path schema1:identifier ],
-        [ sh:datatype xsd:boolean ;
-            sh:description "Whether the assembly is circular or not" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 1 ;
-            sh:path opencloning_linkml:circular ],
-        [ sh:datatype xsd:string ;
-            sh:description "Used to specify the name of the output sequence" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 3 ;
-            sh:path opencloning_linkml:output_name ],
-        [ sh:datatype xsd:string ;
-            sh:description "Designates the class" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 2 ;
-            sh:path opencloning_linkml:type ],
-        [ sh:datatype xsd:boolean ;
-            sh:description "Whether to add primer features to the PCR product" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 0 ;
-            sh:path opencloning_linkml:add_primer_features ],
-        [ sh:class schema1:Role ;
-            sh:description "The inputs to this source. If the source represents external import of a sequence, it's empty." ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:order 5 ;
-            sh:path schema1:object ],
-        [ sh:datatype xsd:integer ;
-            sh:description "The id of an entity in a database" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 4 ;
-            sh:path schema1:identifier ] ;
-    sh:targetClass opencloning_linkml:PCRSource .
-
-opencloning_linkml:PlannotateAnnotationReport a sh:NodeShape ;
-    sh:closed true ;
-    sh:description "Represents a report of an annotation step using Plannotate" ;
-    sh:ignoredProperties ( rdf:type ) ;
-    sh:property [ sh:datatype xsd:integer ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 1 ;
-            sh:path opencloning_linkml:start_location ],
-        [ sh:datatype xsd:string ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 9 ;
-            sh:path opencloning_linkml:database ],
-        [ sh:datatype xsd:string ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 0 ;
-            sh:path opencloning_linkml:sseqid ],
-        [ sh:datatype xsd:string ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 11 ;
-            sh:path opencloning_linkml:Type ],
-        [ sh:datatype xsd:float ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 7 ;
-            sh:path opencloning_linkml:percent_match_length ],
-        [ sh:datatype xsd:float ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 4 ;
-            sh:path opencloning_linkml:percent_identity ],
-        [ sh:datatype xsd:integer ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 5 ;
-            sh:path opencloning_linkml:full_length_of_feature_in_db ],
-        [ sh:datatype xsd:string ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 12 ;
-            sh:path opencloning_linkml:Description ],
-        [ sh:datatype xsd:boolean ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 8 ;
-            sh:path opencloning_linkml:fragment ],
-        [ sh:datatype xsd:integer ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 6 ;
-            sh:path opencloning_linkml:length_of_found_feature ],
-        [ sh:datatype xsd:integer ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 2 ;
-            sh:path opencloning_linkml:end_location ],
-        [ sh:datatype xsd:string ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 10 ;
-            sh:path opencloning_linkml:Feature ],
-        [ sh:datatype xsd:string ;
-            sh:description "Designates the class" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 14 ;
-            sh:path opencloning_linkml:type ],
-        [ sh:datatype xsd:string ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 13 ;
-            sh:path opencloning_linkml:sequence ],
-        [ sh:datatype xsd:integer ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 3 ;
-            sh:path opencloning_linkml:strand ] ;
-    sh:targetClass opencloning_linkml:PlannotateAnnotationReport .
-
-opencloning_linkml:PolymeraseExtensionSource a sh:NodeShape ;
-    sh:closed true ;
-    sh:description "Represents the source of a sequence that is generated by polymerase extension" ;
-    sh:ignoredProperties ( rdf:type ) ;
-    sh:property [ sh:datatype xsd:integer ;
-            sh:description "The id of an entity in a database" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 2 ;
-            sh:path schema1:identifier ],
-        [ sh:datatype xsd:string ;
-            sh:description "Used to specify the name of the output sequence" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 1 ;
-            sh:path opencloning_linkml:output_name ],
-        [ sh:datatype xsd:integer ;
-            sh:description "A unique identifier for a thing" ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 4 ;
-            sh:path schema1:identifier ],
-        [ sh:class schema1:Role ;
-            sh:description "The inputs to this source. If the source represents external import of a sequence, it's empty." ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:order 3 ;
-            sh:path schema1:object ],
-        [ sh:datatype xsd:string ;
-            sh:description "Designates the class" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 0 ;
-            sh:path opencloning_linkml:type ] ;
-    sh:targetClass opencloning_linkml:PolymeraseExtensionSource .
-
-opencloning_linkml:RecombinaseSource a sh:NodeShape ;
-    sh:closed true ;
-    sh:description "Represents the source of a sequence that is generated by recombination using one or more recombinases" ;
-    sh:ignoredProperties ( rdf:type ) ;
-    sh:property [ sh:datatype xsd:integer ;
-            sh:description "A unique identifier for a thing" ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 6 ;
-            sh:path schema1:identifier ],
-        [ sh:class schema1:Role ;
-            sh:description "The inputs to this source. If the source represents external import of a sequence, it's empty." ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:order 5 ;
-            sh:path schema1:object ],
-        [ sh:class opencloning_linkml:Recombinase ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:order 0 ;
-            sh:path opencloning_linkml:recombinases ],
-        [ sh:datatype xsd:string ;
-            sh:description "Used to specify the name of the output sequence" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 3 ;
-            sh:path opencloning_linkml:output_name ],
-        [ sh:datatype xsd:string ;
-            sh:description "Designates the class" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 2 ;
-            sh:path opencloning_linkml:type ],
-        [ sh:datatype xsd:boolean ;
-            sh:description "Whether the assembly is circular or not" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 1 ;
-            sh:path opencloning_linkml:circular ],
-        [ sh:datatype xsd:integer ;
-            sh:description "The id of an entity in a database" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 4 ;
-            sh:path schema1:identifier ] ;
-    sh:targetClass opencloning_linkml:RecombinaseSource .
-
-opencloning_linkml:RepositoryIdSource a sh:NodeShape ;
-    sh:closed true ;
-    sh:description "Represents the source of a sequence that is identified by a repository id" ;
-    sh:ignoredProperties ( opencloning_linkml:addgene_sequence_type opencloning_linkml:sequence_file_url opencloning_linkml:coordinates opencloning_linkml:assembly_accession opencloning_linkml:gene_id opencloning_linkml:locus_tag rdf:type ) ;
-    sh:property [ sh:class schema1:Role ;
-            sh:description "The inputs to this source. If the source represents external import of a sequence, it's empty." ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:order 4 ;
-            sh:path schema1:object ],
-        [ sh:datatype xsd:string ;
-            sh:description "The id of the sequence in the repository" ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 0 ;
-            sh:path opencloning_linkml:repository_id ],
-        [ sh:datatype xsd:integer ;
-            sh:description "A unique identifier for a thing" ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 5 ;
-            sh:path schema1:identifier ],
-        [ sh:datatype xsd:string ;
-            sh:description "Designates the class" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 1 ;
-            sh:path opencloning_linkml:type ],
-        [ sh:datatype xsd:integer ;
-            sh:description "The id of an entity in a database" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 3 ;
-            sh:path schema1:identifier ],
-        [ sh:datatype xsd:string ;
-            sh:description "Used to specify the name of the output sequence" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 2 ;
-            sh:path opencloning_linkml:output_name ] ;
-    sh:targetClass opencloning_linkml:RepositoryIdSource .
-
-opencloning_linkml:RestrictionAndLigationSource a sh:NodeShape ;
-    sh:closed true ;
-    sh:description "Represents the source of a sequence that is generated by restriction and ligation" ;
-    sh:ignoredProperties ( rdf:type ) ;
-    sh:property [ sh:class schema1:Role ;
-            sh:description "The inputs to this source. If the source represents external import of a sequence, it's empty." ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:order 5 ;
-            sh:path schema1:object ],
-        [ sh:datatype xsd:integer ;
-            sh:description "The id of an entity in a database" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 4 ;
-            sh:path schema1:identifier ],
-        [ sh:datatype xsd:string ;
-            sh:description "Used to specify the name of the output sequence" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 3 ;
-            sh:path opencloning_linkml:output_name ],
-        [ sh:datatype xsd:integer ;
-            sh:description "A unique identifier for a thing" ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 6 ;
-            sh:path schema1:identifier ],
-        [ sh:datatype xsd:boolean ;
-            sh:description "Whether the assembly is circular or not" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 1 ;
-            sh:path opencloning_linkml:circular ],
-        [ sh:datatype xsd:string ;
-            sh:description "Designates the class" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 2 ;
-            sh:path opencloning_linkml:type ],
-        [ sh:datatype xsd:string ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 0 ;
-            sh:path opencloning_linkml:restriction_enzymes ] ;
-    sh:targetClass opencloning_linkml:RestrictionAndLigationSource .
-
-opencloning_linkml:RestrictionEnzymeDigestionSource a sh:NodeShape ;
-    sh:closed true ;
-    sh:description "Represents the source of a sequence that is a subfragment of another sequence, generated by sequence cutting using restriction enzymes." ;
-    sh:ignoredProperties ( rdf:type ) ;
-    sh:property [ sh:class opencloning_linkml:RestrictionSequenceCut ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:order 1 ;
-            sh:path opencloning_linkml:right_edge ],
-        [ sh:class opencloning_linkml:RestrictionSequenceCut ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:order 0 ;
-            sh:path opencloning_linkml:left_edge ],
-        [ sh:datatype xsd:string ;
-            sh:description "Used to specify the name of the output sequence" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 3 ;
-            sh:path opencloning_linkml:output_name ],
-        [ sh:datatype xsd:integer ;
-            sh:description "The id of an entity in a database" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 4 ;
-            sh:path schema1:identifier ],
-        [ sh:class schema1:Role ;
-            sh:description "The inputs to this source. If the source represents external import of a sequence, it's empty." ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:order 5 ;
-            sh:path schema1:object ],
-        [ sh:datatype xsd:integer ;
-            sh:description "A unique identifier for a thing" ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 6 ;
-            sh:path schema1:identifier ],
-        [ sh:datatype xsd:string ;
-            sh:description "Designates the class" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 2 ;
-            sh:path opencloning_linkml:type ] ;
-    sh:targetClass opencloning_linkml:RestrictionEnzymeDigestionSource .
-
-opencloning_linkml:ReverseComplementSource a sh:NodeShape ;
-    sh:closed true ;
-    sh:description "Represents the in-silico transformation of a sequence into its reverse complement" ;
-    sh:ignoredProperties ( rdf:type ) ;
-    sh:property [ sh:datatype xsd:integer ;
-            sh:description "The id of an entity in a database" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 2 ;
-            sh:path schema1:identifier ],
-        [ sh:datatype xsd:string ;
-            sh:description "Used to specify the name of the output sequence" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 1 ;
-            sh:path opencloning_linkml:output_name ],
-        [ sh:datatype xsd:integer ;
-            sh:description "A unique identifier for a thing" ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 4 ;
-            sh:path schema1:identifier ],
-        [ sh:datatype xsd:string ;
-            sh:description "Designates the class" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 0 ;
-            sh:path opencloning_linkml:type ],
-        [ sh:class schema1:Role ;
-            sh:description "The inputs to this source. If the source represents external import of a sequence, it's empty." ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:order 3 ;
-            sh:path schema1:object ] ;
-    sh:targetClass opencloning_linkml:ReverseComplementSource .
-
-opencloning_linkml:SEVASource a sh:NodeShape ;
-    sh:closed true ;
-    sh:description "Represents the source of a sequence that is identified by a SEVA id" ;
-    sh:ignoredProperties ( rdf:type ) ;
-    sh:property [ sh:datatype xsd:string ;
-            sh:description "Designates the class" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 2 ;
-            sh:path opencloning_linkml:type ],
-        [ sh:datatype xsd:string ;
-            sh:description "Used to specify the name of the output sequence" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 3 ;
-            sh:path opencloning_linkml:output_name ],
-        [ sh:datatype xsd:string ;
-            sh:description "The SEVA plasmid name" ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 1 ;
-            sh:path opencloning_linkml:repository_id ;
-            sh:pattern "^pSEVA\\d+.*$" ],
-        [ sh:class schema1:Role ;
-            sh:description "The inputs to this source. If the source represents external import of a sequence, it's empty." ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:order 5 ;
-            sh:path schema1:object ],
-        [ sh:datatype xsd:string ;
-            sh:description "The URL of the sequence file, which can refer to a a gb file hosted on the SEVA website or an entry in the NCBI." ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 0 ;
-            sh:path opencloning_linkml:sequence_file_url ;
-            sh:pattern "^https?:\\/\\/(www\\.)?[-a-zA-Z0-9@:%._\\+~#=]{1,256}\\.[a-zA-Z0-9()]{1,6}\\b([-a-zA-Z0-9()@:%_\\+.~#?&//=]*)$" ],
-        [ sh:datatype xsd:integer ;
-            sh:description "A unique identifier for a thing" ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 6 ;
-            sh:path schema1:identifier ],
-        [ sh:datatype xsd:integer ;
-            sh:description "The id of an entity in a database" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 4 ;
-            sh:path schema1:identifier ] ;
-    sh:targetClass opencloning_linkml:SEVASource .
-
-opencloning_linkml:SequenceCutSource a sh:NodeShape ;
-    sh:closed true ;
-    sh:description "Represents the source of a sequence that is a subfragment of another sequence, generated by sequence cutting." ;
-    sh:ignoredProperties ( rdf:type ) ;
-    sh:property [ sh:datatype xsd:string ;
-            sh:description "Used to specify the name of the output sequence" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 3 ;
-            sh:path opencloning_linkml:output_name ],
-        [ sh:datatype xsd:string ;
-            sh:description "Designates the class" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 2 ;
-            sh:path opencloning_linkml:type ],
-        [ sh:class schema1:Role ;
-            sh:description "The inputs to this source. If the source represents external import of a sequence, it's empty." ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:order 5 ;
-            sh:path schema1:object ],
-        [ sh:datatype xsd:integer ;
-            sh:description "A unique identifier for a thing" ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 6 ;
-            sh:path schema1:identifier ],
-        [ sh:datatype xsd:integer ;
-            sh:description "The id of an entity in a database" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 4 ;
-            sh:path schema1:identifier ],
-        [ sh:class opencloning_linkml:SequenceCut ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:order 1 ;
-            sh:path opencloning_linkml:right_edge ],
-        [ sh:class opencloning_linkml:SequenceCut ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:order 0 ;
-            sh:path opencloning_linkml:left_edge ] ;
-    sh:targetClass opencloning_linkml:SequenceCutSource .
-
-opencloning_linkml:SequencingFile a sh:NodeShape ;
-    sh:closed true ;
-    sh:description "Represents a sequencing file and its alignment to a sequence" ;
-    sh:ignoredProperties ( rdf:type ) ;
-    sh:property [ sh:datatype xsd:string ;
-            sh:description "The alignment of the sequencing read to the sequence. List of strings representing aligned sequences." ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 0 ;
-            sh:path opencloning_linkml:alignment ],
-        [ sh:datatype xsd:string ;
-            sh:description "Designates the class" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 1 ;
-            sh:path opencloning_linkml:type ],
-        [ sh:description "The type of file" ;
-            sh:in ( NCIT:C171177 ) ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:order 4 ;
-            sh:path opencloning_linkml:file_type ],
-        [ sh:datatype xsd:string ;
-            sh:description "The name of the file" ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 3 ;
-            sh:path opencloning_linkml:file_name ],
-        [ sh:class bioschemas:DNA ;
-            sh:description "The sequence this file is associated with" ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:IRI ;
-            sh:order 2 ;
-            sh:path opencloning_linkml:sequence_id ] ;
-    sh:targetClass opencloning_linkml:SequencingFile .
-
-opencloning_linkml:SnapGenePlasmidSource a sh:NodeShape ;
-    sh:closed true ;
-    sh:description "Represents the source of a sequence from the SnapGene plasmid library identified by a SnapGene subpath of https://www.snapgene.com/plasmids/" ;
-    sh:ignoredProperties ( rdf:type ) ;
-    sh:property [ sh:datatype xsd:string ;
-            sh:description "The subpath of the plasmid in the SnapGene plasmid library. Requesting the plasmid is possible with https://www.snapgene.com/local/fetch.php?set={category_path}&plasmid={plasmid['subpath']} where category_path is the left part of the subpath before the first / and plasmid is the subpath after the /." ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 0 ;
-            sh:path opencloning_linkml:repository_id ;
-            sh:pattern "^[^\\/]+\\/[^\\/]+$" ],
-        [ sh:datatype xsd:integer ;
-            sh:description "A unique identifier for a thing" ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 5 ;
-            sh:path schema1:identifier ],
-        [ sh:datatype xsd:string ;
-            sh:description "Used to specify the name of the output sequence" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 2 ;
-            sh:path opencloning_linkml:output_name ],
-        [ sh:datatype xsd:string ;
-            sh:description "Designates the class" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 1 ;
-            sh:path opencloning_linkml:type ],
-        [ sh:datatype xsd:integer ;
-            sh:description "The id of an entity in a database" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 3 ;
-            sh:path schema1:identifier ],
-        [ sh:class schema1:Role ;
-            sh:description "The inputs to this source. If the source represents external import of a sequence, it's empty." ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:order 4 ;
-            sh:path schema1:object ] ;
-    sh:targetClass opencloning_linkml:SnapGenePlasmidSource .
-
-opencloning_linkml:TemplateSequence a sh:NodeShape ;
-    sh:closed true ;
-    sh:description "Represents a sequence that is part of a template, where the actual sequence content will be determined by the user's actions" ;
-    sh:ignoredProperties ( rdf:type ) ;
-    sh:property [ sh:datatype xsd:string ;
-            sh:description "Can be used to indicate the intended primer design for this sequence in the template" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 1 ;
-            sh:path opencloning_linkml:primer_design ],
-        [ sh:datatype xsd:boolean ;
-            sh:description "Whether the sequence is circular or linear" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 0 ;
-            sh:path opencloning_linkml:circular ],
-        [ sh:datatype xsd:integer ;
-            sh:description "A unique identifier for a thing" ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 2 ;
-            sh:path schema1:identifier ],
-        [ sh:datatype xsd:string ;
-            sh:description "Designates the class" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 3 ;
-            sh:path opencloning_linkml:type ] ;
-    sh:targetClass opencloning_linkml:TemplateSequence .
-
-opencloning_linkml:TextFileSequence a sh:NodeShape ;
-    sh:closed true ;
-    sh:description "A sequence (may have features) defined by the content of a text file" ;
-    sh:ignoredProperties ( rdf:type ) ;
-    sh:property [ sh:datatype xsd:integer ;
-            sh:description "A unique identifier for a thing" ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 4 ;
-            sh:path schema1:identifier ],
-        [ sh:datatype xsd:integer ;
-            sh:description "The equivalent of `overhang_crick_3prime` but for the watson strand" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 2 ;
-            sh:path opencloning_linkml:overhang_watson_3prime ],
-        [ sh:description "The format of a sequence file" ;
-            sh:in ( "fasta" "genbank" "snapgene" "embl" ) ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:order 0 ;
-            sh:path opencloning_linkml:sequence_file_format ],
-        [ sh:datatype xsd:string ;
-            sh:description "Designates the class" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 5 ;
-            sh:path opencloning_linkml:type ],
-        [ sh:datatype xsd:integer ;
-            sh:description "Taken from pydna's `dseq::ovhg`An integer describing the length of the crick strand overhang in the 5' of the molecule, or 3' of the crick strand" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 1 ;
-            sh:path opencloning_linkml:overhang_crick_3prime ],
-        [ sh:datatype xsd:string ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 3 ;
-            sh:path opencloning_linkml:file_content ] ;
-    sh:targetClass opencloning_linkml:TextFileSequence .
-
-opencloning_linkml:UploadedFileSource a sh:NodeShape ;
-    sh:closed true ;
-    sh:description "Represents the source of a sequence that is uploaded as a file" ;
-    sh:ignoredProperties ( rdf:type ) ;
-    sh:property [ sh:datatype xsd:string ;
-            sh:description "The name of the file" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 1 ;
-            sh:path opencloning_linkml:file_name ],
-        [ sh:class schema1:Role ;
-            sh:description "The inputs to this source. If the source represents external import of a sequence, it's empty." ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:order 8 ;
-            sh:path schema1:object ],
-        [ sh:description "The format of a sequence file" ;
-            sh:in ( "fasta" "genbank" "snapgene" "embl" ) ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:order 0 ;
-            sh:path opencloning_linkml:sequence_file_format ],
-        [ sh:description "If provided, coordinates within the sequence of the file to extract a subsequence" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 4 ;
-            sh:path opencloning_linkml:coordinates ],
-        [ sh:datatype xsd:string ;
-            sh:description "Designates the class" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 5 ;
-            sh:path opencloning_linkml:type ],
-        [ sh:datatype xsd:boolean ;
-            sh:description "Whether the sequence should be circularized (FASTA only)" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 3 ;
-            sh:path opencloning_linkml:circularize ],
-        [ sh:datatype xsd:integer ;
-            sh:description "The id of an entity in a database" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 7 ;
-            sh:path schema1:identifier ],
-        [ sh:datatype xsd:string ;
-            sh:description "Used to specify the name of the output sequence" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 6 ;
-            sh:path opencloning_linkml:output_name ],
-        [ sh:datatype xsd:integer ;
-            sh:description "A unique identifier for a thing" ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 9 ;
-            sh:path schema1:identifier ],
-        [ sh:datatype xsd:integer ;
-            sh:description "The index of the sequence in the file" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 2 ;
-            sh:path opencloning_linkml:index_in_file ] ;
-    sh:targetClass opencloning_linkml:UploadedFileSource .
-
-opencloning_linkml:WekWikGeneIdSource a sh:NodeShape ;
-    sh:closed true ;
-    sh:description "Represents the source of a sequence that is identified by a WeKwikGene id" ;
-    sh:ignoredProperties ( rdf:type ) ;
-    sh:property [ sh:datatype xsd:string ;
-            sh:description "The id of the gene in the WeKwikGene database" ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 1 ;
-            sh:path opencloning_linkml:repository_id ;
-            sh:pattern "^\\d+$" ],
-        [ sh:datatype xsd:string ;
-            sh:description "The URL of a sequence file" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 0 ;
-            sh:path opencloning_linkml:sequence_file_url ;
-            sh:pattern "^https?:\\/\\/(www\\.)?[-a-zA-Z0-9@:%._\\+~#=]{1,256}\\.[a-zA-Z0-9()]{1,6}\\b([-a-zA-Z0-9()@:%_\\+.~#?&//=]*)$" ],
-        [ sh:class schema1:Role ;
-            sh:description "The inputs to this source. If the source represents external import of a sequence, it's empty." ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:order 5 ;
-            sh:path schema1:object ],
-        [ sh:datatype xsd:integer ;
-            sh:description "The id of an entity in a database" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 4 ;
-            sh:path schema1:identifier ],
-        [ sh:datatype xsd:string ;
-            sh:description "Used to specify the name of the output sequence" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 3 ;
-            sh:path opencloning_linkml:output_name ],
-        [ sh:datatype xsd:string ;
-            sh:description "Designates the class" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 2 ;
-            sh:path opencloning_linkml:type ],
-        [ sh:datatype xsd:integer ;
-            sh:description "A unique identifier for a thing" ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 6 ;
-            sh:path schema1:identifier ] ;
-    sh:targetClass opencloning_linkml:WekWikGeneIdSource .
-
-opencloning_linkml:AnnotationReport a sh:NodeShape ;
-    sh:closed true ;
-    sh:description "Represents a report of an annotation step" ;
-    sh:ignoredProperties ( opencloning_linkml:end_location opencloning_linkml:strand opencloning_linkml:percent_match_length opencloning_linkml:fragment opencloning_linkml:Description opencloning_linkml:length_of_found_feature opencloning_linkml:Type opencloning_linkml:percent_identity opencloning_linkml:start_location opencloning_linkml:database opencloning_linkml:sseqid rdf:type opencloning_linkml:full_length_of_feature_in_db opencloning_linkml:sequence opencloning_linkml:Feature ) ;
-    sh:property [ sh:datatype xsd:string ;
-            sh:description "Designates the class" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 0 ;
-            sh:path opencloning_linkml:type ] ;
-    sh:targetClass opencloning_linkml:AnnotationReport .
-
-opencloning_linkml:AssociatedFile a sh:NodeShape ;
-    sh:closed true ;
-    sh:description "Represents a file associated with a sequence" ;
-    sh:ignoredProperties ( opencloning_linkml:alignment rdf:type ) ;
-    sh:property [ sh:class bioschemas:DNA ;
-            sh:description "The sequence this file is associated with" ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:IRI ;
-            sh:order 1 ;
-            sh:path opencloning_linkml:sequence_id ],
-        [ sh:datatype xsd:string ;
-            sh:description "Designates the class" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 0 ;
-            sh:path opencloning_linkml:type ],
-        [ sh:datatype xsd:string ;
-            sh:description "The name of the file" ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 2 ;
-            sh:path opencloning_linkml:file_name ],
-        [ sh:description "The type of file" ;
-            sh:in ( NCIT:C171177 ) ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:order 3 ;
-            sh:path opencloning_linkml:file_type ] ;
-    sh:targetClass opencloning_linkml:AssociatedFile .
-
-opencloning_linkml:CollectionOption a sh:NodeShape ;
-    sh:closed true ;
-    sh:description "Represents an option in a collection" ;
-    sh:ignoredProperties ( rdf:type ) ;
-    sh:property [ sh:class schema1:CreateAction ;
-            sh:description "The source of the sequence for this option" ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:IRI ;
-            sh:order 1 ;
-            sh:path opencloning_linkml:source ],
-        [ sh:class opencloning_linkml:CollectionOptionInfo ;
-            sh:description "Additional information about this option" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:order 2 ;
-            sh:path opencloning_linkml:info ],
-        [ sh:datatype xsd:string ;
-            sh:description "A human-readable name for a thing" ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 0 ;
-            sh:path schema1:name ] ;
-    sh:targetClass opencloning_linkml:CollectionOption .
-
-opencloning_linkml:CollectionOptionInfo a sh:NodeShape ;
-    sh:closed true ;
-    sh:description "Additional information about a collection option" ;
-    sh:ignoredProperties ( rdf:type ) ;
-    sh:property [ sh:datatype xsd:string ;
-            sh:description "A description of the option" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 1 ;
-            sh:path opencloning_linkml:description ],
-        [ sh:datatype xsd:string ;
-            sh:description "A human-readable name for a thing" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 0 ;
-            sh:path schema1:name ],
-        [ sh:datatype xsd:string ;
-            sh:description "The antibiotic resistance of the plasmid" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 3 ;
-            sh:path opencloning_linkml:resistance ],
-        [ sh:description "The type of the option, this is redundant with the type of the source, and could be removed." ;
-            sh:in ( "OligoPair" "AddgenePlasmid" ) ;
-            sh:maxCount 1 ;
-            sh:order 2 ;
-            sh:path opencloning_linkml:type ],
-        [ sh:datatype xsd:string ;
-            sh:description "The well position in the kit plate" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 4 ;
-            sh:path opencloning_linkml:well ] ;
-    sh:targetClass opencloning_linkml:CollectionOptionInfo .
-
-opencloning_linkml:Primer a sh:NodeShape ;
-    sh:closed true ;
-    sh:description "An oligonucleotide or primer" ;
-    sh:ignoredProperties ( rdf:type ) ;
-    sh:property [ sh:datatype xsd:string ;
-            sh:description "Designates the class" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 4 ;
-            sh:path opencloning_linkml:type ],
-        [ sh:datatype xsd:string ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 2 ;
-            sh:path opencloning_linkml:sequence ;
-            sh:pattern "^[acgtACGT]+$" ],
-        [ sh:datatype xsd:integer ;
-            sh:description "The id of an entity in a database" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 1 ;
-            sh:path schema1:identifier ],
-        [ sh:datatype xsd:integer ;
-            sh:description "A unique identifier for a thing" ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 3 ;
-            sh:path schema1:identifier ],
-        [ sh:datatype xsd:string ;
-            sh:description "A human-readable name for a thing" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 0 ;
-            sh:path schema1:name ] ;
-    sh:targetClass opencloning_linkml:Primer .
-
-opencloning_linkml:Recombinase a sh:NodeShape ;
-    sh:closed true ;
-    sh:ignoredProperties ( rdf:type ) ;
-    sh:property [ sh:datatype xsd:string ;
-            sh:defaultValue "site1"^^xsd:string ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 3 ;
-            sh:path opencloning_linkml:site1_name ],
-        [ sh:datatype xsd:string ;
-            sh:description "A human-readable name for a thing" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 0 ;
-            sh:path schema1:name ],
-        [ sh:datatype xsd:string ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 1 ;
-            sh:path opencloning_linkml:site1 ;
-            sh:pattern "^[A-Z]+[a-z]+[A-Z]+$" ],
-        [ sh:datatype xsd:string ;
-            sh:defaultValue "site2"^^xsd:string ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 4 ;
-            sh:path opencloning_linkml:site2_name ],
-        [ sh:datatype xsd:string ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 2 ;
-            sh:path opencloning_linkml:site2 ;
-            sh:pattern "^[A-Z]+[a-z]+[A-Z]+$" ] ;
-    sh:targetClass opencloning_linkml:Recombinase .
-
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix bioschemas: <https://bioschemas.org/> .
+@prefix schema1: <http://schema.org/> .
 schema1:CreateAction a sh:NodeShape ;
-    sh:closed false ;
-    sh:description "Represents the source of a sequence" ;
-    sh:ignoredProperties ( opencloning_linkml:options opencloning_linkml:circular opencloning_linkml:image opencloning_linkml:add_primer_features opencloning_linkml:description opencloning_linkml:file_name opencloning_linkml:gene_id opencloning_linkml:locus_tag opencloning_linkml:annotation_tool opencloning_linkml:overhang_crick_3prime rdf:type opencloning_linkml:recombinases opencloning_linkml:title opencloning_linkml:coordinates opencloning_linkml:annotation_tool_version opencloning_linkml:restriction_enzymes opencloning_linkml:left_edge opencloning_linkml:category_id opencloning_linkml:annotation_report opencloning_linkml:addgene_sequence_type opencloning_linkml:repository_id opencloning_linkml:sequence_file_url opencloning_linkml:circularize opencloning_linkml:sequence_file_format opencloning_linkml:assembly_accession opencloning_linkml:right_edge opencloning_linkml:reaction_type opencloning_linkml:greedy opencloning_linkml:index_in_file ) ;
-    sh:property [ sh:datatype xsd:string ;
-            sh:description "Used to specify the name of the output sequence" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 1 ;
-            sh:path opencloning_linkml:output_name ],
-        [ sh:datatype xsd:integer ;
-            sh:description "A unique identifier for a thing" ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 4 ;
-            sh:path schema1:identifier ],
-        [ sh:datatype xsd:string ;
-            sh:description "Designates the class" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 0 ;
-            sh:path opencloning_linkml:type ],
-        [ sh:datatype xsd:integer ;
-            sh:description "The id of an entity in a database" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 2 ;
-            sh:path schema1:identifier ],
-        [ sh:class schema1:Role ;
-            sh:description "The inputs to this source. If the source represents external import of a sequence, it's empty." ;
-            sh:nodeKind sh:BlankNodeOrIRI ;
-            sh:order 3 ;
-            sh:path schema1:object ] ;
-    sh:targetClass schema1:CreateAction .
-
-opencloning_linkml:RestrictionSequenceCut a sh:NodeShape ;
-    sh:closed true ;
-    sh:description "Represents a cut in a DNA sequence that is made by a restriction enzyme" ;
-    sh:ignoredProperties ( rdf:type ) ;
-    sh:property [ sh:datatype xsd:integer ;
-            sh:description "The length of the overhang that is left after the cut. It can be negative, same meaning as in pydna's `dseq::ovhg` and biopython's `Bio.Restriction.RestrictionType.ovhg`." ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 2 ;
-            sh:path opencloning_linkml:overhang ],
-        [ sh:datatype xsd:integer ;
-            sh:description "The position of the cut in the watson strand. The cut is made before the base at this position (zero-based), so that cut position 1 cuts after the first base." ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 1 ;
-            sh:path opencloning_linkml:cut_watson ],
-        [ sh:datatype xsd:string ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 0 ;
-            sh:path opencloning_linkml:restriction_enzyme ] ;
-    sh:targetClass opencloning_linkml:RestrictionSequenceCut .
-
-opencloning_linkml:SequenceCut a sh:NodeShape ;
-    sh:closed true ;
-    sh:description "Represents a cut in a DNA sequence" ;
-    sh:ignoredProperties ( opencloning_linkml:restriction_enzyme rdf:type ) ;
-    sh:property [ sh:datatype xsd:integer ;
-            sh:description "The position of the cut in the watson strand. The cut is made before the base at this position (zero-based), so that cut position 1 cuts after the first base." ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 0 ;
-            sh:path opencloning_linkml:cut_watson ],
-        [ sh:datatype xsd:integer ;
-            sh:description "The length of the overhang that is left after the cut. It can be negative, same meaning as in pydna's `dseq::ovhg` and biopython's `Bio.Restriction.RestrictionType.ovhg`." ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 1 ;
-            sh:path opencloning_linkml:overhang ] ;
-    sh:targetClass opencloning_linkml:SequenceCut .
-
-bioschemas:DNA a sh:NodeShape ;
-    sh:closed false ;
-    sh:description "Represents a sequence" ;
-    sh:ignoredProperties ( opencloning_linkml:overhang_watson_3prime opencloning_linkml:circular opencloning_linkml:sequence_file_format schema1:name rdf:type opencloning_linkml:overhang_crick_3prime opencloning_linkml:file_content opencloning_linkml:sequence opencloning_linkml:primer_design ) ;
-    sh:property [ sh:datatype xsd:string ;
-            sh:description "Designates the class" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 1 ;
-            sh:path opencloning_linkml:type ],
-        [ sh:datatype xsd:integer ;
-            sh:description "A unique identifier for a thing" ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 0 ;
-            sh:path schema1:identifier ] ;
-    sh:targetClass bioschemas:DNA .
-
+	rdfs:comment "Represents the source of a sequence" ;
+	sh:closed false ;
+	sh:ignoredProperties _:c14n142 ;
+	sh:property _:c14n197 , _:c14n230 , _:c14n274 , _:c14n30 , _:c14n75 ;
+	sh:targetClass schema1:CreateAction .
 schema1:Role a sh:NodeShape ;
-    sh:closed true ;
-    sh:description "Represents an input to a source" ;
-    sh:ignoredProperties ( opencloning_linkml:reverse_complemented opencloning_linkml:left_location rdf:type opencloning_linkml:right_location ) ;
-    sh:property [ sh:class bioschemas:DNA ;
-            sh:description "The input sequence" ;
-            sh:maxCount 1 ;
-            sh:minCount 1 ;
-            sh:nodeKind sh:IRI ;
-            sh:order 1 ;
-            sh:path opencloning_linkml:sequence ],
-        [ sh:datatype xsd:string ;
-            sh:description "Designates the class" ;
-            sh:maxCount 1 ;
-            sh:nodeKind sh:Literal ;
-            sh:order 0 ;
-            sh:path opencloning_linkml:type ] ;
-    sh:targetClass schema1:Role .
+	rdfs:comment "Represents an input to a source" ;
+	sh:closed true ;
+	sh:ignoredProperties _:c14n219 ;
+	sh:property _:c14n217 , _:c14n341 ;
+	sh:targetClass schema1:Role .
+schema1:Thing a sh:NodeShape ;
+	sh:closed true ;
+	sh:ignoredProperties _:c14n171 ;
+	sh:property _:c14n74 ;
+	sh:targetClass schema1:Thing .
+bioschemas:DNA a sh:NodeShape ;
+	rdfs:comment "Represents a sequence" ;
+	sh:closed false ;
+	sh:ignoredProperties _:c14n302 ;
+	sh:property _:c14n10 , _:c14n298 ;
+	sh:targetClass bioschemas:DNA .
+opencloning_linkml:AddgeneIdSource a sh:NodeShape ;
+	rdfs:comment "Represents the source of a sequence that is identified by an Addgene id" ;
+	sh:closed true ;
+	sh:ignoredProperties _:c14n344 ;
+	sh:property _:c14n128 , _:c14n167 , _:c14n26 , _:c14n260 , _:c14n329 , _:c14n56 , _:c14n63 , _:c14n92 ;
+	sh:targetClass opencloning_linkml:AddgeneIdSource .
+opencloning_linkml:AssemblyFragment a sh:NodeShape ;
+	rdfs:comment "Represents a fragment in an assembly" ;
+	sh:closed true ;
+	sh:ignoredProperties _:c14n37 ;
+	sh:property _:c14n165 , _:c14n226 , _:c14n273 , _:c14n337 , _:c14n349 ;
+	sh:targetClass opencloning_linkml:AssemblyFragment .
+opencloning_linkml:AssemblySource a sh:NodeShape ;
+	rdfs:comment "Represents the source of a sequence that is an assembly of other sequences" ;
+	sh:closed true ;
+	sh:ignoredProperties _:c14n188 ;
+	sh:property _:c14n137 , _:c14n154 , _:c14n163 , _:c14n209 , _:c14n314 , _:c14n78 ;
+	sh:targetClass opencloning_linkml:AssemblySource .
+opencloning_linkml:AssociatedFile a sh:NodeShape ;
+	rdfs:comment "Represents a file associated with a sequence" ;
+	sh:closed true ;
+	sh:ignoredProperties _:c14n102 ;
+	sh:property _:c14n101 , _:c14n160 , _:c14n243 , _:c14n244 ;
+	sh:targetClass opencloning_linkml:AssociatedFile .
+opencloning_linkml:BenchlingUrlSource a sh:NodeShape ;
+	rdfs:comment "Represents the source of a sequence that is identified by a Benchling URL" ;
+	sh:closed true ;
+	sh:ignoredProperties _:c14n306 ;
+	sh:property _:c14n111 , _:c14n173 , _:c14n179 , _:c14n266 , _:c14n279 , _:c14n343 ;
+	sh:targetClass opencloning_linkml:BenchlingUrlSource .
+opencloning_linkml:CRISPRSource a sh:NodeShape ;
+	rdfs:comment "Represents the source of a sequence that is generated by CRISPR" ;
+	sh:closed true ;
+	sh:ignoredProperties _:c14n20 ;
+	sh:property _:c14n115 , _:c14n158 , _:c14n210 , _:c14n225 , _:c14n339 , _:c14n49 ;
+	sh:targetClass opencloning_linkml:CRISPRSource .
+opencloning_linkml:CloningStrategy a sh:NodeShape ;
+	rdfs:comment "Represents a cloning strategy" ;
+	sh:closed true ;
+	sh:ignoredProperties _:c14n126 ;
+	sh:property _:c14n236 , _:c14n239 , _:c14n278 , _:c14n290 , _:c14n303 , _:c14n324 , _:c14n43 , _:c14n7 ;
+	sh:targetClass opencloning_linkml:CloningStrategy .
+opencloning_linkml:CollectionOption a sh:NodeShape ;
+	rdfs:comment "Represents an option in a collection" ;
+	sh:closed true ;
+	sh:ignoredProperties _:c14n283 ;
+	sh:property _:c14n25 , _:c14n255 , _:c14n284 ;
+	sh:targetClass opencloning_linkml:CollectionOption .
+opencloning_linkml:CollectionOptionInfo a sh:NodeShape ;
+	rdfs:comment "Additional information about a collection option" ;
+	sh:closed true ;
+	sh:ignoredProperties _:c14n3 ;
+	sh:property _:c14n122 , _:c14n18 , _:c14n234 , _:c14n350 , _:c14n60 ;
+	sh:targetClass opencloning_linkml:CollectionOptionInfo .
+opencloning_linkml:CollectionSource a sh:NodeShape ;
+	rdfs:comment "Represents a collection of possible sources in a template" ;
+	sh:closed true ;
+	sh:ignoredProperties _:c14n34 ;
+	sh:property _:c14n14 , _:c14n150 , _:c14n208 , _:c14n27 , _:c14n272 , _:c14n320 , _:c14n334 , _:c14n64 , _:c14n87 , _:c14n88 ;
+	sh:targetClass opencloning_linkml:CollectionSource .
+opencloning_linkml:CreLoxRecombinationSource a sh:NodeShape ;
+	rdfs:comment "Represents the source of a sequence that is generated by Cre - Lox recombination" ;
+	sh:closed true ;
+	sh:ignoredProperties _:c14n168 ;
+	sh:property _:c14n153 , _:c14n162 , _:c14n205 , _:c14n231 , _:c14n241 , _:c14n347 ;
+	sh:targetClass opencloning_linkml:CreLoxRecombinationSource .
+opencloning_linkml:DatabaseSource a sh:NodeShape ;
+	rdfs:comment "Represents the source of a sequence that is identified by a database id" ;
+	sh:closed true ;
+	sh:ignoredProperties _:c14n237 ;
+	sh:property _:c14n12 , _:c14n186 , _:c14n21 , _:c14n323 , _:c14n52 ;
+	sh:targetClass opencloning_linkml:DatabaseSource .
+opencloning_linkml:EuroscarfSource a sh:NodeShape ;
+	rdfs:comment "Represents the source of a sequence from the Euroscarf plasmid library" ;
+	sh:closed true ;
+	sh:ignoredProperties _:c14n355 ;
+	sh:property _:c14n138 , _:c14n200 , _:c14n256 , _:c14n296 , _:c14n62 , _:c14n80 ;
+	sh:targetClass opencloning_linkml:EuroscarfSource .
+opencloning_linkml:GatewaySource a sh:NodeShape ;
+	rdfs:comment "Represents the source of a sequence that is generated by Gateway cloning" ;
+	sh:closed true ;
+	sh:ignoredProperties _:c14n293 ;
+	sh:property _:c14n156 , _:c14n213 , _:c14n286 , _:c14n305 , _:c14n332 , _:c14n354 , _:c14n47 , _:c14n66 ;
+	sh:targetClass opencloning_linkml:GatewaySource .
+opencloning_linkml:GenomeCoordinatesSource a sh:NodeShape ;
+	rdfs:comment "Represents the source of a sequence that is identified by genome coordinates, requested from NCBI" ;
+	sh:closed true ;
+	sh:ignoredProperties _:c14n240 ;
+	sh:property _:c14n136 , _:c14n145 , _:c14n192 , _:c14n220 , _:c14n229 , _:c14n246 , _:c14n360 , _:c14n51 , _:c14n85 , _:c14n99 ;
+	sh:targetClass opencloning_linkml:GenomeCoordinatesSource .
+opencloning_linkml:GibsonAssemblySource a sh:NodeShape ;
+	rdfs:comment "Represents the source of a sequence that is generated by Gibson assembly" ;
+	sh:closed true ;
+	sh:ignoredProperties _:c14n11 ;
+	sh:property _:c14n108 , _:c14n129 , _:c14n157 , _:c14n280 , _:c14n29 , _:c14n291 ;
+	sh:targetClass opencloning_linkml:GibsonAssemblySource .
+opencloning_linkml:HomologousRecombinationSource a sh:NodeShape ;
+	rdfs:comment "Represents the source of a sequence that is generated by homologous recombination" ;
+	sh:closed true ;
+	sh:ignoredProperties _:c14n13 ;
+	sh:property _:c14n161 , _:c14n190 , _:c14n203 , _:c14n317 , _:c14n326 , _:c14n95 ;
+	sh:targetClass opencloning_linkml:HomologousRecombinationSource .
+opencloning_linkml:IGEMSource a sh:NodeShape ;
+	rdfs:comment "Represents the source of a sequence from an iGEM collection" ;
+	sh:closed true ;
+	sh:ignoredProperties _:c14n214 ;
+	sh:property _:c14n233 , _:c14n247 , _:c14n292 , _:c14n295 , _:c14n325 , _:c14n331 , _:c14n69 ;
+	sh:targetClass opencloning_linkml:IGEMSource .
+opencloning_linkml:InFusionSource a sh:NodeShape ;
+	rdfs:comment "Represents the source of a sequence that is generated by In-Fusion cloning by Takara Bio" ;
+	sh:closed true ;
+	sh:ignoredProperties _:c14n90 ;
+	sh:property _:c14n131 , _:c14n183 , _:c14n218 , _:c14n258 , _:c14n322 , _:c14n40 ;
+	sh:targetClass opencloning_linkml:InFusionSource .
+opencloning_linkml:InVivoAssemblySource a sh:NodeShape ;
+	rdfs:comment "Represents the source of a sequence that is generated by in vivo assembly. Algorithmically equivalent to Gibson assembly." ;
+	sh:closed true ;
+	sh:ignoredProperties _:c14n358 ;
+	sh:property _:c14n196 , _:c14n238 , _:c14n253 , _:c14n4 , _:c14n73 , _:c14n79 ;
+	sh:targetClass opencloning_linkml:InVivoAssemblySource .
+opencloning_linkml:LigationSource a sh:NodeShape ;
+	rdfs:comment "Represents the source of a sequence that is generated by ligation with sticky or blunt ends." ;
+	sh:closed true ;
+	sh:ignoredProperties _:c14n304 ;
+	sh:property _:c14n159 , _:c14n201 , _:c14n223 , _:c14n261 , _:c14n31 , _:c14n353 ;
+	sh:targetClass opencloning_linkml:LigationSource .
+opencloning_linkml:ManuallyTypedSequence a sh:NodeShape ;
+	rdfs:comment "Represents a sequence that is manually typed by the user" ;
+	sh:closed true ;
+	sh:ignoredProperties _:c14n321 ;
+	sh:property _:c14n121 , _:c14n133 , _:c14n175 , _:c14n189 , _:c14n333 , _:c14n345 ;
+	sh:targetClass opencloning_linkml:ManuallyTypedSequence .
+opencloning_linkml:ManuallyTypedSource a sh:NodeShape ;
+	rdfs:comment "Represents the source of a sequence that is manually typed by the user" ;
+	sh:closed true ;
+	sh:ignoredProperties _:c14n194 ;
+	sh:property _:c14n172 , _:c14n23 , _:c14n24 , _:c14n270 , _:c14n319 ;
+	sh:targetClass opencloning_linkml:ManuallyTypedSource .
+opencloning_linkml:NCBISequenceSource a sh:NodeShape ;
+	rdfs:comment "Represents the source of a sequence that is identified by an NCBI sequence accession" ;
+	sh:closed true ;
+	sh:ignoredProperties _:c14n77 ;
+	sh:property _:c14n109 , _:c14n123 , _:c14n135 , _:c14n206 , _:c14n265 , _:c14n267 , _:c14n335 ;
+	sh:targetClass opencloning_linkml:NCBISequenceSource .
+opencloning_linkml:OligoHybridizationSource a sh:NodeShape ;
+	rdfs:comment "Represents the source of a sequence that is generated by oligo hybridization" ;
+	sh:closed true ;
+	sh:ignoredProperties _:c14n50 ;
+	sh:property _:c14n118 , _:c14n216 , _:c14n227 , _:c14n257 , _:c14n316 , _:c14n53 ;
+	sh:targetClass opencloning_linkml:OligoHybridizationSource .
+opencloning_linkml:OpenDNACollectionsSource a sh:NodeShape ;
+	rdfs:comment "Represents the source of a sequence from the Open DNA collections" ;
+	sh:closed true ;
+	sh:ignoredProperties _:c14n130 ;
+	sh:property _:c14n134 , _:c14n143 , _:c14n185 , _:c14n336 , _:c14n42 , _:c14n46 , _:c14n65 ;
+	sh:targetClass opencloning_linkml:OpenDNACollectionsSource .
+opencloning_linkml:OverlapExtensionPCRLigationSource a sh:NodeShape ;
+	rdfs:comment "Represents the source of a sequence that is generated by ligation of PCR products as part of overlap extension PCR. Algorithmically equivalent to Gibson assembly." ;
+	sh:closed true ;
+	sh:ignoredProperties _:c14n348 ;
+	sh:property _:c14n119 , _:c14n2 , _:c14n289 , _:c14n313 , _:c14n327 , _:c14n39 ;
+	sh:targetClass opencloning_linkml:OverlapExtensionPCRLigationSource .
+opencloning_linkml:PCRSource a sh:NodeShape ;
+	rdfs:comment "Represents the source of a sequence that is generated by PCR" ;
+	sh:closed true ;
+	sh:ignoredProperties _:c14n248 ;
+	sh:property _:c14n104 , _:c14n180 , _:c14n277 , _:c14n44 , _:c14n61 , _:c14n81 , _:c14n98 ;
+	sh:targetClass opencloning_linkml:PCRSource .
+opencloning_linkml:PolymeraseExtensionSource a sh:NodeShape ;
+	rdfs:comment "Represents the source of a sequence that is generated by polymerase extension" ;
+	sh:closed true ;
+	sh:ignoredProperties _:c14n124 ;
+	sh:property _:c14n120 , _:c14n195 , _:c14n297 , _:c14n48 , _:c14n96 ;
+	sh:targetClass opencloning_linkml:PolymeraseExtensionSource .
+opencloning_linkml:Primer a sh:NodeShape ;
+	rdfs:comment "An oligonucleotide or primer" ;
+	sh:closed true ;
+	sh:ignoredProperties _:c14n106 ;
+	sh:property _:c14n164 , _:c14n228 , _:c14n282 , _:c14n82 , _:c14n91 ;
+	sh:targetClass opencloning_linkml:Primer .
+opencloning_linkml:Recombinase a sh:NodeShape ;
+	sh:closed true ;
+	sh:ignoredProperties _:c14n271 ;
+	sh:property _:c14n199 , _:c14n245 , _:c14n309 , _:c14n310 , _:c14n58 ;
+	sh:targetClass opencloning_linkml:Recombinase .
+opencloning_linkml:RecombinaseSource a sh:NodeShape ;
+	rdfs:comment "Represents the source of a sequence that is generated by recombination using one or more recombinases" ;
+	sh:closed true ;
+	sh:ignoredProperties _:c14n299 ;
+	sh:property _:c14n113 , _:c14n141 , _:c14n193 , _:c14n252 , _:c14n275 , _:c14n294 , _:c14n57 ;
+	sh:targetClass opencloning_linkml:RecombinaseSource .
+opencloning_linkml:RepositoryIdSource a sh:NodeShape ;
+	rdfs:comment "Represents the source of a sequence that is identified by a repository id" ;
+	sh:closed true ;
+	sh:ignoredProperties _:c14n89 ;
+	sh:property _:c14n100 , _:c14n112 , _:c14n187 , _:c14n215 , _:c14n315 , _:c14n9 ;
+	sh:targetClass opencloning_linkml:RepositoryIdSource .
+opencloning_linkml:RestrictionAndLigationSource a sh:NodeShape ;
+	rdfs:comment "Represents the source of a sequence that is generated by restriction and ligation" ;
+	sh:closed true ;
+	sh:ignoredProperties _:c14n170 ;
+	sh:property _:c14n0 , _:c14n127 , _:c14n259 , _:c14n330 , _:c14n35 , _:c14n359 , _:c14n55 ;
+	sh:targetClass opencloning_linkml:RestrictionAndLigationSource .
+opencloning_linkml:RestrictionEnzymeDigestionSource a sh:NodeShape ;
+	rdfs:comment "Represents the source of a sequence that is a subfragment of another sequence, generated by sequence cutting using restriction enzymes." ;
+	sh:closed true ;
+	sh:ignoredProperties _:c14n86 ;
+	sh:property _:c14n1 , _:c14n181 , _:c14n212 , _:c14n242 , _:c14n249 , _:c14n269 , _:c14n276 ;
+	sh:targetClass opencloning_linkml:RestrictionEnzymeDigestionSource .
+opencloning_linkml:RestrictionSequenceCut a sh:NodeShape ;
+	rdfs:comment "Represents a cut in a DNA sequence that is made by a restriction enzyme" ;
+	sh:closed true ;
+	sh:ignoredProperties _:c14n312 ;
+	sh:property _:c14n268 , _:c14n288 , _:c14n41 ;
+	sh:targetClass opencloning_linkml:RestrictionSequenceCut .
+opencloning_linkml:ReverseComplementSource a sh:NodeShape ;
+	rdfs:comment "Represents the in-silico transformation of a sequence into its reverse complement" ;
+	sh:closed true ;
+	sh:ignoredProperties _:c14n139 ;
+	sh:property _:c14n176 , _:c14n184 , _:c14n351 , _:c14n357 , _:c14n6 ;
+	sh:targetClass opencloning_linkml:ReverseComplementSource .
+opencloning_linkml:SEVASource a sh:NodeShape ;
+	rdfs:comment "Represents the source of a sequence that is identified by a SEVA id" ;
+	sh:closed true ;
+	sh:ignoredProperties _:c14n224 ;
+	sh:property _:c14n125 , _:c14n132 , _:c14n152 , _:c14n16 , _:c14n28 , _:c14n287 , _:c14n340 ;
+	sh:targetClass opencloning_linkml:SEVASource .
+opencloning_linkml:SequenceCut a sh:NodeShape ;
+	rdfs:comment "Represents a cut in a DNA sequence" ;
+	sh:closed true ;
+	sh:ignoredProperties _:c14n204 ;
+	sh:property _:c14n318 , _:c14n356 ;
+	sh:targetClass opencloning_linkml:SequenceCut .
+opencloning_linkml:SequenceCutSource a sh:NodeShape ;
+	rdfs:comment "Represents the source of a sequence that is a subfragment of another sequence, generated by sequence cutting." ;
+	sh:closed true ;
+	sh:ignoredProperties _:c14n308 ;
+	sh:property _:c14n17 , _:c14n232 , _:c14n250 , _:c14n281 , _:c14n5 , _:c14n70 , _:c14n93 ;
+	sh:targetClass opencloning_linkml:SequenceCutSource .
+opencloning_linkml:SequencingFile a sh:NodeShape ;
+	rdfs:comment "Represents a sequencing file and its alignment to a sequence" ;
+	sh:closed true ;
+	sh:ignoredProperties _:c14n198 ;
+	sh:property _:c14n103 , _:c14n114 , _:c14n211 , _:c14n254 , _:c14n338 ;
+	sh:targetClass opencloning_linkml:SequencingFile .
+opencloning_linkml:SnapGenePlasmidSource a sh:NodeShape ;
+	rdfs:comment "Represents the source of a sequence from the SnapGene plasmid library identified by a SnapGene subpath of https://www.snapgene.com/plasmids/" ;
+	sh:closed true ;
+	sh:ignoredProperties _:c14n328 ;
+	sh:property _:c14n146 , _:c14n151 , _:c14n166 , _:c14n301 , _:c14n307 , _:c14n83 ;
+	sh:targetClass opencloning_linkml:SnapGenePlasmidSource .
+opencloning_linkml:TemplateSequence a sh:NodeShape ;
+	rdfs:comment "Represents a sequence that is part of a template, where the actual sequence content will be determined by the user's actions" ;
+	sh:closed true ;
+	sh:ignoredProperties _:c14n72 ;
+	sh:property _:c14n107 , _:c14n149 , _:c14n45 , _:c14n54 ;
+	sh:targetClass opencloning_linkml:TemplateSequence .
+opencloning_linkml:TextFileSequence a sh:NodeShape ;
+	rdfs:comment "A sequence (may have features) defined by the content of a text file" ;
+	sh:closed true ;
+	sh:ignoredProperties _:c14n105 ;
+	sh:property _:c14n116 , _:c14n144 , _:c14n346 , _:c14n36 , _:c14n67 , _:c14n97 ;
+	sh:targetClass opencloning_linkml:TextFileSequence .
+opencloning_linkml:UploadedFileSource a sh:NodeShape ;
+	rdfs:comment "Represents the source of a sequence that is uploaded as a file" ;
+	sh:closed true ;
+	sh:ignoredProperties _:c14n169 ;
+	sh:property _:c14n140 , _:c14n147 , _:c14n148 , _:c14n191 , _:c14n235 , _:c14n251 , _:c14n32 , _:c14n342 , _:c14n38 , _:c14n94 ;
+	sh:targetClass opencloning_linkml:UploadedFileSource .
+opencloning_linkml:WekWikGeneIdSource a sh:NodeShape ;
+	rdfs:comment "Represents the source of a sequence that is identified by a WeKwikGene id" ;
+	sh:closed true ;
+	sh:ignoredProperties _:c14n285 ;
+	sh:property _:c14n174 , _:c14n19 , _:c14n221 , _:c14n264 , _:c14n68 , _:c14n76 , _:c14n84 ;
+	sh:targetClass opencloning_linkml:WekWikGeneIdSource .
+_:c14n0 sh:datatype xsd:integer ;
+	sh:description "A unique identifier for a thing" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 6 ;
+	sh:path schema1:identifier .
+_:c14n1 sh:class opencloning_linkml:RestrictionSequenceCut ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:BlankNodeOrIRI ;
+	sh:order 0 ;
+	sh:path opencloning_linkml:left_edge .
+_:c14n10 sh:datatype xsd:string ;
+	sh:description "Designates the class" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 1 ;
+	sh:path opencloning_linkml:type .
+_:c14n100 sh:datatype xsd:string ;
+	sh:description "The id of the sequence in the repository" ;
+	sh:maxCount 1 ;
+	sh:minCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 0 ;
+	sh:path opencloning_linkml:repository_id .
+_:c14n101 sh:class bioschemas:DNA ;
+	sh:description "The sequence this file is associated with" ;
+	sh:maxCount 1 ;
+	sh:minCount 1 ;
+	sh:nodeKind sh:IRI ;
+	sh:order 1 ;
+	sh:path opencloning_linkml:sequence_id .
+_:c14n102 rdf:first rdf:type ;
+	rdf:rest _:c14n300 .
+_:c14n103 sh:datatype xsd:string ;
+	sh:description "The alignment of the sequencing read to the sequence. List of strings representing aligned sequences." ;
+	sh:minCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 0 ;
+	sh:path opencloning_linkml:alignment .
+_:c14n104 sh:class schema1:Role ;
+	sh:description "The inputs to this source. If the source represents external import of a sequence, it's empty." ;
+	sh:nodeKind sh:BlankNodeOrIRI ;
+	sh:order 5 ;
+	sh:path schema1:object .
+_:c14n105 rdf:first rdf:type ;
+	rdf:rest rdf:nil .
+_:c14n106 rdf:first rdf:type ;
+	rdf:rest rdf:nil .
+_:c14n107 sh:datatype xsd:boolean ;
+	sh:description "Whether the sequence is circular or linear" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 0 ;
+	sh:path opencloning_linkml:circular .
+_:c14n108 sh:datatype xsd:string ;
+	sh:description "Used to specify the name of the output sequence" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 2 ;
+	sh:path opencloning_linkml:output_name .
+_:c14n109 sh:datatype xsd:string ;
+	sh:description "If provided, represents the location of a subsequence within the sequence identified by the sequence accession." ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 0 ;
+	sh:path opencloning_linkml:coordinates ;
+	sh:pattern "^((\\d+)\\.\\.(\\d+)|complement\\((\\d+)\\.\\.(\\d+)\\))$" .
+_:c14n11 rdf:first rdf:type ;
+	rdf:rest rdf:nil .
+_:c14n110 rdf:first "depositor-full" ;
+	rdf:rest _:c14n59 .
+_:c14n111 sh:datatype xsd:string ;
+	sh:description "The url of the gb file associated with the sequence" ;
+	sh:maxCount 1 ;
+	sh:minCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 0 ;
+	sh:path opencloning_linkml:repository_id ;
+	sh:pattern "^https:\\/\\/benchling\\.com\\/.+\\.gb$" .
+_:c14n112 sh:datatype xsd:string ;
+	sh:description "Designates the class" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 1 ;
+	sh:path opencloning_linkml:type .
+_:c14n113 sh:class opencloning_linkml:Recombinase ;
+	sh:minCount 1 ;
+	sh:nodeKind sh:BlankNodeOrIRI ;
+	sh:order 0 ;
+	sh:path opencloning_linkml:recombinases .
+_:c14n114 sh:datatype xsd:string ;
+	sh:description "Designates the class" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 1 ;
+	sh:path opencloning_linkml:type .
+_:c14n115 sh:class schema1:Role ;
+	sh:description "The inputs to this source. If the source represents external import of a sequence, it's empty." ;
+	sh:nodeKind sh:BlankNodeOrIRI ;
+	sh:order 4 ;
+	sh:path schema1:object .
+_:c14n116 sh:datatype xsd:integer ;
+	sh:description "A unique identifier for a thing" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 4 ;
+	sh:path schema1:identifier .
+_:c14n117 rdf:first "AddgenePlasmid" ;
+	rdf:rest rdf:nil .
+_:c14n118 sh:datatype xsd:string ;
+	sh:description "Designates the class" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 1 ;
+	sh:path opencloning_linkml:type .
+_:c14n119 sh:datatype xsd:integer ;
+	sh:description "A unique identifier for a thing" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 5 ;
+	sh:path schema1:identifier .
+_:c14n12 sh:datatype xsd:integer ;
+	sh:description "A unique identifier for a thing" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 4 ;
+	sh:path schema1:identifier .
+_:c14n120 sh:datatype xsd:integer ;
+	sh:description "The id of an entity in a database" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 2 ;
+	sh:path schema1:identifier .
+_:c14n121 sh:datatype xsd:boolean ;
+	sh:description "Whether the sequence is circular or linear" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 3 ;
+	sh:path opencloning_linkml:circular .
+_:c14n122 sh:datatype xsd:string ;
+	sh:description "A human-readable name for a thing" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 0 ;
+	sh:path schema1:name .
+_:c14n123 sh:datatype xsd:integer ;
+	sh:description "The id of an entity in a database" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 4 ;
+	sh:path schema1:identifier .
+_:c14n124 rdf:first rdf:type ;
+	rdf:rest rdf:nil .
+_:c14n125 sh:datatype xsd:string ;
+	sh:description "The SEVA plasmid name" ;
+	sh:maxCount 1 ;
+	sh:minCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 1 ;
+	sh:path opencloning_linkml:repository_id ;
+	sh:pattern "^pSEVA\\d+.*$" .
+_:c14n126 rdf:first rdf:type ;
+	rdf:rest rdf:nil .
+_:c14n127 sh:datatype xsd:string ;
+	sh:minCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 0 ;
+	sh:path opencloning_linkml:restriction_enzymes .
+_:c14n128 sh:class schema1:Role ;
+	sh:description "The inputs to this source. If the source represents external import of a sequence, it's empty." ;
+	sh:nodeKind sh:BlankNodeOrIRI ;
+	sh:order 6 ;
+	sh:path schema1:object .
+_:c14n129 sh:datatype xsd:integer ;
+	sh:description "A unique identifier for a thing" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 5 ;
+	sh:path schema1:identifier .
+_:c14n13 rdf:first rdf:type ;
+	rdf:rest rdf:nil .
+_:c14n130 rdf:first rdf:type ;
+	rdf:rest rdf:nil .
+_:c14n131 sh:datatype xsd:string ;
+	sh:description "Used to specify the name of the output sequence" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 2 ;
+	sh:path opencloning_linkml:output_name .
+_:c14n132 sh:datatype xsd:string ;
+	sh:description "Used to specify the name of the output sequence" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 3 ;
+	sh:path opencloning_linkml:output_name .
+_:c14n133 sh:datatype xsd:integer ;
+	sh:description "The equivalent of `overhang_crick_3prime` but for the watson strand" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 1 ;
+	sh:path opencloning_linkml:overhang_watson_3prime .
+_:c14n134 sh:datatype xsd:string ;
+	sh:description "Subpath of the sequence in the Open DNA collections repository" ;
+	sh:maxCount 1 ;
+	sh:minCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 1 ;
+	sh:path opencloning_linkml:repository_id ;
+	sh:pattern "^[^\\/]+\\/[^\\/]+$" .
+_:c14n135 sh:class schema1:Role ;
+	sh:description "The inputs to this source. If the source represents external import of a sequence, it's empty." ;
+	sh:nodeKind sh:BlankNodeOrIRI ;
+	sh:order 5 ;
+	sh:path schema1:object .
+_:c14n136 sh:datatype xsd:string ;
+	sh:description "The sequence accession (e.g. X60065.1)" ;
+	sh:maxCount 1 ;
+	sh:minCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 4 ;
+	sh:path opencloning_linkml:repository_id .
+_:c14n137 sh:datatype xsd:string ;
+	sh:description "Used to specify the name of the output sequence" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 2 ;
+	sh:path opencloning_linkml:output_name .
+_:c14n138 sh:datatype xsd:string ;
+	sh:description "Designates the class" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 1 ;
+	sh:path opencloning_linkml:type .
+_:c14n139 rdf:first rdf:type ;
+	rdf:rest rdf:nil .
+_:c14n14 sh:class opencloning_linkml:CollectionOption ;
+	sh:description "The options available in this category." ;
+	sh:nodeKind sh:BlankNodeOrIRI ;
+	sh:order 4 ;
+	sh:path opencloning_linkml:options .
+_:c14n140 sh:datatype xsd:string ;
+	sh:description "Used to specify the name of the output sequence" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 6 ;
+	sh:path opencloning_linkml:output_name .
+_:c14n141 sh:datatype xsd:integer ;
+	sh:description "The id of an entity in a database" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 4 ;
+	sh:path schema1:identifier .
+_:c14n142 rdf:first rdf:type ;
+	rdf:rest _:c14n393 .
+_:c14n143 sh:datatype xsd:integer ;
+	sh:description "The id of an entity in a database" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 4 ;
+	sh:path schema1:identifier .
+_:c14n144 sh:description "The format of a sequence file" ;
+	sh:in _:c14n439 ;
+	sh:maxCount 1 ;
+	sh:minCount 1 ;
+	sh:order 0 ;
+	sh:path opencloning_linkml:sequence_file_format .
+_:c14n145 sh:datatype xsd:string ;
+	sh:description "Used to specify the name of the output sequence" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 6 ;
+	sh:path opencloning_linkml:output_name .
+_:c14n146 sh:datatype xsd:integer ;
+	sh:description "The id of an entity in a database" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 3 ;
+	sh:path schema1:identifier .
+_:c14n147 sh:datatype xsd:integer ;
+	sh:description "The index of the sequence in the file" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 2 ;
+	sh:path opencloning_linkml:index_in_file .
+_:c14n148 sh:class schema1:Role ;
+	sh:description "The inputs to this source. If the source represents external import of a sequence, it's empty." ;
+	sh:nodeKind sh:BlankNodeOrIRI ;
+	sh:order 8 ;
+	sh:path schema1:object .
+_:c14n149 sh:datatype xsd:string ;
+	sh:description "Designates the class" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 3 ;
+	sh:path opencloning_linkml:type .
+_:c14n15 rdf:first opencloning_linkml:restriction_enzyme ;
+	rdf:rest rdf:nil .
+_:c14n150 sh:datatype xsd:string ;
+	sh:description "URL and size of the image representing this category. For images with size specification, this is a list with two elements: [url, size]." ;
+	sh:nodeKind sh:Literal ;
+	sh:order 3 ;
+	sh:path opencloning_linkml:image .
+_:c14n151 sh:datatype xsd:string ;
+	sh:description "Designates the class" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 1 ;
+	sh:path opencloning_linkml:type .
+_:c14n152 sh:datatype xsd:string ;
+	sh:description "The URL of the sequence file, which can refer to a a gb file hosted on the SEVA website or an entry in the NCBI." ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 0 ;
+	sh:path opencloning_linkml:sequence_file_url ;
+	sh:pattern "^https?:\\/\\/(www\\.)?[-a-zA-Z0-9@:%._\\+~#=]{1,256}\\.[a-zA-Z0-9()]{1,6}\\b([-a-zA-Z0-9()@:%_\\+.~#?&//=]*)$" .
+_:c14n153 sh:datatype xsd:string ;
+	sh:description "Designates the class" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 1 ;
+	sh:path opencloning_linkml:type .
+_:c14n154 sh:class schema1:Role ;
+	sh:description "The inputs to this source. If the source represents external import of a sequence, it's empty." ;
+	sh:nodeKind sh:BlankNodeOrIRI ;
+	sh:order 4 ;
+	sh:path schema1:object .
+_:c14n155 rdf:first opencloning_linkml:left_location ;
+	rdf:rest _:c14n202 .
+_:c14n156 sh:datatype xsd:boolean ;
+	sh:description "Whether the assembly is circular or not" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 2 ;
+	sh:path opencloning_linkml:circular .
+_:c14n157 sh:datatype xsd:string ;
+	sh:description "Designates the class" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 1 ;
+	sh:path opencloning_linkml:type .
+_:c14n158 sh:datatype xsd:string ;
+	sh:description "Used to specify the name of the output sequence" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 2 ;
+	sh:path opencloning_linkml:output_name .
+_:c14n159 sh:datatype xsd:integer ;
+	sh:description "A unique identifier for a thing" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 5 ;
+	sh:path schema1:identifier .
+_:c14n16 sh:datatype xsd:string ;
+	sh:description "Designates the class" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 2 ;
+	sh:path opencloning_linkml:type .
+_:c14n160 sh:datatype xsd:string ;
+	sh:description "Designates the class" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 0 ;
+	sh:path opencloning_linkml:type .
+_:c14n161 sh:datatype xsd:integer ;
+	sh:description "A unique identifier for a thing" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 5 ;
+	sh:path schema1:identifier .
+_:c14n162 sh:datatype xsd:boolean ;
+	sh:description "Whether the assembly is circular or not" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 0 ;
+	sh:path opencloning_linkml:circular .
+_:c14n163 sh:datatype xsd:boolean ;
+	sh:description "Whether the assembly is circular or not" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 0 ;
+	sh:path opencloning_linkml:circular .
+_:c14n164 sh:datatype xsd:integer ;
+	sh:description "A unique identifier for a thing" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 3 ;
+	sh:path schema1:identifier .
+_:c14n165 sh:class bioschemas:DNA ;
+	sh:description "The input sequence" ;
+	sh:maxCount 1 ;
+	sh:minCount 1 ;
+	sh:nodeKind sh:IRI ;
+	sh:order 4 ;
+	sh:path opencloning_linkml:sequence .
+_:c14n166 sh:datatype xsd:string ;
+	sh:description "Used to specify the name of the output sequence" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 2 ;
+	sh:path opencloning_linkml:output_name .
+_:c14n167 sh:datatype xsd:string ;
+	sh:description "The URL of a sequence file" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 0 ;
+	sh:path opencloning_linkml:sequence_file_url ;
+	sh:pattern "^https?:\\/\\/(www\\.)?[-a-zA-Z0-9@:%._\\+~#=]{1,256}\\.[a-zA-Z0-9()]{1,6}\\b([-a-zA-Z0-9()@:%_\\+.~#?&//=]*)$" .
+_:c14n168 rdf:first rdf:type ;
+	rdf:rest rdf:nil .
+_:c14n169 rdf:first rdf:type ;
+	rdf:rest rdf:nil .
+_:c14n17 sh:datatype xsd:integer ;
+	sh:description "A unique identifier for a thing" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 6 ;
+	sh:path schema1:identifier .
+_:c14n170 rdf:first rdf:type ;
+	rdf:rest rdf:nil .
+_:c14n171 rdf:first schema1:name ;
+	rdf:rest _:c14n22 .
+_:c14n172 sh:datatype xsd:string ;
+	sh:description "Designates the class" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 0 ;
+	sh:path opencloning_linkml:type .
+_:c14n173 sh:datatype xsd:integer ;
+	sh:description "The id of an entity in a database" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 3 ;
+	sh:path schema1:identifier .
+_:c14n174 sh:datatype xsd:string ;
+	sh:description "Designates the class" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 2 ;
+	sh:path opencloning_linkml:type .
+_:c14n175 sh:datatype xsd:integer ;
+	sh:description "A unique identifier for a thing" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 4 ;
+	sh:path schema1:identifier .
+_:c14n176 sh:datatype xsd:string ;
+	sh:description "Used to specify the name of the output sequence" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 1 ;
+	sh:path opencloning_linkml:output_name .
+_:c14n177 rdf:first opencloning_linkml:title ;
+	rdf:rest rdf:nil .
+_:c14n178 rdf:first opencloning_linkml:output_name ;
+	rdf:rest _:c14n368 .
+_:c14n179 sh:datatype xsd:string ;
+	sh:description "Used to specify the name of the output sequence" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 2 ;
+	sh:path opencloning_linkml:output_name .
+_:c14n18 sh:description "The type of the option, this is redundant with the type of the source, and could be removed." ;
+	sh:in _:c14n207 ;
+	sh:maxCount 1 ;
+	sh:order 2 ;
+	sh:path opencloning_linkml:type .
+_:c14n180 sh:datatype xsd:integer ;
+	sh:description "A unique identifier for a thing" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 6 ;
+	sh:path schema1:identifier .
+_:c14n181 sh:datatype xsd:integer ;
+	sh:description "The id of an entity in a database" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 4 ;
+	sh:path schema1:identifier .
+_:c14n182 rdf:first opencloning_linkml:sequence_file_url ;
+	rdf:rest rdf:nil .
+_:c14n183 sh:datatype xsd:boolean ;
+	sh:description "Whether the assembly is circular or not" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 0 ;
+	sh:path opencloning_linkml:circular .
+_:c14n184 sh:datatype xsd:string ;
+	sh:description "Designates the class" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 0 ;
+	sh:path opencloning_linkml:type .
+_:c14n185 sh:datatype xsd:string ;
+	sh:description "Designates the class" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 2 ;
+	sh:path opencloning_linkml:type .
+_:c14n186 sh:datatype xsd:string ;
+	sh:description "Used to specify the name of the output sequence" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 2 ;
+	sh:path opencloning_linkml:output_name .
+_:c14n187 sh:datatype xsd:integer ;
+	sh:description "The id of an entity in a database" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 3 ;
+	sh:path schema1:identifier .
+_:c14n188 rdf:first rdf:type ;
+	rdf:rest _:c14n428 .
+_:c14n189 sh:datatype xsd:string ;
+	sh:description "The sequence of the manually typed sequence" ;
+	sh:maxCount 1 ;
+	sh:minCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 2 ;
+	sh:path opencloning_linkml:sequence ;
+	sh:pattern "^[acgtACGT]+$" .
+_:c14n19 sh:class schema1:Role ;
+	sh:description "The inputs to this source. If the source represents external import of a sequence, it's empty." ;
+	sh:nodeKind sh:BlankNodeOrIRI ;
+	sh:order 5 ;
+	sh:path schema1:object .
+_:c14n190 sh:datatype xsd:integer ;
+	sh:description "The id of an entity in a database" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 3 ;
+	sh:path schema1:identifier .
+_:c14n191 sh:datatype xsd:boolean ;
+	sh:description "Whether the sequence should be circularized (FASTA only)" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 3 ;
+	sh:path opencloning_linkml:circularize .
+_:c14n192 sh:datatype xsd:string ;
+	sh:description "If provided, represents the location of a subsequence within the sequence identified by the sequence accession." ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 3 ;
+	sh:path opencloning_linkml:coordinates ;
+	sh:pattern "^((\\d+)\\.\\.(\\d+)|complement\\((\\d+)\\.\\.(\\d+)\\))$" .
+_:c14n193 sh:datatype xsd:integer ;
+	sh:description "A unique identifier for a thing" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 6 ;
+	sh:path schema1:identifier .
+_:c14n194 rdf:first rdf:type ;
+	rdf:rest rdf:nil .
+_:c14n195 sh:datatype xsd:string ;
+	sh:description "Designates the class" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 0 ;
+	sh:path opencloning_linkml:type .
+_:c14n196 sh:datatype xsd:string ;
+	sh:description "Used to specify the name of the output sequence" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 2 ;
+	sh:path opencloning_linkml:output_name .
+_:c14n197 sh:datatype xsd:integer ;
+	sh:description "The id of an entity in a database" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 2 ;
+	sh:path schema1:identifier .
+_:c14n198 rdf:first rdf:type ;
+	rdf:rest rdf:nil .
+_:c14n199 sh:datatype xsd:string ;
+	sh:maxCount 1 ;
+	sh:minCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 1 ;
+	sh:path opencloning_linkml:site1 ;
+	sh:pattern "^[A-Z]+[a-z]+[A-Z]+$" .
+_:c14n2 sh:datatype xsd:boolean ;
+	sh:description "Whether the assembly is circular or not" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 0 ;
+	sh:path opencloning_linkml:circular .
+_:c14n20 rdf:first rdf:type ;
+	rdf:rest rdf:nil .
+_:c14n200 sh:datatype xsd:integer ;
+	sh:description "A unique identifier for a thing" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 5 ;
+	sh:path schema1:identifier .
+_:c14n201 sh:datatype xsd:boolean ;
+	sh:description "Whether the assembly is circular or not" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 0 ;
+	sh:path opencloning_linkml:circular .
+_:c14n202 rdf:first opencloning_linkml:reverse_complemented ;
+	rdf:rest _:c14n71 .
+_:c14n203 sh:class schema1:Role ;
+	sh:description "The inputs to this source. If the source represents external import of a sequence, it's empty." ;
+	sh:nodeKind sh:BlankNodeOrIRI ;
+	sh:order 4 ;
+	sh:path schema1:object .
+_:c14n204 rdf:first rdf:type ;
+	rdf:rest _:c14n15 .
+_:c14n205 sh:datatype xsd:integer ;
+	sh:description "The id of an entity in a database" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 3 ;
+	sh:path schema1:identifier .
+_:c14n206 sh:datatype xsd:string ;
+	sh:description "Used to specify the name of the output sequence" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 3 ;
+	sh:path opencloning_linkml:output_name .
+_:c14n207 rdf:first "OligoPair" ;
+	rdf:rest _:c14n117 .
+_:c14n208 sh:class schema1:Role ;
+	sh:description "The inputs to this source. If the source represents external import of a sequence, it's empty." ;
+	sh:nodeKind sh:BlankNodeOrIRI ;
+	sh:order 8 ;
+	sh:path schema1:object .
+_:c14n209 sh:datatype xsd:integer ;
+	sh:description "A unique identifier for a thing" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 5 ;
+	sh:path schema1:identifier .
+_:c14n21 sh:class schema1:Role ;
+	sh:description "The inputs to this source. If the source represents external import of a sequence, it's empty." ;
+	sh:nodeKind sh:BlankNodeOrIRI ;
+	sh:order 3 ;
+	sh:path schema1:object .
+_:c14n210 sh:datatype xsd:string ;
+	sh:description "Designates the class" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 1 ;
+	sh:path opencloning_linkml:type .
+_:c14n211 sh:class bioschemas:DNA ;
+	sh:description "The sequence this file is associated with" ;
+	sh:maxCount 1 ;
+	sh:minCount 1 ;
+	sh:nodeKind sh:IRI ;
+	sh:order 2 ;
+	sh:path opencloning_linkml:sequence_id .
+_:c14n212 sh:datatype xsd:string ;
+	sh:description "Designates the class" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 2 ;
+	sh:path opencloning_linkml:type .
+_:c14n213 sh:datatype xsd:string ;
+	sh:description "Designates the class" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 3 ;
+	sh:path opencloning_linkml:type .
+_:c14n214 rdf:first rdf:type ;
+	rdf:rest rdf:nil .
+_:c14n215 sh:datatype xsd:string ;
+	sh:description "Used to specify the name of the output sequence" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 2 ;
+	sh:path opencloning_linkml:output_name .
+_:c14n216 sh:class schema1:Role ;
+	sh:description "The inputs to this source. If the source represents external import of a sequence, it's empty." ;
+	sh:nodeKind sh:BlankNodeOrIRI ;
+	sh:order 4 ;
+	sh:path schema1:object .
+_:c14n217 sh:class bioschemas:DNA ;
+	sh:description "The input sequence" ;
+	sh:maxCount 1 ;
+	sh:minCount 1 ;
+	sh:nodeKind sh:IRI ;
+	sh:order 1 ;
+	sh:path opencloning_linkml:sequence .
+_:c14n218 sh:datatype xsd:string ;
+	sh:description "Designates the class" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 1 ;
+	sh:path opencloning_linkml:type .
+_:c14n219 rdf:first rdf:type ;
+	rdf:rest _:c14n155 .
+_:c14n22 rdf:first schema1:object ;
+	rdf:rest _:c14n403 .
+_:c14n220 sh:class schema1:Role ;
+	sh:description "The inputs to this source. If the source represents external import of a sequence, it's empty." ;
+	sh:nodeKind sh:BlankNodeOrIRI ;
+	sh:order 8 ;
+	sh:path schema1:object .
+_:c14n221 sh:datatype xsd:integer ;
+	sh:description "The id of an entity in a database" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 4 ;
+	sh:path schema1:identifier .
+_:c14n222 rdf:first "LR" ;
+	rdf:rest _:c14n311 .
+_:c14n223 sh:datatype xsd:integer ;
+	sh:description "The id of an entity in a database" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 3 ;
+	sh:path schema1:identifier .
+_:c14n224 rdf:first rdf:type ;
+	rdf:rest rdf:nil .
+_:c14n225 sh:datatype xsd:boolean ;
+	sh:description "Whether the assembly is circular or not" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 0 ;
+	sh:path opencloning_linkml:circular .
+_:c14n226 sh:datatype xsd:string ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 1 ;
+	sh:path opencloning_linkml:right_location ;
+	sh:pattern "^(\\d+)\\.\\.(\\d+)$" .
+_:c14n227 sh:datatype xsd:string ;
+	sh:description "Used to specify the name of the output sequence" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 2 ;
+	sh:path opencloning_linkml:output_name .
+_:c14n228 sh:datatype xsd:integer ;
+	sh:description "The id of an entity in a database" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 1 ;
+	sh:path schema1:identifier .
+_:c14n229 sh:datatype xsd:integer ;
+	sh:description "A unique identifier for a thing" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 9 ;
+	sh:path schema1:identifier .
+_:c14n23 sh:datatype xsd:string ;
+	sh:description "Used to specify the name of the output sequence" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 1 ;
+	sh:path opencloning_linkml:output_name .
+_:c14n230 sh:class schema1:Role ;
+	sh:description "The inputs to this source. If the source represents external import of a sequence, it's empty." ;
+	sh:nodeKind sh:BlankNodeOrIRI ;
+	sh:order 3 ;
+	sh:path schema1:object .
+_:c14n231 sh:datatype xsd:string ;
+	sh:description "Used to specify the name of the output sequence" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 2 ;
+	sh:path opencloning_linkml:output_name .
+_:c14n232 sh:datatype xsd:string ;
+	sh:description "Used to specify the name of the output sequence" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 3 ;
+	sh:path opencloning_linkml:output_name .
+_:c14n233 sh:datatype xsd:integer ;
+	sh:description "The id of an entity in a database" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 4 ;
+	sh:path schema1:identifier .
+_:c14n234 sh:datatype xsd:string ;
+	sh:description "The antibiotic resistance of the plasmid" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 3 ;
+	sh:path opencloning_linkml:resistance .
+_:c14n235 sh:datatype xsd:integer ;
+	sh:description "A unique identifier for a thing" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 9 ;
+	sh:path schema1:identifier .
+_:c14n236 sh:datatype xsd:string ;
+	sh:description "The version of the backend that was used to generate this cloning strategy" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 6 ;
+	sh:path opencloning_linkml:backend_version .
+_:c14n237 rdf:first rdf:type ;
+	rdf:rest rdf:nil .
+_:c14n238 sh:class schema1:Role ;
+	sh:description "The inputs to this source. If the source represents external import of a sequence, it's empty." ;
+	sh:nodeKind sh:BlankNodeOrIRI ;
+	sh:order 4 ;
+	sh:path schema1:object .
+_:c14n239 sh:class opencloning_linkml:AssociatedFile ;
+	sh:description "Files associated with this cloning strategy" ;
+	sh:nodeKind sh:BlankNodeOrIRI ;
+	sh:order 4 ;
+	sh:path opencloning_linkml:files .
+_:c14n24 sh:datatype xsd:integer ;
+	sh:description "The id of an entity in a database" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 2 ;
+	sh:path schema1:identifier .
+_:c14n240 rdf:first rdf:type ;
+	rdf:rest rdf:nil .
+_:c14n241 sh:class schema1:Role ;
+	sh:description "The inputs to this source. If the source represents external import of a sequence, it's empty." ;
+	sh:nodeKind sh:BlankNodeOrIRI ;
+	sh:order 4 ;
+	sh:path schema1:object .
+_:c14n242 sh:class schema1:Role ;
+	sh:description "The inputs to this source. If the source represents external import of a sequence, it's empty." ;
+	sh:nodeKind sh:BlankNodeOrIRI ;
+	sh:order 5 ;
+	sh:path schema1:object .
+_:c14n243 sh:description "The type of file" ;
+	sh:in _:c14n441 ;
+	sh:maxCount 1 ;
+	sh:minCount 1 ;
+	sh:order 3 ;
+	sh:path opencloning_linkml:file_type .
+_:c14n244 sh:datatype xsd:string ;
+	sh:description "The name of the file" ;
+	sh:maxCount 1 ;
+	sh:minCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 2 ;
+	sh:path opencloning_linkml:file_name .
+_:c14n245 sh:datatype xsd:string ;
+	sh:maxCount 1 ;
+	sh:minCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 2 ;
+	sh:path opencloning_linkml:site2 ;
+	sh:pattern "^[A-Z]+[a-z]+[A-Z]+$" .
+_:c14n246 sh:datatype xsd:string ;
+	sh:description "Designates the class" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 5 ;
+	sh:path opencloning_linkml:type .
+_:c14n247 sh:datatype xsd:string ;
+	sh:description "Used to specify the name of the output sequence" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 3 ;
+	sh:path opencloning_linkml:output_name .
+_:c14n248 rdf:first rdf:type ;
+	rdf:rest rdf:nil .
+_:c14n249 sh:class opencloning_linkml:RestrictionSequenceCut ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:BlankNodeOrIRI ;
+	sh:order 1 ;
+	sh:path opencloning_linkml:right_edge .
+_:c14n25 sh:datatype xsd:string ;
+	sh:description "A human-readable name for a thing" ;
+	sh:maxCount 1 ;
+	sh:minCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 0 ;
+	sh:path schema1:name .
+_:c14n250 sh:class schema1:Role ;
+	sh:description "The inputs to this source. If the source represents external import of a sequence, it's empty." ;
+	sh:nodeKind sh:BlankNodeOrIRI ;
+	sh:order 5 ;
+	sh:path schema1:object .
+_:c14n251 sh:datatype xsd:string ;
+	sh:description "The name of the file" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 1 ;
+	sh:path opencloning_linkml:file_name .
+_:c14n252 sh:class schema1:Role ;
+	sh:description "The inputs to this source. If the source represents external import of a sequence, it's empty." ;
+	sh:nodeKind sh:BlankNodeOrIRI ;
+	sh:order 5 ;
+	sh:path schema1:object .
+_:c14n253 sh:datatype xsd:boolean ;
+	sh:description "Whether the assembly is circular or not" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 0 ;
+	sh:path opencloning_linkml:circular .
+_:c14n254 sh:description "The type of file" ;
+	sh:in _:c14n440 ;
+	sh:maxCount 1 ;
+	sh:minCount 1 ;
+	sh:order 4 ;
+	sh:path opencloning_linkml:file_type .
+_:c14n255 sh:class opencloning_linkml:CollectionOptionInfo ;
+	sh:description "Additional information about this option" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:BlankNodeOrIRI ;
+	sh:order 2 ;
+	sh:path opencloning_linkml:info .
+_:c14n256 sh:datatype xsd:integer ;
+	sh:description "The id of an entity in a database" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 3 ;
+	sh:path schema1:identifier .
+_:c14n257 sh:datatype xsd:integer ;
+	sh:description "Taken from pydna's `dseq::ovhg`An integer describing the length of the crick strand overhang in the 5' of the molecule, or 3' of the crick strand" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 0 ;
+	sh:path opencloning_linkml:overhang_crick_3prime .
+_:c14n258 sh:datatype xsd:integer ;
+	sh:description "The id of an entity in a database" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 3 ;
+	sh:path schema1:identifier .
+_:c14n259 sh:datatype xsd:string ;
+	sh:description "Used to specify the name of the output sequence" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 3 ;
+	sh:path opencloning_linkml:output_name .
+_:c14n26 sh:in _:c14n110 ;
+	sh:maxCount 1 ;
+	sh:order 1 ;
+	sh:path opencloning_linkml:addgene_sequence_type .
+_:c14n260 sh:datatype xsd:integer ;
+	sh:description "The id of an entity in a database" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 5 ;
+	sh:path schema1:identifier .
+_:c14n261 sh:class schema1:Role ;
+	sh:description "The inputs to this source. If the source represents external import of a sequence, it's empty." ;
+	sh:nodeKind sh:BlankNodeOrIRI ;
+	sh:order 4 ;
+	sh:path schema1:object .
+_:c14n262 rdf:first opencloning_linkml:sequence_file_format ;
+	rdf:rest rdf:nil .
+_:c14n263 rdf:first opencloning_linkml:locus_tag ;
+	rdf:rest rdf:nil .
+_:c14n264 sh:datatype xsd:string ;
+	sh:description "The id of the gene in the WeKwikGene database" ;
+	sh:maxCount 1 ;
+	sh:minCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 1 ;
+	sh:path opencloning_linkml:repository_id ;
+	sh:pattern "^\\d+$" .
+_:c14n265 sh:datatype xsd:string ;
+	sh:description "Designates the class" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 2 ;
+	sh:path opencloning_linkml:type .
+_:c14n266 sh:class schema1:Role ;
+	sh:description "The inputs to this source. If the source represents external import of a sequence, it's empty." ;
+	sh:nodeKind sh:BlankNodeOrIRI ;
+	sh:order 4 ;
+	sh:path schema1:object .
+_:c14n267 sh:datatype xsd:string ;
+	sh:description "The sequence accession (e.g. X60065.1)" ;
+	sh:maxCount 1 ;
+	sh:minCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 1 ;
+	sh:path opencloning_linkml:repository_id .
+_:c14n268 sh:datatype xsd:integer ;
+	sh:description "The length of the overhang that is left after the cut. It can be negative, same meaning as in pydna's `dseq::ovhg` and biopython's `Bio.Restriction.RestrictionType.ovhg`." ;
+	sh:maxCount 1 ;
+	sh:minCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 2 ;
+	sh:path opencloning_linkml:overhang .
+_:c14n269 sh:datatype xsd:string ;
+	sh:description "Used to specify the name of the output sequence" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 3 ;
+	sh:path opencloning_linkml:output_name .
+_:c14n27 sh:datatype xsd:string ;
+	sh:description "A description of the category" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 2 ;
+	sh:path opencloning_linkml:description .
+_:c14n270 sh:class schema1:Role ;
+	sh:description "The inputs to this source. If the source represents external import of a sequence, it's empty." ;
+	sh:nodeKind sh:BlankNodeOrIRI ;
+	sh:order 3 ;
+	sh:path schema1:object .
+_:c14n271 rdf:first rdf:type ;
+	rdf:rest rdf:nil .
+_:c14n272 sh:datatype xsd:string ;
+	sh:description "Used to specify the name of the output sequence" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 6 ;
+	sh:path opencloning_linkml:output_name .
+_:c14n273 sh:datatype xsd:string ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 0 ;
+	sh:path opencloning_linkml:left_location ;
+	sh:pattern "^(\\d+)\\.\\.(\\d+)$" .
+_:c14n274 sh:datatype xsd:string ;
+	sh:description "Designates the class" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 0 ;
+	sh:path opencloning_linkml:type .
+_:c14n275 sh:datatype xsd:string ;
+	sh:description "Designates the class" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 2 ;
+	sh:path opencloning_linkml:type .
+_:c14n276 sh:datatype xsd:integer ;
+	sh:description "A unique identifier for a thing" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 6 ;
+	sh:path schema1:identifier .
+_:c14n277 sh:datatype xsd:integer ;
+	sh:description "The id of an entity in a database" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 4 ;
+	sh:path schema1:identifier .
+_:c14n278 sh:datatype xsd:string ;
+	sh:description "A description of the cloning strategy" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 3 ;
+	sh:path opencloning_linkml:description .
+_:c14n279 sh:datatype xsd:string ;
+	sh:description "Designates the class" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 1 ;
+	sh:path opencloning_linkml:type .
+_:c14n28 sh:datatype xsd:integer ;
+	sh:description "The id of an entity in a database" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 4 ;
+	sh:path schema1:identifier .
+_:c14n280 sh:datatype xsd:integer ;
+	sh:description "The id of an entity in a database" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 3 ;
+	sh:path schema1:identifier .
+_:c14n281 sh:datatype xsd:string ;
+	sh:description "Designates the class" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 2 ;
+	sh:path opencloning_linkml:type .
+_:c14n282 sh:datatype xsd:string ;
+	sh:description "A human-readable name for a thing" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 0 ;
+	sh:path schema1:name .
+_:c14n283 rdf:first rdf:type ;
+	rdf:rest rdf:nil .
+_:c14n284 sh:class schema1:CreateAction ;
+	sh:description "The source of the sequence for this option" ;
+	sh:maxCount 1 ;
+	sh:minCount 1 ;
+	sh:nodeKind sh:IRI ;
+	sh:order 1 ;
+	sh:path opencloning_linkml:source .
+_:c14n285 rdf:first rdf:type ;
+	rdf:rest rdf:nil .
+_:c14n286 sh:datatype xsd:boolean ;
+	sh:description "Whether to use a greedy consensus sequence for att sites (see https://github.com/manulera/GateWayMine)" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 1 ;
+	sh:path opencloning_linkml:greedy .
+_:c14n287 sh:class schema1:Role ;
+	sh:description "The inputs to this source. If the source represents external import of a sequence, it's empty." ;
+	sh:nodeKind sh:BlankNodeOrIRI ;
+	sh:order 5 ;
+	sh:path schema1:object .
+_:c14n288 sh:datatype xsd:integer ;
+	sh:description "The position of the cut in the watson strand. The cut is made before the base at this position (zero-based), so that cut position 1 cuts after the first base." ;
+	sh:maxCount 1 ;
+	sh:minCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 1 ;
+	sh:path opencloning_linkml:cut_watson .
+_:c14n289 sh:datatype xsd:string ;
+	sh:description "Designates the class" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 1 ;
+	sh:path opencloning_linkml:type .
+_:c14n29 sh:datatype xsd:boolean ;
+	sh:description "Whether the assembly is circular or not" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 0 ;
+	sh:path opencloning_linkml:circular .
+_:c14n290 sh:class bioschemas:DNA ;
+	sh:description "The sequences that are used in the cloning strategy" ;
+	sh:minCount 1 ;
+	sh:nodeKind sh:IRI ;
+	sh:order 0 ;
+	sh:path opencloning_linkml:sequences .
+_:c14n291 sh:class schema1:Role ;
+	sh:description "The inputs to this source. If the source represents external import of a sequence, it's empty." ;
+	sh:nodeKind sh:BlankNodeOrIRI ;
+	sh:order 4 ;
+	sh:path schema1:object .
+_:c14n292 sh:datatype xsd:string ;
+	sh:description "The URL of the sequence file, for now github repository" ;
+	sh:maxCount 1 ;
+	sh:minCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 0 ;
+	sh:path opencloning_linkml:sequence_file_url ;
+	sh:pattern "^.*.gb$" .
+_:c14n293 rdf:first rdf:type ;
+	rdf:rest rdf:nil .
+_:c14n294 sh:datatype xsd:string ;
+	sh:description "Used to specify the name of the output sequence" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 3 ;
+	sh:path opencloning_linkml:output_name .
+_:c14n295 sh:datatype xsd:string ;
+	sh:description "Designates the class" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 2 ;
+	sh:path opencloning_linkml:type .
+_:c14n296 sh:datatype xsd:string ;
+	sh:description "The id of the plasmid in the Euroscarf plasmid library" ;
+	sh:maxCount 1 ;
+	sh:minCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 0 ;
+	sh:path opencloning_linkml:repository_id ;
+	sh:pattern "^P\\d+$" .
+_:c14n297 sh:datatype xsd:string ;
+	sh:description "Used to specify the name of the output sequence" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 1 ;
+	sh:path opencloning_linkml:output_name .
+_:c14n298 sh:datatype xsd:integer ;
+	sh:description "A unique identifier for a thing" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 0 ;
+	sh:path schema1:identifier .
+_:c14n299 rdf:first rdf:type ;
+	rdf:rest rdf:nil .
+_:c14n3 rdf:first rdf:type ;
+	rdf:rest rdf:nil .
+_:c14n30 sh:datatype xsd:integer ;
+	sh:description "A unique identifier for a thing" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 4 ;
+	sh:path schema1:identifier .
+_:c14n300 rdf:first opencloning_linkml:alignment ;
+	rdf:rest rdf:nil .
+_:c14n301 sh:datatype xsd:integer ;
+	sh:description "A unique identifier for a thing" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 5 ;
+	sh:path schema1:identifier .
+_:c14n302 rdf:first schema1:name ;
+	rdf:rest _:c14n425 .
+_:c14n303 sh:class opencloning_linkml:Primer ;
+	sh:description "The primers that are used in the cloning strategy" ;
+	sh:nodeKind sh:IRI ;
+	sh:order 2 ;
+	sh:path opencloning_linkml:primers .
+_:c14n304 rdf:first rdf:type ;
+	rdf:rest rdf:nil .
+_:c14n305 sh:datatype xsd:integer ;
+	sh:description "A unique identifier for a thing" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 7 ;
+	sh:path schema1:identifier .
+_:c14n306 rdf:first rdf:type ;
+	rdf:rest rdf:nil .
+_:c14n307 sh:class schema1:Role ;
+	sh:description "The inputs to this source. If the source represents external import of a sequence, it's empty." ;
+	sh:nodeKind sh:BlankNodeOrIRI ;
+	sh:order 4 ;
+	sh:path schema1:object .
+_:c14n308 rdf:first rdf:type ;
+	rdf:rest rdf:nil .
+_:c14n309 sh:datatype xsd:string ;
+	sh:defaultValue "site2" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 4 ;
+	sh:path opencloning_linkml:site2_name .
+_:c14n31 sh:datatype xsd:string ;
+	sh:description "Designates the class" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 1 ;
+	sh:path opencloning_linkml:type .
+_:c14n310 sh:datatype xsd:string ;
+	sh:defaultValue "site1" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 3 ;
+	sh:path opencloning_linkml:site1_name .
+_:c14n311 rdf:first "BP" ;
+	rdf:rest rdf:nil .
+_:c14n312 rdf:first rdf:type ;
+	rdf:rest rdf:nil .
+_:c14n313 sh:datatype xsd:integer ;
+	sh:description "The id of an entity in a database" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 3 ;
+	sh:path schema1:identifier .
+_:c14n314 sh:datatype xsd:integer ;
+	sh:description "The id of an entity in a database" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 3 ;
+	sh:path schema1:identifier .
+_:c14n315 sh:class schema1:Role ;
+	sh:description "The inputs to this source. If the source represents external import of a sequence, it's empty." ;
+	sh:nodeKind sh:BlankNodeOrIRI ;
+	sh:order 4 ;
+	sh:path schema1:object .
+_:c14n316 sh:datatype xsd:integer ;
+	sh:description "The id of an entity in a database" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 3 ;
+	sh:path schema1:identifier .
+_:c14n317 sh:datatype xsd:string ;
+	sh:description "Used to specify the name of the output sequence" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 2 ;
+	sh:path opencloning_linkml:output_name .
+_:c14n318 sh:datatype xsd:integer ;
+	sh:description "The position of the cut in the watson strand. The cut is made before the base at this position (zero-based), so that cut position 1 cuts after the first base." ;
+	sh:maxCount 1 ;
+	sh:minCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 0 ;
+	sh:path opencloning_linkml:cut_watson .
+_:c14n319 sh:datatype xsd:integer ;
+	sh:description "A unique identifier for a thing" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 4 ;
+	sh:path schema1:identifier .
+_:c14n32 sh:datatype xsd:integer ;
+	sh:description "The id of an entity in a database" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 7 ;
+	sh:path schema1:identifier .
+_:c14n320 sh:datatype xsd:string ;
+	sh:description "The title of the category" ;
+	sh:maxCount 1 ;
+	sh:minCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 1 ;
+	sh:path opencloning_linkml:title .
+_:c14n321 rdf:first rdf:type ;
+	rdf:rest rdf:nil .
+_:c14n322 sh:class schema1:Role ;
+	sh:description "The inputs to this source. If the source represents external import of a sequence, it's empty." ;
+	sh:nodeKind sh:BlankNodeOrIRI ;
+	sh:order 4 ;
+	sh:path schema1:object .
+_:c14n323 sh:datatype xsd:integer ;
+	sh:description "The id of an entity in a database" ;
+	sh:maxCount 1 ;
+	sh:minCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 0 ;
+	sh:path schema1:identifier .
+_:c14n324 sh:datatype xsd:string ;
+	sh:description "The version of the schema that was used to generate this cloning strategy" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 5 ;
+	sh:path opencloning_linkml:schema_version .
+_:c14n325 sh:datatype xsd:integer ;
+	sh:description "A unique identifier for a thing" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 6 ;
+	sh:path schema1:identifier .
+_:c14n326 sh:datatype xsd:string ;
+	sh:description "Designates the class" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 1 ;
+	sh:path opencloning_linkml:type .
+_:c14n327 sh:datatype xsd:string ;
+	sh:description "Used to specify the name of the output sequence" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 2 ;
+	sh:path opencloning_linkml:output_name .
+_:c14n328 rdf:first rdf:type ;
+	rdf:rest rdf:nil .
+_:c14n329 sh:datatype xsd:string ;
+	sh:description "The id of the sequence in the repository" ;
+	sh:maxCount 1 ;
+	sh:minCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 2 ;
+	sh:path opencloning_linkml:repository_id .
+_:c14n33 rdf:first opencloning_linkml:restriction_enzymes ;
+	rdf:rest rdf:nil .
+_:c14n330 sh:datatype xsd:boolean ;
+	sh:description "Whether the assembly is circular or not" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 1 ;
+	sh:path opencloning_linkml:circular .
+_:c14n331 sh:class schema1:Role ;
+	sh:description "The inputs to this source. If the source represents external import of a sequence, it's empty." ;
+	sh:nodeKind sh:BlankNodeOrIRI ;
+	sh:order 5 ;
+	sh:path schema1:object .
+_:c14n332 sh:datatype xsd:string ;
+	sh:description "Used to specify the name of the output sequence" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 4 ;
+	sh:path opencloning_linkml:output_name .
+_:c14n333 sh:datatype xsd:string ;
+	sh:description "Designates the class" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 5 ;
+	sh:path opencloning_linkml:type .
+_:c14n334 sh:datatype xsd:integer ;
+	sh:description "A unique identifier for a thing" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 9 ;
+	sh:path schema1:identifier .
+_:c14n335 sh:datatype xsd:integer ;
+	sh:description "A unique identifier for a thing" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 6 ;
+	sh:path schema1:identifier .
+_:c14n336 sh:class schema1:Role ;
+	sh:description "The inputs to this source. If the source represents external import of a sequence, it's empty." ;
+	sh:nodeKind sh:BlankNodeOrIRI ;
+	sh:order 5 ;
+	sh:path schema1:object .
+_:c14n337 sh:datatype xsd:boolean ;
+	sh:description "Whether the sequence is reverse complemented in the assembly" ;
+	sh:maxCount 1 ;
+	sh:minCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 2 ;
+	sh:path opencloning_linkml:reverse_complemented .
+_:c14n338 sh:datatype xsd:string ;
+	sh:description "The name of the file" ;
+	sh:maxCount 1 ;
+	sh:minCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 3 ;
+	sh:path opencloning_linkml:file_name .
+_:c14n339 sh:datatype xsd:integer ;
+	sh:description "A unique identifier for a thing" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 5 ;
+	sh:path schema1:identifier .
+_:c14n34 rdf:first rdf:type ;
+	rdf:rest rdf:nil .
+_:c14n340 sh:datatype xsd:integer ;
+	sh:description "A unique identifier for a thing" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 6 ;
+	sh:path schema1:identifier .
+_:c14n341 sh:datatype xsd:string ;
+	sh:description "Designates the class" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 0 ;
+	sh:path opencloning_linkml:type .
+_:c14n342 sh:description "The format of a sequence file" ;
+	sh:in _:c14n435 ;
+	sh:maxCount 1 ;
+	sh:minCount 1 ;
+	sh:order 0 ;
+	sh:path opencloning_linkml:sequence_file_format .
+_:c14n343 sh:datatype xsd:integer ;
+	sh:description "A unique identifier for a thing" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 5 ;
+	sh:path schema1:identifier .
+_:c14n344 rdf:first rdf:type ;
+	rdf:rest rdf:nil .
+_:c14n345 sh:datatype xsd:integer ;
+	sh:description "Taken from pydna's `dseq::ovhg`An integer describing the length of the crick strand overhang in the 5' of the molecule, or 3' of the crick strand" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 0 ;
+	sh:path opencloning_linkml:overhang_crick_3prime .
+_:c14n346 sh:datatype xsd:integer ;
+	sh:description "The equivalent of `overhang_crick_3prime` but for the watson strand" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 2 ;
+	sh:path opencloning_linkml:overhang_watson_3prime .
+_:c14n347 sh:datatype xsd:integer ;
+	sh:description "A unique identifier for a thing" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 5 ;
+	sh:path schema1:identifier .
+_:c14n348 rdf:first rdf:type ;
+	rdf:rest rdf:nil .
+_:c14n349 sh:datatype xsd:string ;
+	sh:description "Designates the class" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 3 ;
+	sh:path opencloning_linkml:type .
+_:c14n35 sh:datatype xsd:string ;
+	sh:description "Designates the class" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 2 ;
+	sh:path opencloning_linkml:type .
+_:c14n350 sh:datatype xsd:string ;
+	sh:description "A description of the option" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 1 ;
+	sh:path opencloning_linkml:description .
+_:c14n351 sh:datatype xsd:integer ;
+	sh:description "A unique identifier for a thing" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 4 ;
+	sh:path schema1:identifier .
+_:c14n352 rdf:first opencloning_linkml:title ;
+	rdf:rest _:c14n8 .
+_:c14n353 sh:datatype xsd:string ;
+	sh:description "Used to specify the name of the output sequence" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 2 ;
+	sh:path opencloning_linkml:output_name .
+_:c14n354 sh:datatype xsd:integer ;
+	sh:description "The id of an entity in a database" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 5 ;
+	sh:path schema1:identifier .
+_:c14n355 rdf:first rdf:type ;
+	rdf:rest rdf:nil .
+_:c14n356 sh:datatype xsd:integer ;
+	sh:description "The length of the overhang that is left after the cut. It can be negative, same meaning as in pydna's `dseq::ovhg` and biopython's `Bio.Restriction.RestrictionType.ovhg`." ;
+	sh:maxCount 1 ;
+	sh:minCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 1 ;
+	sh:path opencloning_linkml:overhang .
+_:c14n357 sh:datatype xsd:integer ;
+	sh:description "The id of an entity in a database" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 2 ;
+	sh:path schema1:identifier .
+_:c14n358 rdf:first rdf:type ;
+	rdf:rest rdf:nil .
+_:c14n359 sh:class schema1:Role ;
+	sh:description "The inputs to this source. If the source represents external import of a sequence, it's empty." ;
+	sh:nodeKind sh:BlankNodeOrIRI ;
+	sh:order 5 ;
+	sh:path schema1:object .
+_:c14n36 sh:datatype xsd:string ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 3 ;
+	sh:path opencloning_linkml:file_content .
+_:c14n360 sh:datatype xsd:integer ;
+	sh:description "The id of an entity in a database" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 7 ;
+	sh:path schema1:identifier .
+_:c14n361 rdf:first opencloning_linkml:right_edge ;
+	rdf:rest _:c14n369 .
+_:c14n362 rdf:first opencloning_linkml:restriction_enzymes ;
+	rdf:rest _:c14n361 .
+_:c14n363 rdf:first opencloning_linkml:repository_id ;
+	rdf:rest _:c14n362 .
+_:c14n364 rdf:first opencloning_linkml:recombinases ;
+	rdf:rest _:c14n363 .
+_:c14n365 rdf:first opencloning_linkml:reaction_type ;
+	rdf:rest _:c14n364 .
+_:c14n366 rdf:first opencloning_linkml:primer_design ;
+	rdf:rest _:c14n365 .
+_:c14n367 rdf:first opencloning_linkml:overhang_watson_3prime ;
+	rdf:rest _:c14n366 .
+_:c14n368 rdf:first opencloning_linkml:overhang_crick_3prime ;
+	rdf:rest _:c14n367 .
+_:c14n369 rdf:first opencloning_linkml:sequence ;
+	rdf:rest _:c14n370 .
+_:c14n37 rdf:first rdf:type ;
+	rdf:rest rdf:nil .
+_:c14n370 rdf:first opencloning_linkml:sequence_file_format ;
+	rdf:rest _:c14n371 .
+_:c14n371 rdf:first opencloning_linkml:sequence_file_url ;
+	rdf:rest _:c14n352 .
+_:c14n372 rdf:first opencloning_linkml:right_edge ;
+	rdf:rest _:c14n394 .
+_:c14n373 rdf:first opencloning_linkml:restriction_enzymes ;
+	rdf:rest _:c14n372 .
+_:c14n374 rdf:first opencloning_linkml:repository_id ;
+	rdf:rest _:c14n373 .
+_:c14n375 rdf:first opencloning_linkml:recombinases ;
+	rdf:rest _:c14n374 .
+_:c14n376 rdf:first opencloning_linkml:reaction_type ;
+	rdf:rest _:c14n375 .
+_:c14n377 rdf:first opencloning_linkml:overhang_crick_3prime ;
+	rdf:rest _:c14n376 .
+_:c14n378 rdf:first opencloning_linkml:options ;
+	rdf:rest _:c14n377 .
+_:c14n379 rdf:first opencloning_linkml:locus_tag ;
+	rdf:rest _:c14n378 .
+_:c14n38 sh:datatype xsd:string ;
+	sh:description "If provided, coordinates within the sequence of the file to extract a subsequence" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 4 ;
+	sh:path opencloning_linkml:coordinates ;
+	sh:pattern "^(\\d+)\\.\\.(\\d+)$" .
+_:c14n380 rdf:first opencloning_linkml:left_edge ;
+	rdf:rest _:c14n379 .
+_:c14n381 rdf:first opencloning_linkml:index_in_file ;
+	rdf:rest _:c14n380 .
+_:c14n382 rdf:first opencloning_linkml:image ;
+	rdf:rest _:c14n381 .
+_:c14n383 rdf:first opencloning_linkml:greedy ;
+	rdf:rest _:c14n382 .
+_:c14n384 rdf:first opencloning_linkml:gene_id ;
+	rdf:rest _:c14n383 .
+_:c14n385 rdf:first opencloning_linkml:file_name ;
+	rdf:rest _:c14n384 .
+_:c14n386 rdf:first opencloning_linkml:description ;
+	rdf:rest _:c14n385 .
+_:c14n387 rdf:first opencloning_linkml:coordinates ;
+	rdf:rest _:c14n386 .
+_:c14n388 rdf:first opencloning_linkml:circularize ;
+	rdf:rest _:c14n387 .
+_:c14n389 rdf:first opencloning_linkml:circular ;
+	rdf:rest _:c14n388 .
+_:c14n39 sh:class schema1:Role ;
+	sh:description "The inputs to this source. If the source represents external import of a sequence, it's empty." ;
+	sh:nodeKind sh:BlankNodeOrIRI ;
+	sh:order 4 ;
+	sh:path schema1:object .
+_:c14n390 rdf:first opencloning_linkml:category_id ;
+	rdf:rest _:c14n389 .
+_:c14n391 rdf:first opencloning_linkml:assembly_accession ;
+	rdf:rest _:c14n390 .
+_:c14n392 rdf:first opencloning_linkml:addgene_sequence_type ;
+	rdf:rest _:c14n391 .
+_:c14n393 rdf:first opencloning_linkml:add_primer_features ;
+	rdf:rest _:c14n392 .
+_:c14n394 rdf:first opencloning_linkml:sequence_file_format ;
+	rdf:rest _:c14n395 .
+_:c14n395 rdf:first opencloning_linkml:sequence_file_url ;
+	rdf:rest _:c14n177 .
+_:c14n396 rdf:first opencloning_linkml:coordinates ;
+	rdf:rest _:c14n404 .
+_:c14n397 rdf:first opencloning_linkml:circularize ;
+	rdf:rest _:c14n396 .
+_:c14n398 rdf:first opencloning_linkml:circular ;
+	rdf:rest _:c14n397 .
+_:c14n399 rdf:first opencloning_linkml:category_id ;
+	rdf:rest _:c14n398 .
+_:c14n4 sh:datatype xsd:integer ;
+	sh:description "A unique identifier for a thing" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 5 ;
+	sh:path schema1:identifier .
+_:c14n40 sh:datatype xsd:integer ;
+	sh:description "A unique identifier for a thing" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 5 ;
+	sh:path schema1:identifier .
+_:c14n400 rdf:first opencloning_linkml:assembly_accession ;
+	rdf:rest _:c14n399 .
+_:c14n401 rdf:first opencloning_linkml:addgene_sequence_type ;
+	rdf:rest _:c14n400 .
+_:c14n402 rdf:first opencloning_linkml:add_primer_features ;
+	rdf:rest _:c14n401 .
+_:c14n403 rdf:first rdf:type ;
+	rdf:rest _:c14n402 .
+_:c14n404 rdf:first opencloning_linkml:description ;
+	rdf:rest _:c14n405 .
+_:c14n405 rdf:first opencloning_linkml:file_content ;
+	rdf:rest _:c14n406 .
+_:c14n406 rdf:first opencloning_linkml:file_name ;
+	rdf:rest _:c14n407 .
+_:c14n407 rdf:first opencloning_linkml:gene_id ;
+	rdf:rest _:c14n408 .
+_:c14n408 rdf:first opencloning_linkml:greedy ;
+	rdf:rest _:c14n409 .
+_:c14n409 rdf:first opencloning_linkml:image ;
+	rdf:rest _:c14n410 .
+_:c14n41 sh:datatype xsd:string ;
+	sh:maxCount 1 ;
+	sh:minCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 0 ;
+	sh:path opencloning_linkml:restriction_enzyme .
+_:c14n410 rdf:first opencloning_linkml:index_in_file ;
+	rdf:rest _:c14n411 .
+_:c14n411 rdf:first opencloning_linkml:left_edge ;
+	rdf:rest _:c14n412 .
+_:c14n412 rdf:first opencloning_linkml:locus_tag ;
+	rdf:rest _:c14n413 .
+_:c14n413 rdf:first opencloning_linkml:options ;
+	rdf:rest _:c14n178 .
+_:c14n414 rdf:first opencloning_linkml:coordinates ;
+	rdf:rest _:c14n415 .
+_:c14n415 rdf:first opencloning_linkml:gene_id ;
+	rdf:rest _:c14n416 .
+_:c14n416 rdf:first opencloning_linkml:locus_tag ;
+	rdf:rest _:c14n182 .
+_:c14n417 rdf:first opencloning_linkml:assembly_accession ;
+	rdf:rest _:c14n414 .
+_:c14n418 rdf:first opencloning_linkml:addgene_sequence_type ;
+	rdf:rest _:c14n417 .
+_:c14n419 rdf:first opencloning_linkml:sequence ;
+	rdf:rest _:c14n262 .
+_:c14n42 sh:datatype xsd:integer ;
+	sh:description "A unique identifier for a thing" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 6 ;
+	sh:path schema1:identifier .
+_:c14n420 rdf:first opencloning_linkml:primer_design ;
+	rdf:rest _:c14n419 .
+_:c14n421 rdf:first opencloning_linkml:overhang_watson_3prime ;
+	rdf:rest _:c14n420 .
+_:c14n422 rdf:first opencloning_linkml:overhang_crick_3prime ;
+	rdf:rest _:c14n421 .
+_:c14n423 rdf:first opencloning_linkml:file_content ;
+	rdf:rest _:c14n422 .
+_:c14n424 rdf:first opencloning_linkml:circular ;
+	rdf:rest _:c14n423 .
+_:c14n425 rdf:first rdf:type ;
+	rdf:rest _:c14n424 .
+_:c14n426 rdf:first opencloning_linkml:gene_id ;
+	rdf:rest _:c14n263 .
+_:c14n427 rdf:first opencloning_linkml:assembly_accession ;
+	rdf:rest _:c14n426 .
+_:c14n428 rdf:first opencloning_linkml:add_primer_features ;
+	rdf:rest _:c14n429 .
+_:c14n429 rdf:first opencloning_linkml:greedy ;
+	rdf:rest _:c14n430 .
+_:c14n43 sh:datatype xsd:string ;
+	sh:description "The version of the frontend that was used to generate this cloning strategy" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 7 ;
+	sh:path opencloning_linkml:frontend_version .
+_:c14n430 rdf:first opencloning_linkml:reaction_type ;
+	rdf:rest _:c14n431 .
+_:c14n431 rdf:first opencloning_linkml:recombinases ;
+	rdf:rest _:c14n33 .
+_:c14n432 rdf:first "snapgene" ;
+	rdf:rest _:c14n433 .
+_:c14n433 rdf:first "embl" ;
+	rdf:rest rdf:nil .
+_:c14n434 rdf:first "genbank" ;
+	rdf:rest _:c14n432 .
+_:c14n435 rdf:first "fasta" ;
+	rdf:rest _:c14n434 .
+_:c14n436 rdf:first "snapgene" ;
+	rdf:rest _:c14n437 .
+_:c14n437 rdf:first "embl" ;
+	rdf:rest rdf:nil .
+_:c14n438 rdf:first "genbank" ;
+	rdf:rest _:c14n436 .
+_:c14n439 rdf:first "fasta" ;
+	rdf:rest _:c14n438 .
+_:c14n44 sh:datatype xsd:string ;
+	sh:description "Designates the class" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 2 ;
+	sh:path opencloning_linkml:type .
+_:c14n440 rdf:first NCIT:C171177 ;
+	rdf:rest rdf:nil .
+_:c14n441 rdf:first NCIT:C171177 ;
+	rdf:rest rdf:nil .
+_:c14n45 sh:datatype xsd:integer ;
+	sh:description "A unique identifier for a thing" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 2 ;
+	sh:path schema1:identifier .
+_:c14n46 sh:datatype xsd:string ;
+	sh:description "The URL of a sequence file" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 0 ;
+	sh:path opencloning_linkml:sequence_file_url ;
+	sh:pattern "^https?:\\/\\/(www\\.)?[-a-zA-Z0-9@:%._\\+~#=]{1,256}\\.[a-zA-Z0-9()]{1,6}\\b([-a-zA-Z0-9()@:%_\\+.~#?&//=]*)$" .
+_:c14n47 sh:class schema1:Role ;
+	sh:description "The inputs to this source. If the source represents external import of a sequence, it's empty." ;
+	sh:nodeKind sh:BlankNodeOrIRI ;
+	sh:order 6 ;
+	sh:path schema1:object .
+_:c14n48 sh:class schema1:Role ;
+	sh:description "The inputs to this source. If the source represents external import of a sequence, it's empty." ;
+	sh:nodeKind sh:BlankNodeOrIRI ;
+	sh:order 3 ;
+	sh:path schema1:object .
+_:c14n49 sh:datatype xsd:integer ;
+	sh:description "The id of an entity in a database" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 3 ;
+	sh:path schema1:identifier .
+_:c14n5 sh:datatype xsd:integer ;
+	sh:description "The id of an entity in a database" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 4 ;
+	sh:path schema1:identifier .
+_:c14n50 rdf:first rdf:type ;
+	rdf:rest rdf:nil .
+_:c14n51 sh:datatype xsd:string ;
+	sh:description "The accession of the assembly" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 0 ;
+	sh:path opencloning_linkml:assembly_accession .
+_:c14n52 sh:datatype xsd:string ;
+	sh:description "Designates the class" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 1 ;
+	sh:path opencloning_linkml:type .
+_:c14n53 sh:datatype xsd:integer ;
+	sh:description "A unique identifier for a thing" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 5 ;
+	sh:path schema1:identifier .
+_:c14n54 sh:datatype xsd:string ;
+	sh:description "Can be used to indicate the intended primer design for this sequence in the template" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 1 ;
+	sh:path opencloning_linkml:primer_design .
+_:c14n55 sh:datatype xsd:integer ;
+	sh:description "The id of an entity in a database" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 4 ;
+	sh:path schema1:identifier .
+_:c14n56 sh:datatype xsd:string ;
+	sh:description "Designates the class" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 3 ;
+	sh:path opencloning_linkml:type .
+_:c14n57 sh:datatype xsd:boolean ;
+	sh:description "Whether the assembly is circular or not" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 1 ;
+	sh:path opencloning_linkml:circular .
+_:c14n58 sh:datatype xsd:string ;
+	sh:description "A human-readable name for a thing" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 0 ;
+	sh:path schema1:name .
+_:c14n59 rdf:first "addgene-full" ;
+	rdf:rest rdf:nil .
+_:c14n6 sh:class schema1:Role ;
+	sh:description "The inputs to this source. If the source represents external import of a sequence, it's empty." ;
+	sh:nodeKind sh:BlankNodeOrIRI ;
+	sh:order 3 ;
+	sh:path schema1:object .
+_:c14n60 sh:datatype xsd:string ;
+	sh:description "The well position in the kit plate" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 4 ;
+	sh:path opencloning_linkml:well .
+_:c14n61 sh:datatype xsd:boolean ;
+	sh:description "Whether to add primer features to the PCR product" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 0 ;
+	sh:path opencloning_linkml:add_primer_features .
+_:c14n62 sh:class schema1:Role ;
+	sh:description "The inputs to this source. If the source represents external import of a sequence, it's empty." ;
+	sh:nodeKind sh:BlankNodeOrIRI ;
+	sh:order 4 ;
+	sh:path schema1:object .
+_:c14n63 sh:datatype xsd:string ;
+	sh:description "Used to specify the name of the output sequence" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 4 ;
+	sh:path opencloning_linkml:output_name .
+_:c14n64 sh:datatype xsd:integer ;
+	sh:description "The id of an entity in a database" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 7 ;
+	sh:path schema1:identifier .
+_:c14n65 sh:datatype xsd:string ;
+	sh:description "Used to specify the name of the output sequence" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 3 ;
+	sh:path opencloning_linkml:output_name .
+_:c14n66 sh:in _:c14n222 ;
+	sh:maxCount 1 ;
+	sh:minCount 1 ;
+	sh:order 0 ;
+	sh:path opencloning_linkml:reaction_type .
+_:c14n67 sh:datatype xsd:integer ;
+	sh:description "Taken from pydna's `dseq::ovhg`An integer describing the length of the crick strand overhang in the 5' of the molecule, or 3' of the crick strand" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 1 ;
+	sh:path opencloning_linkml:overhang_crick_3prime .
+_:c14n68 sh:datatype xsd:string ;
+	sh:description "Used to specify the name of the output sequence" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 3 ;
+	sh:path opencloning_linkml:output_name .
+_:c14n69 sh:datatype xsd:string ;
+	sh:description "The unique identifier of the sequence in the iGEM collection (for now, {part_id}-{plasmid_backbone}) pattern: ^[^-]+-[^-]+$" ;
+	sh:maxCount 1 ;
+	sh:minCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 1 ;
+	sh:path opencloning_linkml:repository_id .
+_:c14n7 sh:class schema1:CreateAction ;
+	sh:description "The sources of the sequences that are used in the cloning strategy" ;
+	sh:minCount 1 ;
+	sh:nodeKind sh:IRI ;
+	sh:order 1 ;
+	sh:path opencloning_linkml:sources .
+_:c14n70 sh:class opencloning_linkml:SequenceCut ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:BlankNodeOrIRI ;
+	sh:order 0 ;
+	sh:path opencloning_linkml:left_edge .
+_:c14n71 rdf:first opencloning_linkml:right_location ;
+	rdf:rest rdf:nil .
+_:c14n72 rdf:first rdf:type ;
+	rdf:rest rdf:nil .
+_:c14n73 sh:datatype xsd:integer ;
+	sh:description "The id of an entity in a database" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 3 ;
+	sh:path schema1:identifier .
+_:c14n74 sh:datatype xsd:integer ;
+	sh:description "A unique identifier for a thing" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 0 ;
+	sh:path schema1:identifier .
+_:c14n75 sh:datatype xsd:string ;
+	sh:description "Used to specify the name of the output sequence" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 1 ;
+	sh:path opencloning_linkml:output_name .
+_:c14n76 sh:datatype xsd:integer ;
+	sh:description "A unique identifier for a thing" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 6 ;
+	sh:path schema1:identifier .
+_:c14n77 rdf:first rdf:type ;
+	rdf:rest _:c14n427 .
+_:c14n78 sh:datatype xsd:string ;
+	sh:description "Designates the class" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 1 ;
+	sh:path opencloning_linkml:type .
+_:c14n79 sh:datatype xsd:string ;
+	sh:description "Designates the class" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 1 ;
+	sh:path opencloning_linkml:type .
+_:c14n8 rdf:first opencloning_linkml:type ;
+	rdf:rest rdf:nil .
+_:c14n80 sh:datatype xsd:string ;
+	sh:description "Used to specify the name of the output sequence" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 2 ;
+	sh:path opencloning_linkml:output_name .
+_:c14n81 sh:datatype xsd:boolean ;
+	sh:description "Whether the assembly is circular or not" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 1 ;
+	sh:path opencloning_linkml:circular .
+_:c14n82 sh:datatype xsd:string ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 2 ;
+	sh:path opencloning_linkml:sequence ;
+	sh:pattern "^[acgtACGT]+$" .
+_:c14n83 sh:datatype xsd:string ;
+	sh:description "The subpath of the plasmid in the SnapGene plasmid library. Requesting the plasmid is possible with https://www.snapgene.com/local/fetch.php?set={category_path}&plasmid={plasmid['subpath']} where category_path is the left part of the subpath before the first / and plasmid is the subpath after the /." ;
+	sh:maxCount 1 ;
+	sh:minCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 0 ;
+	sh:path opencloning_linkml:repository_id ;
+	sh:pattern "^[^\\/]+\\/[^\\/]+$" .
+_:c14n84 sh:datatype xsd:string ;
+	sh:description "The URL of a sequence file" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 0 ;
+	sh:path opencloning_linkml:sequence_file_url ;
+	sh:pattern "^https?:\\/\\/(www\\.)?[-a-zA-Z0-9@:%._\\+~#=]{1,256}\\.[a-zA-Z0-9()]{1,6}\\b([-a-zA-Z0-9()@:%_\\+.~#?&//=]*)$" .
+_:c14n85 sh:datatype xsd:string ;
+	sh:description "The locus tag of the sequence" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 1 ;
+	sh:path opencloning_linkml:locus_tag .
+_:c14n86 rdf:first rdf:type ;
+	rdf:rest rdf:nil .
+_:c14n87 sh:datatype xsd:string ;
+	sh:description "Designates the class" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 5 ;
+	sh:path opencloning_linkml:type .
+_:c14n88 sh:datatype xsd:string ;
+	sh:description "The identifier of the category of the part in the template" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 0 ;
+	sh:path opencloning_linkml:category_id .
+_:c14n89 rdf:first rdf:type ;
+	rdf:rest _:c14n418 .
+_:c14n9 sh:datatype xsd:integer ;
+	sh:description "A unique identifier for a thing" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 5 ;
+	sh:path schema1:identifier .
+_:c14n90 rdf:first rdf:type ;
+	rdf:rest rdf:nil .
+_:c14n91 sh:datatype xsd:string ;
+	sh:description "Designates the class" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 4 ;
+	sh:path opencloning_linkml:type .
+_:c14n92 sh:datatype xsd:integer ;
+	sh:description "A unique identifier for a thing" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 7 ;
+	sh:path schema1:identifier .
+_:c14n93 sh:class opencloning_linkml:SequenceCut ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:BlankNodeOrIRI ;
+	sh:order 1 ;
+	sh:path opencloning_linkml:right_edge .
+_:c14n94 sh:datatype xsd:string ;
+	sh:description "Designates the class" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 5 ;
+	sh:path opencloning_linkml:type .
+_:c14n95 sh:datatype xsd:boolean ;
+	sh:description "Whether the assembly is circular or not" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 0 ;
+	sh:path opencloning_linkml:circular .
+_:c14n96 sh:datatype xsd:integer ;
+	sh:description "A unique identifier for a thing" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 4 ;
+	sh:path schema1:identifier .
+_:c14n97 sh:datatype xsd:string ;
+	sh:description "Designates the class" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 5 ;
+	sh:path opencloning_linkml:type .
+_:c14n98 sh:datatype xsd:string ;
+	sh:description "Used to specify the name of the output sequence" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 3 ;
+	sh:path opencloning_linkml:output_name .
+_:c14n99 sh:datatype xsd:integer ;
+	sh:description "The gene id of the sequence" ;
+	sh:maxCount 1 ;
+	sh:nodeKind sh:Literal ;
+	sh:order 2 ;
+	sh:path opencloning_linkml:gene_id .

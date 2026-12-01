@@ -6,7 +6,7 @@
 
 # Migrate the template files in src/data/templates to a given schema version
 [group('opencloning')]
-migrate-templates target_version="0.4.9":
+migrate-templates target_version="2.0.0":
   rm -f src/data/templates/*/templates/*backup.json
   uv run python -m opencloning_linkml.migrations.migrate --target-version {{target_version}} src/data/templates/*/templates/*.json
   rm -f src/data/templates/*/templates/*backup.json

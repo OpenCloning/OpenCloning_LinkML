@@ -35,8 +35,15 @@ Homepage = "https://github.com/OpenCloning/OpenCloning_LinkML"
 Repository = "https://github.com/OpenCloning/OpenCloning_LinkML"
 Documentation = "https://opencloning.github.io/OpenCloning_LinkML"
 
+[project.optional-dependencies]
+migration = [
+    "biopython>=1.88",
+]
+
 [dependency-groups]
 dev = [
+    # Biopython, to run the migrations in the tests
+    "opencloning-linkml[migration]",
     "linkml>=1.12.1",
     "linkml-runtime>=1.12.1",
     "mkdocs-material>=9.7.7",
