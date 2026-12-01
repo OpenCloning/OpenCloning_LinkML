@@ -36,12 +36,18 @@ The python package can be installed from PyPI:
 pip install opencloning-linkml
 ```
 
-<details>
-Use the `make` command to generate project artefacts:
+For development you need [uv](https://docs.astral.sh/uv/) and [just](https://just.systems/)
+(`uv tool install rust-just`). Then:
 
-* `make all`: make everything
-* `make deploy`: deploys site
-</details>
+```bash
+just install      # create .venv with all dev dependencies
+just test         # run the schema, python and example tests
+just gen-project  # regenerate project/ artefacts and the pydantic model from the schema
+just testdoc      # build the docs and serve them locally
+just              # list all recipes
+```
+
+Pre-commit hooks (ruff, yamllint, ...) can be enabled with `uv run pre-commit install`.
 
 ### Creating a migration
 
@@ -63,4 +69,6 @@ To add a migration from version `X.Y.Z` to a new version `A.B.C`, follow these s
 ## Credits
 
 This project was made with
-[linkml-project-cookiecutter](https://github.com/linkml/linkml-project-cookiecutter).
+[linkml-project-cookiecutter](https://github.com/linkml/linkml-project-cookiecutter)
+and is kept up to date with its successor,
+[linkml-project-copier](https://github.com/linkml/linkml-project-copier).

@@ -1,0 +1,15 @@
+# Changes here will be overwritten by Copier
+_commit: v0.5.0-10-gc213e4e
+_src_path: gh:linkml/linkml-project-copier
+add_example: false
+copyright_year: '2023'
+email: manuel.lera-ramirez@ucl.ac.uk
+existing_license_file: LICENSE
+full_name: Manuel Lera-Ramirez
+gh_action_docs_preview: false
+gh_action_pypi: true
+github_org: OpenCloning
+license: MIT
+project_description: A LinkML data model for OpenCloning
+project_name: OpenCloning_LinkML
+project_slug: opencloning_linkml
