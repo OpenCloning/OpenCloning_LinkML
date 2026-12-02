@@ -1,6 +1,6 @@
 -- # Class: NamedThing
 --     * Slot: id Description: A unique identifier for a thing
--- # Abstract Class: Sequence Description: Represents a sequence
+-- # Class: Sequence Description: Represents a sequence
 --     * Slot: id Description: A unique identifier for a thing
 --     * Slot: type Description: Designates the class
 --     * Slot: CloningStrategy_id Description: Autocreated FK slot
@@ -77,7 +77,7 @@
 --     * Slot: restriction_enzyme
 --     * Slot: cut_watson Description: The position of the cut in the watson strand. The cut is made before the base at this position (zero-based), so that cut position 1 cuts after the first base.
 --     * Slot: overhang Description: The length of the overhang that is left after the cut. It can be negative, same meaning as in pydna's `dseq::ovhg` and biopython's `Bio.Restriction.RestrictionType.ovhg`.
--- # Abstract Class: Source Description: Represents the source of a sequence
+-- # Class: Source Description: Represents the source of a sequence
 --     * Slot: type Description: Designates the class
 --     * Slot: output_name Description: Used to specify the name of the output sequence
 --     * Slot: database_id Description: The id of an entity in a database
@@ -834,8 +834,8 @@ CREATE TABLE "CollectionSource_image" (
 	PRIMARY KEY ("CollectionSource_id", image),
 	FOREIGN KEY("CollectionSource_id") REFERENCES "CollectionSource" (id)
 );
-CREATE INDEX "ix_CollectionSource_image_image" ON "CollectionSource_image" (image);
 CREATE INDEX "ix_CollectionSource_image_CollectionSource_id" ON "CollectionSource_image" ("CollectionSource_id");
+CREATE INDEX "ix_CollectionSource_image_image" ON "CollectionSource_image" (image);
 
 CREATE TABLE "RestrictionAndLigationSource_restriction_enzymes" (
 	"RestrictionAndLigationSource_id" INTEGER,

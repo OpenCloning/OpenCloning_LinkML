@@ -1,9 +1,10 @@
 """Test validators."""
 
 import unittest
+
 from pydantic import ValidationError
 
-from opencloning_linkml.datamodel import ManuallyTypedSequence
+from opencloning_linkml.datamodel import CloningStrategy, CollectionOption, ManuallyTypedSequence, Sequence, Source
 
 
 class TestValidation(unittest.TestCase):
@@ -45,3 +46,21 @@ class TestValidation(unittest.TestCase):
                     ManuallyTypedSequence(**kwargs)
             else:
                 ManuallyTypedSequence(**kwargs)
+
+    def test_generic_source_and_sequence(self):
+        """Source and Sequence (no subclass) are accepted where their subclasses are, as in 1.x.
+
+        They are used for steps that are not modelled yet, e.g. in templates or by pydna.
+        """
+        strategy = CloningStrategy.model_validate(
+            {
+                "sequences": [{"id": 1, "type": "Sequence"}],
+                "sources": [{"id": 1, "type": "Source", "input": []}],
+                "primers": [],
+            }
+        )
+        self.assertIs(type(strategy.sources[0]), Source)
+        self.assertIs(type(strategy.sequences[0]), Sequence)
+
+        option = CollectionOption(name="option", source={"id": 1, "type": "Source"})
+        self.assertIs(type(option.source), Source)

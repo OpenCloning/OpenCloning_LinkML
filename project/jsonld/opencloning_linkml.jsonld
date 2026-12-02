@@ -1967,7 +1967,6 @@
         "bioschemas:DNA"
       ],
       "is_a": "NamedThing",
-      "abstract": true,
       "slots": [
         "id",
         "type"
@@ -2170,7 +2169,6 @@
         "schema:CreateAction"
       ],
       "is_a": "NamedThing",
-      "abstract": true,
       "slots": [
         "id",
         "type",
@@ -3276,8 +3274,8 @@
   ],
   "metamodel_version": "1.12.0",
   "source_file": "opencloning_linkml.yaml",
-  "source_file_date": "2026-12-01T09:34:48",
-  "source_file_size": 24977,
+  "source_file_date": "2026-12-02T07:05:40",
+  "source_file_size": 24939,
   "@type": "SchemaDefinition",
   "@context": [
     "project/jsonld/opencloning_linkml.context.jsonld",

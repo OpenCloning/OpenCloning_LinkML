@@ -428,17 +428,15 @@ linkml:Sparqlpath xsd:string
 }
 
 <Sequence>  (
-    @<ManuallyTypedSequence> OR @<Primer> OR @<TemplateSequence> OR @<TextFileSequence>
+    CLOSED {
+       (  $<Sequence_tes> (  &<NamedThing_tes> ;
+             rdf:type [ schema1:Thing ] ? ;
+             <type> @linkml:String ?
+          ) ;
+          rdf:type [ bioschemas:DNA ]
+       )
+    } OR @<ManuallyTypedSequence> OR @<Primer> OR @<TemplateSequence> OR @<TextFileSequence>
 )
-
-<Sequence_struct> {
-    (  $<Sequence_tes> (  &<NamedThing_tes> ;
-          rdf:type [ schema1:Thing ] ? ;
-          <type> @linkml:String ?
-       ) ;
-       rdf:type [ bioschemas:DNA ]
-    )
-}
 
 <SequenceCut>  (
     CLOSED {
@@ -491,22 +489,20 @@ linkml:Sparqlpath xsd:string
 }
 
 <Source>  (
-    @<AssemblySource> OR @<CollectionSource> OR @<DatabaseSource> OR @<ManuallyTypedSource> OR @<OligoHybridizationSource> OR
+    CLOSED {
+       (  $<Source_tes> (  &<NamedThing_tes> ;
+             rdf:type [ schema1:Thing ] ? ;
+             <type> @linkml:String ? ;
+             <output_name> @linkml:String ? ;
+             schema1:identifier @linkml:Integer ? ;
+             schema1:object @<SourceInput> *
+          ) ;
+          rdf:type [ schema1:CreateAction ]
+       )
+    } OR @<AssemblySource> OR @<CollectionSource> OR @<DatabaseSource> OR @<ManuallyTypedSource> OR @<OligoHybridizationSource> OR
     @<PolymeraseExtensionSource> OR @<RepositoryIdSource> OR @<ReverseComplementSource> OR @<SequenceCutSource> OR
     @<UploadedFileSource>
 )
-
-<Source_struct> {
-    (  $<Source_tes> (  &<NamedThing_tes> ;
-          rdf:type [ schema1:Thing ] ? ;
-          <type> @linkml:String ? ;
-          <output_name> @linkml:String ? ;
-          schema1:identifier @linkml:Integer ? ;
-          schema1:object @<SourceInput> *
-       ) ;
-       rdf:type [ schema1:CreateAction ]
-    )
-}
 
 <SourceInput>  (
     CLOSED {

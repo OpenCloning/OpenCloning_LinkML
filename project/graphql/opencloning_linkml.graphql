@@ -417,7 +417,7 @@ type ReverseComplementSource
     input: [SourceInput]
   }
 
-interface Sequence
+type Sequence
   {
     id: Int!
     type: String
@@ -470,7 +470,7 @@ type SnapGenePlasmidSource
     repositoryId: String!
   }
 
-interface Source
+type Source
   {
     id: Int!
     type: String

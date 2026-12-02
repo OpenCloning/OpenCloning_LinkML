@@ -196,11 +196,7 @@ class Sequence(NamedThing):
     """
 
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta(
-        {
-            "abstract": True,
-            "class_uri": "bioschemas:DNA",
-            "from_schema": "https://opencloning.github.io/OpenCloning_LinkML",
-        }
+        {"class_uri": "bioschemas:DNA", "from_schema": "https://opencloning.github.io/OpenCloning_LinkML"}
     )
 
     id: int = Field(
@@ -534,11 +530,7 @@ class Source(NamedThing):
     """
 
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta(
-        {
-            "abstract": True,
-            "class_uri": "schema:CreateAction",
-            "from_schema": "https://opencloning.github.io/OpenCloning_LinkML",
-        }
+        {"class_uri": "schema:CreateAction", "from_schema": "https://opencloning.github.io/OpenCloning_LinkML"}
     )
 
     type: Literal["Source"] = Field(
@@ -712,6 +704,7 @@ class CollectionOption(ConfiguredBaseModel):
         },
     )
     source: Union[
+        Source,
         DatabaseSource,
         CollectionSource,
         ManuallyTypedSource,
@@ -2725,13 +2718,14 @@ class CloningStrategy(ConfiguredBaseModel):
 
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({"from_schema": "https://opencloning.github.io/OpenCloning_LinkML"})
 
-    sequences: list[Union[TemplateSequence, TextFileSequence, ManuallyTypedSequence, Primer]] = Field(
+    sequences: list[Union[Sequence, TemplateSequence, TextFileSequence, ManuallyTypedSequence, Primer]] = Field(
         default=...,
         description="""The sequences that are used in the cloning strategy""",
         json_schema_extra={"linkml_meta": {"domain_of": ["CloningStrategy"]}},
     )
     sources: list[
         Union[
+            Source,
             DatabaseSource,
             CollectionSource,
             ManuallyTypedSource,

@@ -427,6 +427,9 @@
                     "items": {
                         "anyOf": [
                             {
+                                "$ref": "#/$defs/Sequence"
+                            },
+                            {
                                 "$ref": "#/$defs/TemplateSequence"
                             },
                             {
@@ -446,6 +449,9 @@
                     "description": "The sources of the sequences that are used in the cloning strategy",
                     "items": {
                         "anyOf": [
+                            {
+                                "$ref": "#/$defs/Source"
+                            },
                             {
                                 "$ref": "#/$defs/DatabaseSource"
                             },
@@ -587,6 +593,9 @@
                 },
                 "source": {
                     "anyOf": [
+                        {
+                            "$ref": "#/$defs/Source"
+                        },
                         {
                             "$ref": "#/$defs/DatabaseSource"
                         },
