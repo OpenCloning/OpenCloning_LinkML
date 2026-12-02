@@ -57,7 +57,6 @@ classes:
 
   Sequence:
     is_a: NamedThing
-    abstract: true
     class_uri: bioschemas:DNA
     description: >-
       Represents a sequence
@@ -184,7 +183,6 @@ classes:
   Source:
     is_a: NamedThing
     class_uri: schema:CreateAction
-    abstract: true
     description: >-
       Represents the source of a sequence
     slots:

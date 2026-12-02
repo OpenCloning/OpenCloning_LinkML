@@ -12,6 +12,10 @@ monorepo (`python/` and `js/`). When a change here affects how they read or migr
   runs `modify_input_default.py`). Customisations of the generated classes go in `datamodel/models.py`.
 - Regenerating with the linkml version in `uv.lock` can change many lines of `project/` (e.g. OWL/SHACL ordering,
   GraphQL `Int`) that are unrelated to the schema change. That is expected; mention it in the PR.
+- linkml 1.12 (unlike the version 1.x was generated with) leaves abstract classes out of the `Union` of a slot whose
+  range is that class. `Source` and `Sequence` are not abstract because strategies use them as such (2.0.0 broke this).
+  Before making a class abstract, or upgrading linkml, compare the field types of the regenerated `_models.py` with
+  those of the last release.
 - The output of a source has the same id as the source (sequence `n` is made by source `n`). Primers share the id space
   and are referenced as source inputs too (e.g. the primers of a `PCRSource`).
 
@@ -41,7 +45,8 @@ See the README for the steps to add one. Things that are not obvious:
   `python/packages/opencloning/src/opencloning/utils.py`) applies every step, so that development builds (version
   `X.Y.Z.postN.devM`, older than the last step) also migrate.
 - Archive models with `just archive-model X.Y.Z`. The archive of a released version is generated from the
-  `_models.py` of its git tag.
+  `_models.py` of its git tag. Exception: `v2_0_0.py` was regenerated with the 2.0.1 fix (generic `Source` and
+  `Sequence` accepted), so that the 0.4.9 -> 2.0.0 step does not reject them.
 - Each migration has tests with real files in `tests/migration/vX.Y.Z/` (by the version they were saved with).
   `test_migrate_to_latest` and `test_migrations_keep_files` run on all of them.
 - **Associated files** (`files`, e.g. sequencing files): a migration may change their `sequence_id` and `file_name`,

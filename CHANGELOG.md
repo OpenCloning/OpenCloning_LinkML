@@ -4,6 +4,16 @@ Changes to the OpenCloning LinkML model (`opencloning-linkml` on PyPI). The vers
 the schema. Cloning strategies saved with an older version can be migrated to the latest one (see the README).
 Releases are git tags; the format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.0.1] - 2026-12-02
+
+### Fixed
+
+- `Source` and `Sequence` are no longer abstract, so that they are accepted again in `CloningStrategy.sources`,
+  `CloningStrategy.sequences` and `CollectionOption.source`, as in 1.x. In 2.0.0 the pydantic model was generated with
+  a newer linkml, which leaves abstract classes out of these unions, so strategies with a generic `Source` (e.g. a step
+  of a template, or the sources that pydna writes for steps it does not model) could not be loaded or migrated. The
+  archived 2.0.0 model used by the 0.4.9 -> 2.0.0 migration has the same fix.
+
 ## [2.0.0] - 2026-12-01
 
 ### Removed

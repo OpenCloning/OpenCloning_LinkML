@@ -8,7 +8,7 @@
 @prefix schema1: <http://schema.org/> .
 schema1:CreateAction a sh:NodeShape ;
 	rdfs:comment "Represents the source of a sequence" ;
-	sh:closed false ;
+	sh:closed true ;
 	sh:ignoredProperties _:c14n142 ;
 	sh:property _:c14n197 , _:c14n230 , _:c14n274 , _:c14n30 , _:c14n75 ;
 	sh:targetClass schema1:CreateAction .
@@ -25,7 +25,7 @@ schema1:Thing a sh:NodeShape ;
 	sh:targetClass schema1:Thing .
 bioschemas:DNA a sh:NodeShape ;
 	rdfs:comment "Represents a sequence" ;
-	sh:closed false ;
+	sh:closed true ;
 	sh:ignoredProperties _:c14n302 ;
 	sh:property _:c14n10 , _:c14n298 ;
 	sh:targetClass bioschemas:DNA .

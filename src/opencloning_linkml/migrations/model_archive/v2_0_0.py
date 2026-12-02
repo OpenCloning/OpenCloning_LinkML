@@ -301,6 +301,7 @@ class CollectionOption(ConfiguredBaseModel):
 
     name: str = Field(default=..., description="""A human-readable name for a thing""")
     source: Union[
+        Source,
         DatabaseSource,
         CollectionSource,
         ManuallyTypedSource,
@@ -1115,11 +1116,12 @@ class CloningStrategy(ConfiguredBaseModel):
     Represents a cloning strategy
     """
 
-    sequences: list[Union[TemplateSequence, TextFileSequence, ManuallyTypedSequence, Primer]] = Field(
+    sequences: list[Union[Sequence, TemplateSequence, TextFileSequence, ManuallyTypedSequence, Primer]] = Field(
         default=..., description="""The sequences that are used in the cloning strategy"""
     )
     sources: list[
         Union[
+            Source,
             DatabaseSource,
             CollectionSource,
             ManuallyTypedSource,

@@ -571,6 +571,11 @@ class Source(NamedThing):
     input: Optional[Union[Union[dict, SourceInput], list[Union[dict, SourceInput]]]] = empty_list()
 
     def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.id):
+            self.MissingRequiredField("id")
+        if not isinstance(self.id, SourceId):
+            self.id = SourceId(self.id)
+
         self.type = str(self.class_name)
 
         if self.output_name is not None and not isinstance(self.output_name, str):
