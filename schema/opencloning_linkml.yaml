@@ -1636,7 +1636,6 @@ classes:
     exact_mappings:
     - bioschemas:DNA
     is_a: NamedThing
-    abstract: true
     slots:
     - id
     - type
@@ -1811,7 +1810,6 @@ classes:
     exact_mappings:
     - schema:CreateAction
     is_a: NamedThing
-    abstract: true
     slots:
     - id
     - type
@@ -2773,6 +2771,6 @@ classes:
     class_uri: opencloning_linkml:SequencingFile
 metamodel_version: 1.12.0
 source_file: opencloning_linkml.yaml
-source_file_date: '2026-12-01T11:32:00'
-source_file_size: 24977
+source_file_date: '2026-12-02T07:15:32'
+source_file_size: 24939
 
