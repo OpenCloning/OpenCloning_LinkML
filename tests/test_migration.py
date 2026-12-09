@@ -369,6 +369,75 @@ class TestMigration(unittest.TestCase):
         self.assertEqual(sources[4]["input"], [{"type": "SourceInput", "sequence": 1}])
         self.assertEqual(migrated_data["files"][0]["sequence_id"], 1)
 
+    def test_0_4_9_to_2_0_0_AnnotationSource_database_id_and_output_name(self):
+        # UploadedFileSource 1 -> AnnotationSource 2. The kept sequence has the annotated content, so it takes
+        # the database_id and output_name of the annotation, and those of the input source only when the
+        # annotation has none (in OpenCloning with eLabFTW, both sequences can be saved as separate entries).
+        from opencloning_linkml.migrations.model_archive.v2_0_0 import CloningStrategy as new_CloningStrategy
+
+        def genbank(name: str) -> str:
+            return f"LOCUS       {name}                 4 bp    DNA     linear   SYN 01-DEC-2026\nORIGIN\n        1 acgt\n//\n"
+
+        def strategy(parent: dict, annotation: dict) -> dict:
+            sequence = {"type": "TextFileSequence", "sequence_file_format": "genbank"}
+            return {
+                "schema_version": "1.0.0",
+                "sequences": [
+                    {**sequence, "id": 1, "file_content": genbank("parent")},
+                    {**sequence, "id": 2, "file_content": genbank("annotated")},
+                ],
+                "sources": [
+                    {
+                        "id": 1,
+                        "type": "UploadedFileSource",
+                        "input": [],
+                        "file_name": "a.gb",
+                        "sequence_file_format": "genbank",
+                        **parent,
+                    },
+                    {
+                        "id": 2,
+                        "type": "AnnotationSource",
+                        "input": [{"type": "SourceInput", "sequence": 1}],
+                        # An empty report adds no db_xref, so Biopython is not needed
+                        "annotation_tool": "plannotate",
+                        "annotation_report": [],
+                        **annotation,
+                    },
+                ],
+                "primers": [],
+            }
+
+        for parent, annotation, expected in [
+            # Both set: the annotation's
+            (
+                {"database_id": 10, "output_name": "parent"},
+                {"database_id": 20, "output_name": "annotated"},
+                {"database_id": 20, "output_name": "annotated"},
+            ),
+            # Only the parent's
+            (
+                {"database_id": 10, "output_name": "parent"},
+                {"database_id": None, "output_name": None},
+                {"database_id": 10, "output_name": "parent"},
+            ),
+            # Only the annotation's
+            (
+                {"database_id": None, "output_name": None},
+                {"database_id": 20, "output_name": "annotated"},
+                {"database_id": 20, "output_name": "annotated"},
+            ),
+        ]:
+            with self.subTest(parent=parent, annotation=annotation):
+                migrated_data = migrate(strategy(parent, annotation), "2.0.0")
+                new_CloningStrategy.model_validate(migrated_data)
+                self.assertEqual([s["id"] for s in migrated_data["sources"]], [1])
+                self.assertEqual([s["id"] for s in migrated_data["sequences"]], [1])
+                source = migrated_data["sources"][0]
+                self.assertEqual(source["type"], "UploadedFileSource")
+                self.assertEqual({key: source[key] for key in expected}, expected)
+                self.assertEqual(migrated_data["sequences"][0]["file_content"], genbank("annotated"))
+
     def test_0_4_9_to_2_0_0_AnnotationSource_on_cloning_output(self):
         # The annotated sequence is the output of a cloning step, not an imported sequence:
         # GenomeCoordinatesSource 2 -> PCRSource 3 (primers 8 and 9) -> AnnotationSource 10 (last step).

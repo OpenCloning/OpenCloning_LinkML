@@ -4,6 +4,15 @@ Changes to the OpenCloning LinkML model (`opencloning-linkml` on PyPI). The vers
 the schema. Cloning strategies saved with an older version can be migrated to the latest one (see the README).
 Releases are git tags; the format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2.0.2] - Unreleased
+
+### Fixed
+
+- Migration from 0.4.9 / 1.0.0: when an `AnnotationSource` is removed, the source of its input takes the
+  `database_id` and `output_name` of the annotation, and keeps its own only when the annotation has none. Before, the
+  input's were kept, so a sequence whose input and annotated versions were saved as separate database entries (e.g. in
+  eLabFTW) lost the id of the annotated entry, and the migrated sequence pointed to the entry of the unannotated one.
+
 ## [2.0.1] - 2026-12-02
 
 ### Fixed
