@@ -8,6 +8,11 @@ The annotation tools (pLannotate) write their results as features of the annotat
 each AnnotationSource is spliced out of the tree: its input sequence takes the annotated content,
 and whatever used the annotated sequence now uses the input sequence.
 
+The source of the input sequence takes the `output_name` and `database_id` of the AnnotationSource, and keeps its
+own only when the annotation has none. Both can have a database id (in OpenCloning with eLabFTW, when the input
+sequence and the annotated sequence were saved as separate entries): then the id of the input is dropped on purpose,
+since a source can only hold one id and the kept content is the annotated sequence's.
+
 The only information of the annotation report that pLannotate does not write in the GenBank file
 is the id of the hit. For swissprot and Rfam hits, it is added to the feature as a db_xref. This
 needs Biopython (the `migration` extra), which is only imported when there is a db_xref to add.
@@ -121,8 +126,9 @@ def migrate_0_4_9_to_2_0_0(data: dict) -> dict:
 
         del sources[annotated_id]
         sequences[parent_id] = {**annotated_sequence, "id": parent_id}
+        # The kept content is the annotated one, so the annotation's name and database id are the ones that match it
         for key in ["output_name", "database_id"]:
-            if sources[parent_id][key] is None:
+            if annotation[key] is not None:
                 sources[parent_id][key] = annotation[key]
 
         for source in sources.values():
